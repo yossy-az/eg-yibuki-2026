@@ -52,6 +52,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:6px 4px;b
 .tag{display:inline-block;padding:1px 8px;border-radius:999px;background:var(--chip);font-size:12px}
 </style></head><body><main id="app"></main><script>
 const TN={"a": "be動詞（am / is / are）（中1 U1・U4）", "b": "三単現のs（中1 U6）", "c": "do / does ＋ もとの形（中1 U2・U6）", "d": "過去形（中1 U7・中2 U1）", "e": "can・will・to のあと（中1 U1・中2 U3）", "f": "不定詞（名詞的）と動名詞（中2 U2）", "g": "現在進行形（中1 U8）", "h": "疑問詞（中1 U3・U5）", "i": "代名詞（I と me など）（中1）", "j": "There is / are（中2 U4）", "k": "未来（be going to / will）（中2 U3）", "l": "must / have to / should（中2 U5）", "m": "接続詞（when / if / because / that）（中2 U1〜U6）", "n": "比較（中2 U7）", "o": "受け身（中2 U8）", "p": "不定詞（目的・形容詞的）（中2 U4・U6）", "q": "look・give・want の使い方（中2 U1・U4・U8）", "r": "命令文（中1 U5）", "s": "過去進行形（中1 U8）", "t": "It is ～ to …（中2 U5）", "u": "want / make の使い方（中2 U8）", "v": "過去の疑問文・否定文（中1 U7）", "w": "Are you / Do you / Can you（中1 U2）", "x": "3人称のbe動詞・Who・Is this（中1 U4）"};
+const RU='';
 const app=document.getElementById('app');
 const h=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const pad=n=>String(n).padStart(2,'0'),fmt=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
@@ -65,9 +66,12 @@ function input(msg){
  const b=h('button','main','記録を見る');
  b.onclick=()=>{try{const o=decode(ta.value);try{localStorage.setItem('eg1parent',ta.value.trim())}catch(e){}view(o)}catch(e){input('コードを読み取れませんでした。コピーし直してください。')}};
  c.append(ta,b);if(msg)c.append(h('p','note',msg));
+ if(RU){const c2=h('div','card');c2.append(h('p','sub','リモート確認（おすすめ）'),h('p','note','閲覧用の合言葉を入れると、依吹さんの端末と同期した記録が見られます。'));
+  const ki=h('input');ki.type='password';ki.placeholder='閲覧用の合言葉';ki.style.cssText='width:100%;box-sizing:border-box;padding:10px;margin:8px 0;font-size:16px';
+  const kb=h('button','main','見る');kb.onclick=()=>{try{localStorage.setItem('eg1rk',ki.value.trim())}catch(e){}remote()};c2.append(ki,kb);app.insertBefore(c2,app.children[1])}
  c.append(h('p','note','コードは、このブラウザの中にだけ保存されます。'));app.append(c);
 }
-function view(S){
+function view(S,EV){
  app.innerHTML='';app.append(h('h1',0,'保護者用 進捗'));
  const days=Object.keys(S.d).sort(),now=new Date(),mo=fmt(now).slice(0,7);
  const sum=(a,b,f)=>days.filter(k=>k>=a&&k<b).reduce((x,k)=>x+(S.d[k][f]||0),0);
@@ -78,18 +82,43 @@ function view(S){
  const ok=sum('0','9',"ok"),dkn=sum('0','9','dk'),ng=sum('0','9','ng');
  c=h('div','card');c.append(h('p','sub','全期間'),h('p',0,'正解 '+ok+' ／「わからない」'+dkn+' ／ まちがい '+ng+'（正解率 '+pct(ok,ok+dkn+ng)+'）'));
  c.append(h('p','note','「わからない」が多い日は、正直に申告できているサインでもあります。極端に多い場合は声かけの目安に。'));app.append(c);
+
+ if(EV){const days0=Object.keys(S.d);const cut=fmt(new Date(now.getTime()-13*864e5)).replace(/-/g,'')*1;
+  const e=EV.filter(r=>r[0]>=cut),ends=e.filter(r=>r[2]==='end'),qs=e.filter(r=>r[2]==='quit'),rs=e.filter(r=>r[2]==='rest');
+  const ln=[];
+  ln.push('直近14日で、8問を最後まで終えた日：'+ends.length+' 日／中断：'+qs.length+' 回／お休み宣言：'+rs.length+' 回');
+  if(ends.length){const t=ends.map(r=>r[7]).sort((a,b)=>a-b),md=t[Math.floor(t.length/2)];ln.push('8問にかかる時間の目安：約 '+Math.max(1,Math.round(md/60))+' 分'+(md>600?'（長めです。難しく感じている可能性があります）':''))}
+  if(qs.length){const av=Math.round(qs.reduce((a,r)=>a+r[8],0)/qs.length);ln.push('中断は平均 '+av+' 問目で起きています'+(qs.length>=3?'。続けにくい理由を、LINEで聞いてみるタイミングかもしれません':''))}
+  const hr=e.filter(r=>r[2]==='end').map(r=>Math.floor(r[1]/100));if(hr.length){const b={};hr.forEach(x=>b[x]=(b[x]||0)+1);const top=Object.keys(b).sort((x,y)=>b[y]-b[x])[0];ln.push('終えることが多い時間帯：'+top+'時台')}
+  c=h('div','card');c.append(h('p','sub','今週の気づき（自動）'));ln.forEach(x=>c.append(h('p','hl',x)));app.insertBefore(c,app.children[1])}
+ {const W=8,pts=[];const mon0=new Date(now);mon0.setDate(mon0.getDate()-((mon0.getDay()+6)%7));
+  for(let i=W-1;i>=0;i--){const a=new Date(mon0);a.setDate(a.getDate()-7*i);const b2=new Date(a);b2.setDate(b2.getDate()+7);
+   const A=fmt(a),B=fmt(b2);let o=0,t=0;days.forEach(k=>{if(k>=A&&k<B){const r=S.d[k];o+=r.ok||0;t+=(r.ok||0)+(r.dk||0)+(r.ng||0)}});pts.push(t>=8?Math.round(100*o/t):null)}
+  const NS='http://www.w3.org/2000/svg',sv=document.createElementNS(NS,'svg');sv.setAttribute('viewBox','0 0 320 120');sv.style.cssText='width:100%;display:block';
+  const px=i=>24+i*(280/(W-1)),py=v=>104-92*v/100;
+  [0,50,100].forEach(v=>{const l=document.createElementNS(NS,'line');l.setAttribute('x1',24);l.setAttribute('x2',304);l.setAttribute('y1',py(v));l.setAttribute('y2',py(v));l.setAttribute('stroke','#d3dae6');sv.append(l);const t=document.createElementNS(NS,'text');t.setAttribute('x',0);t.setAttribute('y',py(v)+4);t.setAttribute('font-size','10');t.setAttribute('fill','#5a6578');t.textContent=v+'%';sv.append(t)});
+  let d='';pts.forEach((v,i)=>{if(v!=null)d+=(d&&pts[i-1]!=null?'L':'M')+px(i)+' '+py(v)+' '});
+  const pa=document.createElementNS(NS,'path');pa.setAttribute('d',d);pa.setAttribute('fill','none');pa.setAttribute('stroke','#1f3a8a');pa.setAttribute('stroke-width','2.5');sv.append(pa);
+  pts.forEach((v,i)=>{if(v==null)return;const ci=document.createElementNS(NS,'circle');ci.setAttribute('cx',px(i));ci.setAttribute('cy',py(v));ci.setAttribute('r',3.5);ci.setAttribute('fill','#1f3a8a');sv.append(ci);const t=document.createElementNS(NS,'text');t.setAttribute('x',px(i));t.setAttribute('y',py(v)-8);t.setAttribute('font-size','10');t.setAttribute('text-anchor','middle');t.setAttribute('fill','#14213d');t.textContent=v;sv.append(t)});
+  c=h('div','card');c.append(h('p','sub','週ごとの正解率（8週間・右が今週）'),sv,h('p','note','波があるのは自然です。1週8問以上ある週だけ表示します。'));app.append(c)}
  c=h('div','card');c.append(h('p','sub','直近14日'));
  const tb=h('table'),hd=h('tr');['日付','○','？','×','完了'].forEach(x=>hd.append(h('th',0,x)));tb.append(hd);
  for(let i=0;i<14;i++){const d=new Date(now);d.setDate(d.getDate()-i);const k=fmt(d),r=S.d[k]||{};
   const tr=h('tr');[k.slice(5),r.ok||0,r.dk||0,r.ng||0,r.done?'✓':'-'].forEach(x=>tr.append(h('td',0,x)));tb.append(tr)}
  c.append(tb);app.append(c);
- c=h('div','card');c.append(h('p','sub','型ごとの状況'));
+ c=h('div','card');c.append(h('p','sub','型ごとの状況（正解率の低い順）'));
  const tb2=h('table'),h2=h('tr');['型','回答','正解率','状態'].forEach(x=>h2.append(h('th',0,x)));tb2.append(h2);
- Object.keys(TN).forEach(k=>{const t=S.t[k];if(!t||!t.n)return;
+ Object.keys(TN).filter(k=>S.t[k]&&S.t[k].n).sort((a,b)=>(S.t[a].c||0)/S.t[a].n-(S.t[b].c||0)/S.t[b].n).forEach(k=>{const t=S.t[k];
   const st=t.rev?'再学習中（あと'+(3-t.s)+'回）':(t.mc?'克服済み':'—');
   const tr=h('tr');[TN[k],t.n,pct(t.c||0,t.n),st].forEach(x=>tr.append(h('td',0,x)));tb2.append(tr)});
  c.append(tb2);c.append(h('p','note','回答数は、この機能が入った後の分から記録されます。'));app.append(c);
  const b=h('button','ghost','別のコードを貼る');b.onclick=()=>{try{localStorage.removeItem('eg1parent')}catch(e){}input()};app.append(b);
 }
-const sv=load();if(sv){try{view(decode(sv))}catch(e){input()}}else input();
+function remote(){let rk='';try{rk=localStorage.getItem('eg1rk')||''}catch(e){}
+ app.innerHTML='';app.append(h('h1',0,'保護者用 進捗'),h('p','note','読み込み中…'));
+ fetch(RU+'?k='+encodeURIComponent(rk)).then(r=>r.json()).then(j=>{if(!j.ok||!j.s)throw 0;view(j.s,j.ev||[]);
+  const b=h('button','ghost','合言葉を変える');b.onclick=()=>{try{localStorage.removeItem('eg1rk')}catch(e){}input()};app.append(b)})
+ .catch(()=>{input('リモートの記録を読み込めませんでした。合言葉か、まだ記録が送られていない可能性があります。')})}
+let rk0='';try{rk0=localStorage.getItem('eg1rk')||''}catch(e){}
+if(RU&&rk0)remote();else{const sv=load();if(sv){try{view(decode(sv))}catch(e){input()}}else input();}
 </script></body></html>

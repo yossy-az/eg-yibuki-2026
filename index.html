@@ -604,6 +604,14 @@ const SK='eg1';let S;
 try{S=JSON.parse(localStorage.getItem(SK))}catch(e){}
 S=S||{};S.d=S.d||{};S.t=S.t||{};S.m=S.m||{};S.w=S.w||{};S.sel=S.sel||Object.keys(T);if(S.auto===undefined)S.auto=true;Object.keys(S.t).forEach(k=>{if(!T[k])delete S.t[k]});if(S.v!==3){S.sel=Object.keys(T);S.v=3}S.sel=S.sel.filter(k=>T[k]);if(!S.sel.length)S.sel=Object.keys(T);
 const save=()=>{try{localStorage.setItem(SK,JSON.stringify(S))}catch(e){}};
+const SYNC={u:'',k:''};
+function ev(y,x){S.q=S.q||[];const n=new Date();x=x||{};
+ S.q.push({d:+dk(n).replace(/-/g,''),hm:n.getHours()*100+n.getMinutes(),y:y,n:x.n||0,ok:x.ok||0,dk:x.dk||0,ng:x.ng||0,s:x.s||0,a:x.a||0});
+ if(S.q.length>200)S.q=S.q.slice(-200);save();flush()}
+function flush(){if(!SYNC.u||!S.q||!S.q.length||!navigator.onLine)return;
+ const q=S.q.slice(),sn=JSON.parse(JSON.stringify(S));delete sn.q;
+ try{fetch(SYNC.u,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({k:SYNC.k,ev:q,s:sn})}).then(()=>{S.q=(S.q||[]).slice(q.length);save()}).catch(()=>{})}catch(e){}}
+addEventListener('online',flush);
 const pad=n=>String(n).padStart(2,'0');
 const dk=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const today=()=>dk(new Date()),month=()=>today().slice(0,7);
@@ -643,7 +651,7 @@ function home(){
  app.innerHTML='';const P={home:[],log:[],set:[]};setTabbar(true);app.className='tabs';app.append(h('h1',0,{home:'英文法トレーニング',log:'記録',set:'設定'}[curTab]));
  const m=mon(),wd=Object.keys(S.d).filter(k=>k>=wk()&&S.d[k].done).length;
 
- if(!S.seen&&curTab==='home'){const fr=h('div','card');fr.append(h('p','sub','はじめに'),h('p','hl','1日8問。わからない問題は「わからない」を押せばOK。'),h('p','hl','間違えても、ヒントを使っても、ポイントは減りません。'));
+ if(!S.seen&&curTab==='home'){const fr=h('div','card');fr.append(h('p','sub','はじめに'),h('p','hl','1日8問。わからない問題は「わからない」を押せばOK。'),h('p','hl','間違えても、ヒントを使っても、ポイントは減りません。'),h('p','hl','がんばりの記録は、お父さんにも届きます。'));
   const ok=h('button','ghost','わかった');ok.onclick=()=>{S.seen=1;save();home()};fr.append(ok);P.home.push(fr)}
  const dr0=S.d[today()]||{},n0=(dr0.ok||0)+(dr0.dk||0)+(dr0.ng||0),goal=8,pc=Math.min(1,n0/goal);
  const rc=h('div','card ring');
@@ -691,7 +699,7 @@ function home(){
   rb.onclick=()=>{const ov=h('div','ov'),sh=h('div','sheet');
    sh.append(h('h2',0,'今日はお休みにする？'),h('p',0,'お休みは、週に1回までです。連続日数は切れません。'));
    const k=h('button','main','お休みにする'),e=h('button','ghost','やめておく');e.style.cssText='width:100%;margin-top:8px';
-   k.onclick=()=>{S.rest=S.rest||{};S.rest[today()]=1;save();ov.remove();home()};e.onclick=()=>ov.remove();
+   k.onclick=()=>{S.rest=S.rest||{};S.rest[today()]=1;save();ev('rest');ov.remove();home()};e.onclick=()=>ov.remove();
    sh.append(k,e);ov.append(sh);document.body.append(ov)};cap.append(rb)}
  else if(!dnToday)cap.append(h('span','note','お休みは今週使用済み'));
  cm.append(cap);P.home.push(cm);
@@ -764,19 +772,20 @@ function start(){
  {const bq=shuf(Q.filter(x=>isB(x)&&(S.auto||S.sel.includes(x[0]))&&!out.includes(x)));if(bq.length&&out.length<8)out.push(bq[0])}
  shuf(Q.filter(x=>(S.auto||S.sel.includes(x[0]))&&!out.includes(x))).forEach(x=>{if(out.length<8)out.push(x)});
  shuf(Q.filter(x=>!out.includes(x))).forEach(x=>{if(out.length<8)out.push(x)});
- sess={qs:shuf(out),i:0,res:[],earn:0,mast:[]};show();
+ sess={qs:shuf(out),i:0,res:[],earn:0,mast:[],t0:Date.now()};show();
 }
+function sessEv(y){const c=k=>sess.res.filter(x=>x===k).length;ev(y,{n:sess.res.length,ok:c('ok'),dk:c('dk'),ng:c('ng'),s:Math.round((Date.now()-sess.t0)/1000),a:sess.i+1})}
 function show(){
  setTabbar(false);app.className='';app.innerHTML='';done=false;hn=0;
  if(sess.i>=sess.qs.length)return result();
  const q=sess.qs[sess.i],ty=T[q[0]];
  const d=h('div','dots');sess.qs.forEach((_,k)=>d.append(h('i',k<sess.res.length?sess.res[k]:k===sess.i?'cur':'')));
  const top=h('div','top'),xb=h('button','x','×');xb.setAttribute('aria-label','ここでやめる');
- xb.onclick=()=>{if(!sess.res.length&&!done){curTab='home';return home()}
+ xb.onclick=()=>{if(!sess.res.length&&!done){sessEv('quit');curTab='home';return home()}
   const ov=h('div','ov'),sh=h('div','sheet');
   sh.append(h('h2',0,'ここで終わりにする？'),h('p',0,'ここまでのポイントは、もう入っています。最後まで進めると、完了ボーナスも入ります。'));
   const k=h('button','main','続ける'),e=h('button','ghost','ホームに戻る');e.style.cssText='width:100%;margin-top:8px';
-  k.onclick=()=>ov.remove();e.onclick=()=>{ov.remove();curTab='home';home()};
+  k.onclick=()=>ov.remove();e.onclick=()=>{ov.remove();sessEv('quit');curTab='home';home()};
   sh.append(k,e);ov.append(sh);document.body.append(ov)};
  top.append(d,xb);app.append(top);
  const c=h('div','card');
@@ -838,7 +847,7 @@ function result(){
   if(n>=5&&!S.w[wk()]){S.w[wk()]=1;sess.earn+=add(200);sess.comp=1}
   const mm=mon(),md=Object.keys(S.d).filter(k=>k.slice(0,7)===month()&&S.d[k].done).length;
   if(md>=20&&!mm.a){mm.a=1;sess.earn+=add(500)}}
- save();
+ save();sessEv('end');
  app.append(h('h1',0,'今日の結果'));
  const c=h('div','card');
  c.append(h('p','sub','正解'),h('p','big',ok+' / '+sess.qs.length));
@@ -849,7 +858,7 @@ function result(){
  app.append(c);
  const b=h('button','main','ホームに戻る');b.onclick=home;app.append(b);
 }
-home();
+home();flush();
 </script>
 </body>
 </html>
