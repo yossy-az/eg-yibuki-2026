@@ -731,8 +731,9 @@ function home(){
    sh.append(k,e);ov.append(sh);document.body.append(ov)};cap.append(rb)}
  else if(!dnToday)cap.append(h('span','note','お休みは今週使用済み'));
  cm.append(cap);P.home.push(cm);
- const go=h('button','main',dnToday?'延長戦に挑む  ★':'今日の10問をはじめる');go.onclick=()=>dnToday?choose():start(false);
+ const go=h('button','main',dnToday?'延長戦に挑む  ★':'今日の10問をはじめる');go.onclick=()=>start(!!dnToday);
  P.home.push(go);
+ if(dnToday){const tb=h('button','ghost','テーマを選んで特訓する');tb.style.cssText='width:100%;margin-top:10px';tb.onclick=()=>choose(true);P.home.push(tb)}
  const rv=Object.keys(S.t).filter(k=>S.t[k].rev);
  const r=h('div','card');
  const rl=h('button','ghost','もういちど '+rv.length+' テーマ  ›');rl.style.cssText='width:100%;margin-top:10px';rl.onclick=()=>{curTab='log';home();scrollTo(0,0)};
@@ -800,7 +801,7 @@ function home(){
  P.set.push(h('p','note','記録はこのiPhoneの中に保存されます。機種変更や消去に備えて、ときどきコードを作って控えておくと安心です。間違えても、ヒントを使っても、ポイントは減りません。'));
  P[curTab].forEach(x=>app.append(x));
 }
-function choose(){
+function choose(direct){
  const ov=h('div','ov'),sh=h('div','sheet');document.body.append(ov);ov.append(sh);
  const close=()=>ov.remove();ov.onclick=e=>{if(e.target===ov)close()};
  const menu=()=>{sh.innerHTML='';sh.append(h('h2',0,'続けて、どうする？'),h('p',0,'延長戦は、いろいろなテーマから10問。特訓は、選んだテーマだけ10問です。'));
@@ -811,9 +812,9 @@ function choose(){
   const grid=h('div','tmap'),info=h('p','note','マスをタップして選びます。'),go=h('button','main','特訓をはじめる（10問）');go.disabled=true;let sel=null;
   ids.forEach(k=>{const st=tstate(k)[0],c=h('button','tc s'+st,SH[k]||T[k][0]);c.onclick=()=>{sel=k;go.disabled=false;grid.querySelectorAll('.tc').forEach(x=>x.classList.remove('pk'));c.classList.add('pk');info.textContent=T[k][0]+'（'+T[k][1]+'）：'+LB[st]};grid.append(c)});
   go.onclick=()=>{if(sel){close();start(false,sel)}};
-  const bk=h('button','ghost','もどる');bk.style.cssText='width:100%;margin-top:8px';bk.onclick=menu;
+  const bk=h('button','ghost','もどる');bk.style.cssText='width:100%;margin-top:8px';bk.onclick=direct?close:menu;
   sh.append(grid,info,go,bk)};
- menu()}
+ direct?pickTheme():menu()}
 function start(ext,theme){
  curTab='home';const N=10,pool=Q.filter(x=>S.auto||S.sel.includes(x[0])),sq=S.sq||{};
  const sid=x=>sq[Q.indexOf(x)]||0;let out=[];
@@ -922,7 +923,7 @@ function result(){
  app.append(c);
  const b=h('button','main','ホームに戻る');b.onclick=home;app.append(b);
 }
-const VER='20261207141834';
+const VER='20261207141849';
 {try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j&&j.v&&j.v!==VER&&sessionStorage.getItem('eg1v')!==j.v){sessionStorage.setItem('eg1v',j.v);location.replace(location.pathname+'?v='+j.v)}}).catch(()=>{})}catch(e){}}
 home();flush();
 {const sp=document.getElementById('splash');let to;const go=()=>{clearTimeout(to);sp.classList.add('out');setTimeout(()=>sp.remove(),600)};sp.onclick=go;to=setTimeout(go,3200)}
