@@ -1232,7 +1232,7 @@ function result(){
  app.append(c);
  const miss=(sess.log||[]).filter(e=>e.kind!=='ok');
  if(miss.length){const mb=h('button','ghost','間違えた問題を見る（'+miss.length+'問）');mb.style.cssText='width:100%;margin-bottom:8px';mb.onclick=()=>{mcx().rvw=(mcx().rvw||0)+miss.length;save();reviewSheet(miss,'間違えた問題')};app.append(mb)}
- if(nm.length){const mc2=h('div','card');mc2.append(h('p','sub','新しいメダル'));const rw=h('div','sgrid');nm.forEach(([id,t])=>{const m=MDB[id],b2=h('button','sl');b2.append(medalImg(m,t,56),h('span',0,m.n));b2.onclick=()=>medalSheet(m,t,false,null);rw.append(b2)});mc2.append(rw);app.append(mc2);setTimeout(()=>medalPop(nm),400)}
+ if(nm.length){const mc2=h('div','card');mc2.append(h('p','sub','新しいメダル'));const rw=h('div','sgrid');nm.forEach(([id,t])=>{const m=MDB[id],b2=h('button','sl');b2.append(medalImg(m,t,56),h('span',0,m.n));b2.onclick=()=>medalSheet(m,t,false,null);rw.append(b2)});mc2.append(rw);app.append(mc2);setTimeout(()=>medalPop(nm.slice(0,3)),400)}
  const b=h('button','main','ホームに戻る');b.onclick=home;app.append(b);
 }
 /* ---- メダル ---- */
@@ -1311,7 +1311,7 @@ function shelfCard(){
  const me=S.me||{},c=h('div','card shelf');let n=0;Object.keys(me).forEach(id=>{const v=me[id];n+=typeof v==='object'?Object.keys(v).length:1});
  c.append(h('p','sub','メダル棚'),h('p','big',n+' 個'));
  ['続ける','量','質','姿勢','特別','保護者が授与'].forEach(g=>{
-  const ms=MD.filter(m=>m.g===g&&(gotM(m)||(!m.hid&&!m.p&&!m.off)||(!m.hid&&!m.p&&m.off)));
+  const ms=MD.filter(m=>m.g===g&&(gotM(m)||(!m.hid&&!m.p&&!m.off)));
   if(!ms.length)return;
   c.append(h('p','sgl',g));const grid=h('div','sgrid');
   ms.forEach(m=>{const hi=m.t===4?(()=>{const v=me[m.id]||{};for(let i=3;i>=0;i--)if(v[TIERS[i]])return i;return -1})():(gotM(m)?0:-1);
