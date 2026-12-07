@@ -51,7 +51,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--ac);outline-off
 @keyframes pl{0%,100%{opacity:.25;transform:translate(-50%,-50%) scale(.85)}50%{opacity:.9;transform:translate(-50%,-50%) scale(1.1)}}
 @keyframes bk{0%,100%{opacity:.35}50%{opacity:1}}
 @media (prefers-reduced-motion:reduce){#splash *{animation:none!important}}
-.tmap{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:8px 0}.tc{border:0;border-radius:10px;height:44px;font-size:10px;font-weight:700;padding:0;line-height:1.15;letter-spacing:-.3px;overflow:hidden}
+.tmap{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:8px 0}.tc{border:0;border-radius:10px;height:44px;font-size:10px;font-weight:700;padding:0;line-height:1.15;letter-spacing:-.2px;overflow:hidden;white-space:pre-line}
 .tc.s0{background:var(--chip);color:var(--sub)}.tc.s1{background:#f6a04d;color:#3a1d00}.tc.s2{background:var(--ok);color:#fff}
 .lg{font-size:12px;color:var(--sub);margin:4px 0}.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}.dot.s0{background:var(--chip);border:1px solid var(--line)}.dot.s1{background:#f6a04d}.dot.s2{background:var(--ok)}
 .calh{display:flex;align-items:center;justify-content:space-between;margin:2px 0 6px}.calt{font-weight:700;font-size:15px}.calb{border:0;background:var(--chip);color:var(--ink);width:36px;height:32px;border-radius:10px;font-size:18px;line-height:1;padding:0}.calb:disabled{opacity:.35}
@@ -59,6 +59,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--ac);outline-off
 .cd{height:34px;display:flex;align-items:center;justify-content:center;border-radius:10px;font-size:13px;color:var(--ink)}.cd.on{background:var(--ok);color:#fff;font-weight:700}.cd.rest{border:1.5px dashed var(--line);color:var(--sub)}.cd.t{outline:2px solid var(--ac);outline-offset:-1px}.cd.f{opacity:.4}.cd sup{font-size:8px;margin-left:1px;line-height:1}
 .tc.pk{outline:3px solid var(--ac);outline-offset:1px}
 .tg{display:inline-block;margin-left:8px;font-size:12px;font-weight:600;padding:2px 8px;border-radius:8px;background:var(--chip);color:var(--sub);vertical-align:2px}
+.tg.s0{background:var(--chip);color:var(--sub)}.tg.s1{background:#f6a04d;color:#3a1d00}.tg.s2{background:var(--ok);color:#fff}
 .prev{flex:none;border:0;background:var(--chip);color:var(--sub);font-size:12px;height:34px;padding:0 12px;border-radius:17px;white-space:nowrap}
 .rv{border-top:1px solid var(--line);padding:10px 0}.rv .q{font-size:17px;margin:2px 0 6px}.rv p{margin:0 0 6px}
 .bl{display:inline-block;min-width:3.2em;height:1.1em;vertical-align:-.15em;margin:0 .1em;border-radius:6px;background:var(--chip);border-bottom:3px solid var(--ac)}
@@ -147,7 +148,9 @@ q1:['look・sound ＋ 形容詞','中2 U1','look は「～に見える」、soun
 q2:['give・show ＋ 人 ＋ もの','中2 U4','give / show ＋ 人 ＋ もの で「人にものをあげる・見せる」。人には me・him・her など「～に」の形を使います。',['動詞は give か show か','人は me・him・her など','そのあとにものを置く']]
 };
 const U={m1:202,m2:203,m3:206,p1:204,p2:206,q1:201,q2:204,a:104,b:106,c:106,d:107,e:108,f:202,g:108,h:105,i:100,j:204,k:203,l:205,n:207,o:208,r:105,s:108,t:205,u:208,v:107,w:102,x:104};
-const SH={a:'be動詞',b:'三単現',c:'does',d:'過去形',e:'can後',f:'to/ing',g:'進行形',h:'疑問詞',i:'代名詞',j:'There',k:'未来',l:'must',n:'比較',o:'受け身',r:'命令文',s:'過去進行',t:'It is',u:'want',v:'過去疑問',w:'Are/Do',x:'is/Who',m1:'when',m2:'if',m3:'because',p1:'形容詞to',p2:'目的to',q1:'look',q2:'give'};
+const SH={a:'be動詞',b:'三単現\nのs',c:'do/does',d:'過去形',e:'can/will\nのあと',f:'to・ing',g:'現在\n進行形',h:'疑問詞',i:'I と me\nなど',j:'There\nis/are',k:'未来',l:'must/\nhave to',n:'比較',o:'受け身',r:'命令文',s:'過去\n進行形',t:'It is\n～ to',u:'want/\nmake',v:'過去\n疑問否定',w:'Are/Do/\nCan you',x:'is・Who\nIs this',m1:'when/\nthat',m2:'if',m3:'because',p1:'to\n（説明）',p2:'to\n（目的）',q1:'look/\nsound',q2:'give/\nshow'};
+const fl=n=>n.replace(/(.)\n(.)/g,(m,x,y)=>x==='/'?x+y:/^[\x00-\x7f]$/.test(x)&&/^[\x00-\x7f]$/.test(y)?x+' '+y:x+y);
+const tname=k=>fl(SH[k]||T[k][0].split(/[（(]/)[0]);
 const Q=[
 ['a','c','My parents ( ___ ) at home.','are',['is','are']],
 ['a','c','The books ( ___ ) new.','are',['is','are']],
@@ -845,7 +848,7 @@ function reviewSheet(list,title){
  const ov=h('div','ov'),sh=h('div','sheet');sh.style.cssText='max-height:82vh;overflow:auto';document.body.append(ov);ov.append(sh);
  const close=()=>ov.remove();ov.onclick=e=>{if(e.target===ov)close()};
  sh.append(h('h2',0,title));
- list.forEach(e=>{const q=e.q,d=h('div','rv');d.append(h('p','sub',T[q[0]][0].split(/[（(]/)[0]),pq(q[2]));
+ list.forEach(e=>{const q=e.q,d=h('div','rv');d.append(h('p','sub',tname(q[0])),pq(q[2]));
   if(e.kind==='ng'&&e.mine)d.append(h('p',0,'あなたの答え：'+e.mine));
   d.append(h('p',0,'正解：'+q[3]),h('p','note',T[q[0]][2]));sh.append(d)});
  const b=h('button','main','とじる');b.onclick=close;sh.append(b)}
@@ -904,7 +907,7 @@ function fin(kind,mine){
  sess.res.push(kind);save();
  document.querySelectorAll('.opt,.main,.ghost,.tok,input').forEach(e=>e.disabled=true);document.querySelectorAll('.dkb,.hbtn').forEach(e=>e.style.display='none');
  const fb=document.getElementById('fb');fb.className='fb '+kind;
- {const h2=h('h2',0,kind==='ok'?'○ 正解':kind==='dk'?'「わからない」と言えました':'× 不正解');h2.append(h('span','tg',ty[0].split(/[（(]/)[0]));fb.append(h2)}
+ {const h2=h('h2',0,kind==='ok'?'○ 正解':kind==='dk'?'「わからない」と言えました':'× 不正解');h2.append(h('span','tg s'+tstate(q[0])[0],tname(q[0])));fb.append(h2)}
  if(kind==='ng'&&mine)fb.append(h('p',0,'あなたの答え：'+mine));
  if(kind!=='ok')fb.append(h('p',0,'正解：'+q[3]));
  fb.append(h('p',0,ty[2]));
@@ -939,7 +942,7 @@ function result(){
  if(miss.length){const mb=h('button','ghost','間違えた問題を見る（'+miss.length+'問）');mb.style.cssText='width:100%;margin-bottom:8px';mb.onclick=()=>reviewSheet(miss,'間違えた問題');app.append(mb)}
  const b=h('button','main','ホームに戻る');b.onclick=home;app.append(b);
 }
-const VER='20261207150010';
+const VER='20261207150306';
 {try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j&&j.v&&j.v!==VER&&sessionStorage.getItem('eg1v')!==j.v){sessionStorage.setItem('eg1v',j.v);location.replace(location.pathname+'?v='+j.v)}}).catch(()=>{})}catch(e){}}
 home();flush();
 {const sp=document.getElementById('splash');let to;const go=()=>{clearTimeout(to);sp.classList.add('out');setTimeout(()=>sp.remove(),600)};sp.onclick=go;to=setTimeout(go,3200)}
