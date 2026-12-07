@@ -673,9 +673,9 @@ function home(){
  app.innerHTML='';const P={home:[],log:[],set:[]};setTabbar(true);app.className='tabs';app.append(h('h1',0,{home:'Tip-off',log:'記録',set:'設定'}[curTab]));
  const m=mon(),wd=Object.keys(S.d).filter(k=>k>=wk()&&S.d[k].done).length;
 
- if(!S.seen&&curTab==='home'){const fr=h('div','card');fr.append(h('p','sub','はじめに'),h('p','hl','1日8問。わからない問題は「わからない」を押せばOK。'),h('p','hl','間違えても、ヒントを使っても、ポイントは減りません。'),h('p','hl','がんばりの記録は、お父さんにも届きます。'));
+ if(!S.seen&&curTab==='home'){const fr=h('div','card');fr.append(h('p','sub','はじめに'),h('p','hl','1日10問。わからない問題は「わからない」を押せばOK。'),h('p','hl','間違えても、ヒントを使っても、ポイントは減りません。'),h('p','hl','がんばりの記録は、お父さんにも届きます。'));
   const ok=h('button','ghost','わかった');ok.onclick=()=>{S.seen=1;save();home()};fr.append(ok);P.home.push(fr)}
- const dr0=S.d[today()]||{},n0=(dr0.ok||0)+(dr0.dk||0)+(dr0.ng||0),goal=8,pc=Math.min(1,n0/goal);
+ const dr0=S.d[today()]||{},n0=(dr0.ok||0)+(dr0.dk||0)+(dr0.ng||0),goal=10,pc=Math.min(1,n0/goal);
  const rc=h('div','card ring');
  const NS='http://www.w3.org/2000/svg',sv=document.createElementNS(NS,'svg');
  sv.setAttribute('width','96');sv.setAttribute('height','96');sv.setAttribute('viewBox','0 0 100 100');sv.setAttribute('role','img');sv.setAttribute('aria-label','今日 '+Math.min(n0,goal)+'問 / '+goal+'問');
@@ -714,7 +714,7 @@ function home(){
   const w=h('div','sw');const c1=h('div','st'+(dn?' on':rst[k]?' rest':'')+(k===today()?' today':''),dn?'✓':rst[k]?'休':'');
   w.append(c1,h('small',0,l));stRow.append(w)});
  cm.append(h('p','sub',wkd>=5?'今週のスタンプ：コンプ！':'今週のスタンプ：あと '+(5-wkd)+' 日でコンプ'),stRow);
- const cap=h('div','cap');cap.append(h('span','note','今月 '+m.t.toLocaleString()+' pt'));
+ const cap=h('div','cap');cap.append(h('span','note','今月 '+m.t.toLocaleString()+' pt'+((S.stars||0)?'　★ '+((S.stars%5)||5)+' / 5':'')));
  const dnToday=S.d[today()]&&S.d[today()].done,restToday=rst[today()];
  if(restToday&&!dnToday)cap.append(h('span','note','今日はお休み'));
  else if(!dnToday&&restUsedThisWeek()<1){const rb=h('button','link','今日はお休みにする');
@@ -725,11 +725,11 @@ function home(){
    sh.append(k,e);ov.append(sh);document.body.append(ov)};cap.append(rb)}
  else if(!dnToday)cap.append(h('span','note','お休みは今週使用済み'));
  cm.append(cap);P.home.push(cm);
- const go=h('button','main','今日の8問をはじめる');go.onclick=start;
+ const go=h('button','main',dnToday?'延長戦に挑む  ★':'今日の10問をはじめる');go.onclick=()=>start(!!dnToday);
  P.home.push(go);
  const rv=Object.keys(S.t).filter(k=>S.t[k].rev);
  const r=h('div','card');
- const rl=h('button','ghost','もういちど '+rv.length+' テーマ  ›');rl.style.cssText='width:100%;margin-top:10px';rl.onclick=()=>{curTab='log';home();scrollTo(0,0)};if(rv.length)P.home.push(rl);
+ const rl=h('button','ghost','もういちど '+rv.length+' テーマ  ›');rl.style.cssText='width:100%;margin-top:10px';rl.onclick=()=>{curTab='log';home();scrollTo(0,0)};
  r.append(h('p','sub','もういちどリスト'));
  if(rv.length){const u=h('ul');rv.forEach(k=>u.append(h('li',0,T[k][0]+'（あと'+(3-S.t[k].s)+'回で克服）')));r.append(u)}
  else r.append(h('p',0,'今はありません。「わからない」や間違いがあると、ここに入ります。'));
@@ -787,16 +787,20 @@ function home(){
  P.set.push(h('p','note','記録はこのiPhoneの中に保存されます。機種変更や消去に備えて、ときどきコードを作って控えておくと安心です。間違えても、ヒントを使っても、ポイントは減りません。'));
  P[curTab].forEach(x=>app.append(x));
 }
-function start(){
- curTab='home';
- const rv=shuf(Object.keys(S.t).filter(k=>S.t[k].rev));
- let out=[];rv.slice(0,3).forEach(t=>out.push(shuf(Q.filter(x=>x[0]===t))[0]));
- {const bq=shuf(Q.filter(x=>isB(x)&&(S.auto||S.sel.includes(x[0]))&&!out.includes(x)));if(bq.length&&out.length<8)out.push(bq[0])}
- shuf(Q.filter(x=>(S.auto||S.sel.includes(x[0]))&&!out.includes(x))).forEach(x=>{if(out.length<8)out.push(x)});
- shuf(Q.filter(x=>!out.includes(x))).forEach(x=>{if(out.length<8)out.push(x)});
- sess={qs:shuf(out),i:0,res:[],earn:0,mast:[],t0:Date.now()};show();
+function start(ext){
+ curTab='home';const N=10,pool=Q.filter(x=>S.auto||S.sel.includes(x[0])),sq=S.sq||{};
+ const sid=x=>sq[Q.indexOf(x)]||0;let out=[];
+ const pick=c=>{c=c.filter(x=>!out.includes(x));if(!c.length)return null;const m=Math.min(...c.map(sid));return shuf(c.filter(x=>sid(x)===m))[0]};
+ const add1=x=>{if(x&&out.length<N)out.push(x)};
+ if(!ext)shuf(Object.keys(S.t).filter(k=>S.t[k].rev)).slice(0,3).forEach(t=>add1(pick(Q.filter(x=>x[0]===t))));
+ for(let i=0;i<(ext?5:1);i++)add1(pick(pool.filter(isB)));
+ const cnt=t=>((S.t[t]&&S.t[t].n)||0)+Math.random()*3;
+ const th=[...new Set(pool.map(x=>x[0]))].map(t=>[t,cnt(t)]).sort((a,b)=>a[1]-b[1]).map(x=>x[0]);
+ for(let r=0;r<3&&out.length<N;r++)th.forEach(t=>{if(out.length<N&&(r>0||!out.some(x=>x[0]===t)))add1(pick(pool.filter(x=>x[0]===t)))});
+ shuf(Q).forEach(x=>{if(out.length<N&&!out.includes(x))out.push(x)});
+ sess={qs:shuf(out),i:0,res:[],earn:0,mast:[],t0:Date.now(),ext:!!ext};show();
 }
-function sessEv(y){const c=k=>sess.res.filter(x=>x===k).length;ev(y,{n:sess.res.length,ok:c('ok'),dk:c('dk'),ng:c('ng'),s:Math.round((Date.now()-sess.t0)/1000),a:sess.i+1})}
+function sessEv(y){y=(sess.ext?'x':'')+y;const c=k=>sess.res.filter(x=>x===k).length;ev(y,{n:sess.res.length,ok:c('ok'),dk:c('dk'),ng:c('ng'),s:Math.round((Date.now()-sess.t0)/1000),a:sess.i+1})}
 function pq(t){const p=h('p','q');t.split(/(\( ___ \)|___)/).forEach(x=>{if(x==='( ___ )'||x==='___'){const b=h('span','bl','\u00a0');b.setAttribute('aria-label','空欄');p.append(b)}else if(x)p.append(document.createTextNode(x))});return p}
 function show(){
  setTabbar(false);app.className='';app.innerHTML='';done=false;hn=0;
@@ -845,7 +849,7 @@ function show(){
 function fin(kind){
  done=true;const q=sess.qs[sess.i],ty=T[q[0]];
  const t=S.t[q[0]]=S.t[q[0]]||{rev:0,s:0,l:''};
- const dr=day();dr[kind]=(dr[kind]||0)+1;t.n=(t.n||0)+1;if(kind==='ok')t.c=(t.c||0)+1;
+ const dr=day();dr[kind]=(dr[kind]||0)+1;{S.sq=S.sq||{};const id=Q.indexOf(q);S.sq[id]=(S.sq[id]||0)+1}t.n=(t.n||0)+1;if(kind==='ok')t.c=(t.c||0)+1;
  if(kind==='ok'){sess.earn+=add(3,'q');
   if(t.rev&&t.l!==today()){t.s++;t.l=today();
    if(t.s>=3){t.rev=0;t.s=0;t.l='';t.mc=(t.mc||0)+1;(t.md=t.md||[]).push(today());sess.earn+=add(200,'m');sess.mast.push(ty[0])}}}
@@ -864,19 +868,21 @@ function fin(kind){
 function result(){
  const dd=day(),ok=sess.res.filter(x=>x==='ok').length,dkn=sess.res.filter(x=>x==='dk').length;
  const bn=Math.round(30*ok/sess.qs.length);
- sess.earn+=add(Math.max(0,bn-(dd.b||0)));dd.b=Math.max(dd.b||0,bn);
- if(!dd.done){dd.done=1;
+ if(sess.ext){dd.x=(dd.x||0)+1;if(!dd.star){dd.star=1;S.stars=(S.stars||0)+1;sess.newStar=1;if(S.stars%5===0){sess.earn+=add(100);sess.sb=1}}}
+ else{sess.earn+=add(Math.max(0,bn-(dd.b||0)));dd.b=Math.max(dd.b||0,bn)}
+ if(!sess.ext&&!dd.done){dd.done=1;
   const n=Object.keys(S.d).filter(k=>k>=wk()&&S.d[k].done).length;
   if(n>=5&&!S.w[wk()]){S.w[wk()]=1;sess.earn+=add(200);sess.comp=1}
   const mm=mon(),md=Object.keys(S.d).filter(k=>k.slice(0,7)===month()&&S.d[k].done).length;
   if(md>=20&&!mm.a){mm.a=1;sess.earn+=add(500)}}
  save();sessEv('end');
- app.append(h('h1',0,'今日の結果'));
+ app.append(h('h1',0,sess.ext?'延長戦の結果':'今日の結果'));
  const c=h('div','card');
  c.append(h('p','sub','正解'),h('p','big',ok+' / '+sess.qs.length));
  if(dkn)c.append(h('p',0,'「わからない」と言えた問題：'+dkn+'問'));
  if(sess.mast.length){c.append(h('p',0,'克服したテーマ：'));const u=h('ul');sess.mast.forEach(x=>u.append(h('li',0,x)));c.append(u)}
- {const wn=Object.keys(S.d).filter(k=>k>=wk()&&k<addDays(wk(),7)&&S.d[k].done).length;c.append(h('p',0,sess.comp?'今週のスタンプがコンプしました！':'今週のスタンプ：'+Math.min(wn,5)+' / 5'))}
+ if(sess.ext)c.append(h('p',0,sess.sb?'★が5個そろいました！ +100 pt':sess.newStar?'★ を獲得：'+((S.stars%5)||5)+' / 5':'今日の★は獲得済みです'));
+ else{const wn=Object.keys(S.d).filter(k=>k>=wk()&&k<addDays(wk(),7)&&S.d[k].done).length;c.append(h('p',0,sess.comp?'今週のスタンプがコンプしました！':'今週のスタンプ：'+Math.min(wn,5)+' / 5'))}
  c.append(h('p','sub','今日のポイント：+'+sess.earn+' pt（今月の合計 '+mon().t.toLocaleString()+' pt）'));
  app.append(c);
  const b=h('button','main','ホームに戻る');b.onclick=home;app.append(b);
