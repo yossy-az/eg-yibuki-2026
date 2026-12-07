@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>英文法トレーニング</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="英文法">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#f1f4f9">
+<link rel="apple-touch-icon" href="icon.png">
 <style>
 :root{--bg:#f1f4f9;--card:#fff;--ink:#14213d;--sub:#5a6578;--line:#d3dae6;--ac:#1f3a8a;--on:#fff;--ok:#16794a;--okb:#e2f3ea;--ng:#b3261e;--ngb:#fbe8e6;--chip:#e6ebf4;--dk:#8a5a00;--dkb:#fff1d6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1324;--card:#172039;--ink:#e8ecf6;--sub:#9aa6bd;--line:#2a3555;--ac:#8fa8ff;--on:#0d1324;--ok:#6fd49b;--okb:#13301f;--ng:#ff8a80;--ngb:#3a1a18;--chip:#222c48;--dk:#ffd27a;--dkb:#3a2d10}}
@@ -25,7 +31,12 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--ac);outline-off
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{min-height:40px;padding:6px 12px;border-radius:999px;border:1.5px solid var(--line);background:transparent;font-size:14px}
 .chip.on{background:var(--chip);border-color:var(--ac);font-weight:600}
-.dots{display:flex;gap:6px;margin-bottom:10px}
+.dots{display:flex;gap:6px;margin-bottom:0;flex:1}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.x{flex:none;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);font-size:22px;line-height:1;color:var(--sub)}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center;z-index:10}
+.sheet{background:var(--card);width:100%;max-width:520px;border-radius:18px 18px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom))}
+.sheet h2{font-size:18px;margin:0 0 6px}.sheet p{margin:0 0 14px;color:var(--sub);font-size:14px}
 .dots i{flex:1;height:6px;border-radius:3px;background:var(--line)}
 .dots i.ok{background:var(--ok)}.dots i.ng{background:var(--ng)}.dots i.dk{background:var(--dk)}.dots i.cur{background:var(--ac)}
 .q{font-size:22px;line-height:1.5;margin:0 0 14px;font-weight:600}
@@ -388,6 +399,8 @@ function home(){
  app.innerHTML='';const P={home:[],log:[],set:[]};setTabbar(true);app.className='tabs';app.append(h('h1',0,{home:'英文法トレーニング',log:'記録',set:'設定'}[curTab]));
  const m=mon(),wd=Object.keys(S.d).filter(k=>k>=wk()&&S.d[k].done).length;
 
+ if(!S.seen&&curTab==='home'){const fr=h('div','card');fr.append(h('p','sub','はじめに'),h('p','hl','1日8問。わからない問題は「わからない」を押せばOK。'),h('p','hl','間違えても、ヒントを使っても、ポイントは減りません。'));
+  const ok=h('button','ghost','わかった');ok.onclick=()=>{S.seen=1;save();home()};fr.append(ok);P.home.push(fr)}
  const dr0=S.d[today()]||{},n0=(dr0.ok||0)+(dr0.dk||0)+(dr0.ng||0),goal=8,pc=Math.min(1,n0/goal);
  const rc=h('div','card ring');
  const NS='http://www.w3.org/2000/svg',sv=document.createElementNS(NS,'svg');
@@ -478,7 +491,15 @@ function show(){
  setTabbar(false);app.className='';app.innerHTML='';done=false;hn=0;
  if(sess.i>=sess.qs.length)return result();
  const q=sess.qs[sess.i],ty=T[q[0]];
- const d=h('div','dots');sess.qs.forEach((_,k)=>d.append(h('i',k<sess.res.length?sess.res[k]:k===sess.i?'cur':'')));app.append(d);
+ const d=h('div','dots');sess.qs.forEach((_,k)=>d.append(h('i',k<sess.res.length?sess.res[k]:k===sess.i?'cur':'')));
+ const top=h('div','top'),xb=h('button','x','×');xb.setAttribute('aria-label','ここでやめる');
+ xb.onclick=()=>{if(!sess.res.length&&!done){curTab='home';return home()}
+  const ov=h('div','ov'),sh=h('div','sheet');
+  sh.append(h('h2',0,'ここで終わりにする？'),h('p',0,'ここまでのポイントは、もう入っています。最後まで進めると、完了ボーナスも入ります。'));
+  const k=h('button','main','続ける'),e=h('button','ghost','ホームに戻る');e.style.cssText='width:100%;margin-top:8px';
+  k.onclick=()=>ov.remove();e.onclick=()=>{ov.remove();curTab='home';home()};
+  sh.append(k,e);ov.append(sh);document.body.append(ov)};
+ top.append(d,xb);app.append(top);
  const c=h('div','card');
  c.append(h('p','sub',{c:'選択',w:'並べ替え',t:'英作'}[q[1]]),h('p','q',q[2]));
  if(q[1]==='c'){
@@ -493,7 +514,9 @@ function show(){
   shuf(q[4].map((_,k)=>k)).forEach(k=>{const b=h('button','tok',q[4][k]);b.dataset.k=k;b.onclick=()=>{if(done)return;pk.push(k);draw()};pl.append(b)});
   const okb=h('button','main','答え合わせ');
   okb.onclick=()=>{if(done||!pk.length)return;fin(okAns(q,pk.map(k=>q[4][k]).join(' '))?'ok':'ng')};
-  c.append(bt,pl,okb);
+  const rs=h('button','ghost','やりなおし');rs.onclick=()=>{if(done)return;pk.length=0;draw()};
+  const rw=h('div');rw.style.cssText='display:flex;gap:8px';okb.style.flex='1';rw.append(rs,okb);
+  c.append(bt,pl,rw);
  }else{
   const i=h('input');i.setAttribute('autocapitalize','none');i.setAttribute('autocorrect','off');i.setAttribute('spellcheck','false');i.setAttribute('aria-label','答えを入力');i.placeholder='ここに英語で書く';
   const b=h('button','main','答え合わせ');
