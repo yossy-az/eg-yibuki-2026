@@ -52,6 +52,9 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--ac);outline-off
 .tmap{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:8px 0}.tc{border:0;border-radius:10px;height:44px;font-size:10px;font-weight:700;padding:0;line-height:1.15;letter-spacing:-.3px;overflow:hidden}
 .tc.s0{background:var(--chip);color:var(--sub)}.tc.s1{background:#f6a04d;color:#3a1d00}.tc.s2{background:var(--ok);color:#fff}
 .lg{font-size:12px;color:var(--sub);margin:4px 0}.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}.dot.s0{background:var(--chip);border:1px solid var(--line)}.dot.s1{background:#f6a04d}.dot.s2{background:var(--ok)}
+.calh{display:flex;align-items:center;justify-content:space-between;margin:2px 0 6px}.calt{font-weight:700;font-size:15px}.calb{border:0;background:var(--chip);color:var(--ink);width:36px;height:32px;border-radius:10px;font-size:18px;line-height:1;padding:0}.calb:disabled{opacity:.35}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}.cal b{font-size:11px;color:var(--sub);font-weight:500}.cal i{display:block}
+.cd{height:34px;display:flex;align-items:center;justify-content:center;border-radius:10px;font-size:13px;color:var(--ink)}.cd.on{background:var(--ok);color:#fff;font-weight:700}.cd.rest{border:1.5px dashed var(--line);color:var(--sub)}.cd.t{outline:2px solid var(--ac);outline-offset:-1px}.cd.f{opacity:.4}.cd sup{font-size:8px;margin-left:1px;line-height:1}
 .bl{display:inline-block;min-width:3.2em;height:1.1em;vertical-align:-.15em;margin:0 .1em;border-radius:6px;background:var(--chip);border-bottom:3px solid var(--ac)}
 .q{font-size:22px;line-height:1.5;margin:0 0 14px;font-weight:600}
 .opts{display:grid;gap:10px}
@@ -755,11 +758,18 @@ function home(){
   const lb=document.createElementNS(NS,'text');lb.setAttribute('x',px(W-1));lb.setAttribute('y',py(cum[W-1])-9);lb.setAttribute('text-anchor','end');lb.setAttribute('font-size','13');lb.setAttribute('font-weight','700');lb.setAttribute('fill','currentColor');lb.textContent=cum[W-1]+' 個';sv2.append(lb);
   gc.append(sv2);gc.append(h('p','note','8週間（右が今週）'))}
  P.log.push(gc);
- const hmc=h('div','card');hmc.append(h('p','sub','取り組んだ日'));
- const hm=h('div','hm'),rs=S.rest||{};
- for(let i=0;i<W;i++){const col=h('div');for(let j=0;j<7;j++){const k=addDays(addDays(wk(),-7*(W-1-i)),j);
-  col.append(h('i',(S.d[k]&&S.d[k].done?'on':rs[k]?'rest':'')+(k===today()?' t':'')+(k>today()?' f':'')))}hm.append(col)}
- hmc.append(hm,h('p','note','色がついた日が取り組んだ日。点線はお休み。'));P.log.push(hmc);
+ {const hmc=h('div','card'),body=h('div');let cmo=today().slice(0,7);
+  const draw=()=>{body.innerHTML='';const [Y,M]=cmo.split('-').map(Number),rs=S.rest||{};
+   const hd=h('div','calh'),pv=h('button','calb','‹'),nx=h('button','calb','›');pv.setAttribute('aria-label','前の月');nx.setAttribute('aria-label','次の月');
+   hd.append(pv,h('span','calt',Y+'年'+M+'月'),nx);
+   pv.onclick=()=>{cmo=dk(new Date(Y,M-2,1)).slice(0,7);draw()};nx.onclick=()=>{cmo=dk(new Date(Y,M,1)).slice(0,7);draw()};nx.disabled=cmo>=today().slice(0,7);
+   const g=h('div','cal');['月','火','水','木','金','土','日'].forEach(x=>g.append(h('b',0,x)));
+   const off=(new Date(Y,M-1,1).getDay()+6)%7,dim=new Date(Y,M,0).getDate();let nd=0;
+   for(let i=0;i<off;i++)g.append(h('i'));
+   for(let d=1;d<=dim;d++){const k=Y+'-'+pad(M)+'-'+pad(d),r=S.d[k];if(r&&r.done)nd++;
+    const c=h('span','cd'+(r&&r.done?' on':rs[k]?' rest':'')+(k===today()?' t':'')+(k>today()?' f':''),String(d));if(r&&r.star)c.append(h('sup',0,'★'));g.append(c)}
+   body.append(hd,g,h('p','note',M+'月は '+nd+' 日、取り組みました。　緑＝取り組んだ日　点線＝お休み　★＝延長戦'))};
+  draw();hmc.append(h('p','sub','取り組んだ日'),body);P.log.push(hmc)}
  const g=h('div','card');g.append(h('p','sub','出題テーマ'));
  const seg=h('div','seg');
  [[true,'おまかせ'],[false,'自分で選ぶ']].forEach(([v,l])=>{const b=h('button',S.auto===v?'on':'',l);b.onclick=()=>{S.auto=v;save();home()};seg.append(b)});
