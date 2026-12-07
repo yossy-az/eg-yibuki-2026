@@ -37,7 +37,10 @@ textarea{font-size:13px;min-height:70px}
 .built{min-height:54px;border-bottom:2px solid var(--line);padding:6px 0;margin-bottom:12px;display:flex;flex-wrap:wrap;gap:6px}
 .pool{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
 .tok{min-height:44px;padding:6px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);font-size:18px}
-.built .tok{background:var(--chip)}
+.built{gap:0 6px;align-items:center;font-size:21px}
+.built .tok{min-height:40px;padding:4px 2px;border:0;border-radius:0;background:transparent;font-size:21px;font-weight:500}
+.built .tok:active{color:var(--ng)}
+.built:empty::before{content:'ここに英文ができます';color:var(--sub);font-size:15px}
 .tok[disabled]{opacity:.35}
 .step{display:flex;gap:10px;padding:8px 12px;margin-top:6px;border-radius:10px;background:var(--chip);font-size:15px}
 .step b{flex:none;width:72px;color:var(--ac)}
@@ -377,9 +380,9 @@ let sess,done,hn;
 let curTab='home';
 function setTabbar(on){let t=document.getElementById('tb');if(!on){if(t)t.remove();return}
  if(!t){t=h('nav');t.id='tb';document.body.append(t)}t.innerHTML='';
- [['home','ホーム'],['log','きろく'],['set','せってい']].forEach(([k,l])=>{const b=h('button',curTab===k?'on':'',l);b.onclick=()=>{curTab=k;home();scrollTo(0,0)};t.append(b)})}
+ [['home','ホーム'],['log','記録'],['set','設定']].forEach(([k,l])=>{const b=h('button',curTab===k?'on':'',l);b.onclick=()=>{curTab=k;home();scrollTo(0,0)};t.append(b)})}
 function home(){
- app.innerHTML='';const P={home:[],log:[],set:[]};setTabbar(true);app.className='tabs';app.append(h('h1',0,{home:'英文法トレーニング',log:'きろく',set:'せってい'}[curTab]));
+ app.innerHTML='';const P={home:[],log:[],set:[]};setTabbar(true);app.className='tabs';app.append(h('h1',0,{home:'英文法トレーニング',log:'記録',set:'設定'}[curTab]));
  const m=mon(),wd=Object.keys(S.d).filter(k=>k>=wk()&&S.d[k].done).length;
 
  const dr0=S.d[today()]||{},n0=(dr0.ok||0)+(dr0.dk||0)+(dr0.ng||0),goal=8,pc=Math.min(1,n0/goal);
