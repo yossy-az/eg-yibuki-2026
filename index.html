@@ -36,7 +36,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--ac);outline-off
 .x{flex:none;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);font-size:22px;line-height:1;color:var(--sub)}
 .ov{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center;z-index:10}
 .sheet{background:var(--card);width:100%;max-width:520px;border-radius:18px 18px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom))}
-.mp{text-align:center;max-height:88vh;overflow:auto}.mp .mw{font-size:16px;font-weight:700;color:var(--text,inherit)}.mp .note{font-size:13px}.tr4{display:flex;gap:6px;justify-content:center;margin-top:8px}.t4{flex:1;text-align:center;font-size:11px;color:var(--sub)}.t4.lk img{filter:grayscale(1);opacity:.25}.t4.cur{outline:2px solid #c97b3a;border-radius:8px}.sg{font-size:12px;color:var(--sub);margin:12px 0 6px}.sgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.sl{background:none;border:0;padding:2px;font:inherit;font-size:10px;color:var(--sub);cursor:pointer}.sl span{display:block;margin-top:2px}.sl.em{color:var(--sub)}
+.mp{text-align:center;max-height:88vh;overflow:auto}.mp .mw{font-size:16px;font-weight:700;color:var(--text,inherit)}.mp .note{font-size:13px}.tr4{display:flex;gap:6px;justify-content:center;margin-top:8px}.t4{flex:1;text-align:center;font-size:11px;color:var(--sub)}.t4.lk img{filter:grayscale(1);opacity:.25}.t4.cur{outline:2px solid #c97b3a;border-radius:8px}.sgl{font-size:12px;color:var(--sub);margin:12px 0 6px}.sgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.sl{background:none;border:0;padding:2px;font:inherit;font-size:10px;color:var(--sub);cursor:pointer}.sl span{display:block;margin-top:2px}.sl.em{color:var(--sub)}
 .sheet h2{font-size:18px;margin:0 0 6px}.sheet p{margin:0 0 14px;color:var(--sub);font-size:14px}
 .dots i{flex:1;height:6px;border-radius:3px;background:var(--line)}
 .dots i.ok{background:var(--ok)}.dots i.ng{background:var(--ng)}.dots i.dk{background:var(--dk)}.dots i.cur{background:var(--ac)}
@@ -1310,7 +1310,7 @@ function shelfCard(){
  ['続ける','量','質','姿勢','特別','保護者が授与'].forEach(g=>{
   const ms=MD.filter(m=>m.g===g&&(gotM(m)||(!m.hid&&!m.p&&!m.off)||(!m.hid&&!m.p&&m.off)));
   if(!ms.length)return;
-  c.append(h('p','sg',g));const grid=h('div','sgrid');
+  c.append(h('p','sgl',g));const grid=h('div','sgrid');
   ms.forEach(m=>{const hi=m.t===4?(()=>{const v=me[m.id]||{};for(let i=3;i>=0;i--)if(v[TIERS[i]])return i;return -1})():(gotM(m)?0:-1);
    const b=h('button','sl'+(hi<0?' em':''));b.setAttribute('aria-label',m.n+(hi<0?'（まだ）':'')); b.append(hi<0?emptySlot(56):medalImg(m,hi,56),h('span',0,m.n));
    b.onclick=()=>medalSheet(m,hi<0?0:hi,false,null);grid.append(b)});
