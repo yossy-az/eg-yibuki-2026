@@ -955,12 +955,12 @@ const isB=x=>/basketball|player|coach|court|three-point|team/i.test(x[2]+' '+x[3
 let curTab='home';
 function setTabbar(on){let t=document.getElementById('tb');if(!on){if(t)t.remove();return}
  if(!t){t=h('nav');t.id='tb';document.body.append(t)}t.innerHTML='';
- [['home','ホーム','<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/><path d="M10 20v-6h4v6"/>'],['log','記録','<path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/>'],['set','設定','<path d="M10.08 4.85 L10.28 2.25 L13.72 2.25 L13.92 4.85 L15.70 5.59 L17.68 3.89 L20.11 6.32 L18.41 8.30 L19.15 10.08 L21.75 10.28 L21.75 13.72 L19.15 13.92 L18.41 15.70 L20.11 17.68 L17.68 20.11 L15.70 18.41 L13.92 19.15 L13.72 21.75 L10.28 21.75 L10.08 19.15 L8.30 18.41 L6.32 20.11 L3.89 17.68 L5.59 15.70 L4.85 13.92 L2.25 13.72 L2.25 10.28 L4.85 10.08 L5.59 8.30 L3.89 6.32 L6.32 3.89 L8.30 5.59Z"/><circle cx="12" cy="12" r="3"/>']].forEach(([k,l,ic])=>{
+ [['home','ホーム','<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/><path d="M10 20v-6h4v6"/>'],['log','記録','<path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/>'],['med','メダル','<circle cx="12" cy="15" r="5.5"/><path d="M8.5 10.5 6 3h4l2 4 2-4h4l-2.5 7.5"/>'],['set','設定','<path d="M10.08 4.85 L10.28 2.25 L13.72 2.25 L13.92 4.85 L15.70 5.59 L17.68 3.89 L20.11 6.32 L18.41 8.30 L19.15 10.08 L21.75 10.28 L21.75 13.72 L19.15 13.92 L18.41 15.70 L20.11 17.68 L17.68 20.11 L15.70 18.41 L13.92 19.15 L13.72 21.75 L10.28 21.75 L10.08 19.15 L8.30 18.41 L6.32 20.11 L3.89 17.68 L5.59 15.70 L4.85 13.92 L2.25 13.72 L2.25 10.28 L4.85 10.08 L5.59 8.30 L3.89 6.32 L6.32 3.89 L8.30 5.59Z"/><circle cx="12" cy="12" r="3"/>']].forEach(([k,l,ic])=>{
   const b=h('button',curTab===k?'on':'');b.setAttribute('aria-label',l);if(curTab===k)b.setAttribute('aria-current','page');
   b.innerHTML='<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ic+'</svg><span>'+l+'</span>';
   b.onclick=()=>{curTab=k;home();scrollTo(0,0)};t.append(b)})}
 function home(){
- app.innerHTML='';const P={home:[],log:[],set:[]};setTabbar(true);app.className='tabs';app.append(h('h1',0,{home:'Tip-off',log:'記録',set:'設定'}[curTab]));
+ app.innerHTML='';const P={home:[],log:[],med:[],set:[]};setTabbar(true);app.className='tabs';app.append(h('h1',0,{home:'Tip-off',log:'記録',med:'メダル',set:'設定'}[curTab]));
  const m=mon(),wd=Object.keys(S.d).filter(k=>k>=wk()&&S.d[k].done).length;
 
  if(!S.seen&&curTab==='home'){setTimeout(()=>{if(document.querySelector('.ov'))return;const ov=h('div','ov'),sh=h('div','sheet');
@@ -1006,7 +1006,7 @@ function home(){
  c.append(h('p','sub','今月の合計'),h('p','big',m.t.toLocaleString()+' pt'));
  c.append(h('p','sub','今週のスタンプ：'+wd+' 日（5日でコンプ）'));
  c.append(h('p','sub','セットのボーナスは、正解数に応じて増えます。月に20日取り組むと、特別ボーナスもあります。'));
- P.log.push(c);P.log.push(shelfCard());P.log.push(unitShelf());
+ P.log.push(c);P.med.push(shelfCard());P.med.push(unitShelf());
  const cm=h('div','card');cm.style.padding='10px 14px';
  const stRow=h('div','stamps'),wkd=Object.keys(S.d).filter(k=>k>=wk()&&k<addDays(wk(),7)&&S.d[k].done).length,rst=S.rest||{};
  ['月','火','水','木','金','土','日'].forEach((l,i)=>{const k=addDays(wk(),i),dn=S.d[k]&&S.d[k].done;
@@ -1327,7 +1327,7 @@ function unitShelf(){const me=S.me||{},c=h('div','card shelf');let n=0;UM.forEac
  UM.forEach(u=>{const ms=MDB['unit_'+u[0]+'_master'],bt=MDB['unit_'+u[0]+'_batchiri'],gm=!!me[ms.id],gb=!!me[bt.id],m=gm?ms:bt;
   const b=h('button','sl'+(gm||gb?'':' em'));b.setAttribute('aria-label',u[1]+(gm?' マスター':gb?' バッチリ':'（まだ）'));b.append(gm||gb?medalImg(m,0,56):emptySlot(56),h('span',0,u[1]));b.onclick=()=>medalSheet(m,0,false,null);g.append(b)});
  c.append(g);return c}
-const VER='20261208001326';
+const VER='20261208002222';
 {try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j&&j.v&&j.v!==VER&&sessionStorage.getItem('eg1v')!==j.v){sessionStorage.setItem('eg1v',j.v);location.replace(location.pathname+'?v='+j.v)}}).catch(()=>{})}catch(e){}}
 home();flush();
 {const sp=document.getElementById('splash');let to;const go=()=>{clearTimeout(to);sp.classList.add('out');setTimeout(()=>sp.remove(),600)};sp.onclick=go;to=setTimeout(go,3200)}
