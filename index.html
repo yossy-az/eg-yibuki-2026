@@ -54,13 +54,13 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--ac);outline-off
 .tmap{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:8px 0}.tc{border:0;border-radius:10px;height:44px;font-size:10px;font-weight:700;padding:0;line-height:1.15;letter-spacing:-.2px;overflow:hidden;white-space:pre-line}
 .tc.s0{background:var(--chip);color:var(--sub)}.tc.s1{background:#f6a04d;color:#3a1d00}.tc.s2{background:var(--ok);color:#fff}
 .lg{font-size:12px;color:var(--sub);margin:4px 0}.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}.dot.s0{background:var(--chip);border:1px solid var(--line)}.dot.s1{background:#f6a04d}.dot.s2{background:var(--ok)}
-.calh{display:flex;align-items:center;justify-content:space-between;margin:2px 0 6px}.calt{font-weight:700;font-size:15px}.calb{border:0;background:var(--chip);color:var(--ink);width:36px;height:32px;border-radius:10px;font-size:18px;line-height:1;padding:0}.calb:disabled{opacity:.35}
+.calh{display:flex;align-items:center;justify-content:space-between;margin:2px 0 6px}.calt{font-weight:700;font-size:15px}.calb{border:0;background:var(--chip);color:var(--ink);width:44px;height:40px;border-radius:12px;font-size:20px;line-height:1;padding:0}.calb:disabled{opacity:.35}
 .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}.cal b{font-size:11px;color:var(--sub);font-weight:500}.cal i{display:block}
 .cd{height:34px;display:flex;align-items:center;justify-content:center;border-radius:10px;font-size:13px;color:var(--ink)}.cd.on{background:var(--ok);color:#fff;font-weight:700}.cd.rest{border:1.5px dashed var(--line);color:var(--sub)}.cd.t{outline:2px solid var(--ac);outline-offset:-1px}.cd.f{opacity:.4}.cd sup{font-size:8px;margin-left:1px;line-height:1}
 .tc.pk{outline:3px solid var(--ac);outline-offset:1px}
 .tg{display:inline-block;margin-left:8px;font-size:12px;font-weight:600;padding:2px 8px;border-radius:8px;background:var(--chip);color:var(--sub);vertical-align:2px}
 .tg.s0{background:var(--chip);color:var(--sub)}.tg.s1{background:#f6a04d;color:#3a1d00}.tg.s2{background:var(--ok);color:#fff}
-.prev{flex:none;border:0;background:var(--chip);color:var(--sub);font-size:12px;height:34px;padding:0 12px;border-radius:17px;white-space:nowrap}
+.prev{flex:none;border:0;background:var(--chip);color:var(--sub);font-size:12px;height:40px;padding:0 14px;border-radius:20px;white-space:nowrap}
 .rv{border-top:1px solid var(--line);padding:10px 0}.rv .q{font-size:17px;margin:2px 0 6px}.rv p{margin:0 0 6px}
 .bl{display:inline-block;min-width:3.2em;height:1.1em;vertical-align:-.15em;margin:0 .1em;border-radius:6px;background:var(--chip);border-bottom:3px solid var(--ac)}
 .q{font-size:22px;line-height:1.5;margin:0 0 14px;font-weight:600}
@@ -90,7 +90,7 @@ ul{padding-left:20px;margin:6px 0}
 .st{width:36px;height:36px;border-radius:50%;border:1.5px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;color:var(--on)}
 .st.on{background:var(--ok);border-color:var(--ok)}.st.rest{border-style:dashed;color:var(--sub);font-weight:500;font-size:13px}.st.today{border-color:var(--ac);border-width:2.5px}
 .cap{display:flex;justify-content:space-between;align-items:center}
-.link{background:none;border:0;color:var(--ac);font-size:13px;padding:4px 0;text-decoration:underline}
+.link{background:none;border:0;color:var(--ac);font-size:13px;padding:12px 0 12px 12px;text-decoration:underline}
 #tb{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
 #tb button{flex:1;min-height:52px;border:0;background:transparent;font-size:11px;color:var(--sub);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
 #tb button.on{color:var(--ac);font-weight:700}
@@ -679,8 +679,9 @@ function home(){
  app.innerHTML='';const P={home:[],log:[],set:[]};setTabbar(true);app.className='tabs';app.append(h('h1',0,{home:'Tip-off',log:'記録',set:'設定'}[curTab]));
  const m=mon(),wd=Object.keys(S.d).filter(k=>k>=wk()&&S.d[k].done).length;
 
- if(!S.seen&&curTab==='home'){const fr=h('div','card');fr.append(h('p','sub','はじめに'),h('p','hl','1日10問。わからない問題は「わからない」を押せばOK。'),h('p','hl','間違えても、ヒントを使っても、ポイントは減りません。'),h('p','hl','がんばりの記録は、お父さんにも届きます。'));
-  const ok=h('button','ghost','わかった');ok.onclick=()=>{S.seen=1;save();home()};fr.append(ok);P.home.push(fr)}
+ if(!S.seen&&curTab==='home'){setTimeout(()=>{if(document.querySelector('.ov'))return;const ov=h('div','ov'),sh=h('div','sheet');
+  sh.append(h('h2',0,'はじめに'),h('p',0,'1日10問。わからない問題は「わからない」を押せばOK。'),h('p',0,'間違えても、ヒントを使っても、ポイントは減りません。'),h('p',0,'がんばりの記録は、お父さんにも届きます。'));
+  const ok=h('button','main','わかった');ok.onclick=()=>{S.seen=1;save();ov.remove()};sh.append(ok);ov.append(sh);document.body.append(ov)},0)}
  const dr0=S.d[today()]||{},n0=(dr0.ok||0)+(dr0.dk||0)+(dr0.ng||0),goal=10,pc=Math.min(1,n0/goal);
  const rc=h('div','card ring');
  const NS='http://www.w3.org/2000/svg',sv=document.createElementNS(NS,'svg');
@@ -716,7 +717,7 @@ function home(){
   ids.forEach(k=>{const [st]=tstate(k);const c=h('button','tc s'+st,SH[k]||nm(k));c.setAttribute('aria-label',nm(k)+'：'+LB[st]);c.onclick=()=>{info.textContent=T[k][0]+'（'+T[k][1]+'）：'+LB[st];tb.textContent='「'+nm(k)+'」を特訓する（10問）';tb.style.display='block';tb.onclick=()=>start(false,k)};grid.append(c)});
   const lg=h('p','lg');[['s2','バッチリ'],['s1','もう少し'],['s0','これから']].forEach(([c,t])=>{const d=h('i','dot '+c);lg.append(d,document.createTextNode(t+'　'))});
   const g2=ids.filter(k=>tstate(k)[0]===1).sort((a,b)=>tstate(a)[1]-tstate(b)[1]).slice(0,2);
-  mc2.append(grid,lg,info,tb,h('p','hl',g2.length?'いま伸ばしどころ：'+g2.map(nm).join('、'):'まずは10問から。ここに「伸ばしどころ」が出ます。'));P.log.push(mc2)}
+  mc2.append(grid,lg,info,tb,h('p','hl',g2.length?'いま伸ばしどころ：'+g2.map(nm).join('、'):'まずは10問から。ここに「伸ばしどころ」が出ます。'));P.log.unshift(mc2)}
  const c=h('div','card');
  c.append(h('p','sub','今月の合計'),h('p','big',m.t.toLocaleString()+' pt'));
  c.append(h('p','sub','今週のスタンプ：'+wd+' 日（5日でコンプ）'));
@@ -912,7 +913,7 @@ function fin(kind,mine){
  if(kind!=='ok')fb.append(h('p',0,'正解：'+q[3]));
  fb.append(h('p',0,ty[2]));
  if(kind==='dk')fb.append(h('p',0,'正直に言えるのは、力がつく一歩です。'));
- if(kind!=='ok')fb.append(h('p',0,'「'+ty[0]+'」を「もういちどリスト」に追加しました。'));
+ if(kind!=='ok')fb.append(h('p','note','「'+tname(q[0])+'」は、あとでまた出てきます。'));
  const n=h('button','main',sess.i===sess.qs.length-1?'結果を見る':'次へ');n.style.marginTop='8px';
  n.onclick=()=>{sess.i++;show();scrollTo(0,0)};fb.append(n);n.focus();
 }
@@ -942,7 +943,7 @@ function result(){
  if(miss.length){const mb=h('button','ghost','間違えた問題を見る（'+miss.length+'問）');mb.style.cssText='width:100%;margin-bottom:8px';mb.onclick=()=>reviewSheet(miss,'間違えた問題');app.append(mb)}
  const b=h('button','main','ホームに戻る');b.onclick=home;app.append(b);
 }
-const VER='20261207150306';
+const VER='20261207150413';
 {try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j&&j.v&&j.v!==VER&&sessionStorage.getItem('eg1v')!==j.v){sessionStorage.setItem('eg1v',j.v);location.replace(location.pathname+'?v='+j.v)}}).catch(()=>{})}catch(e){}}
 home();flush();
 {const sp=document.getElementById('splash');let to;const go=()=>{clearTimeout(to);sp.classList.add('out');setTimeout(()=>sp.remove(),600)};sp.onclick=go;to=setTimeout(go,3200)}
