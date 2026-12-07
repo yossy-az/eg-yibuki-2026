@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>英文法トレーニング</title>
+<style>
+:root{--bg:#f1f4f9;--card:#fff;--ink:#14213d;--sub:#5a6578;--line:#d3dae6;--ac:#1f3a8a;--on:#fff;--ok:#16794a;--okb:#e2f3ea;--ng:#b3261e;--ngb:#fbe8e6;--chip:#e6ebf4;--dk:#8a5a00;--dkb:#fff1d6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1324;--card:#172039;--ink:#e8ecf6;--sub:#9aa6bd;--line:#2a3555;--ac:#8fa8ff;--on:#0d1324;--ok:#6fd49b;--okb:#13301f;--ng:#ff8a80;--ngb:#3a1a18;--chip:#222c48;--dk:#ffd27a;--dkb:#3a2d10}}
+:root[data-theme="dark"]{--bg:#0d1324;--card:#172039;--ink:#e8ecf6;--sub:#9aa6bd;--line:#2a3555;--ac:#8fa8ff;--on:#0d1324;--ok:#6fd49b;--okb:#13301f;--ng:#ff8a80;--ngb:#3a1a18;--chip:#222c48;--dk:#ffd27a;--dkb:#3a2d10}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 -apple-system,"Hiragino Sans","Noto Sans JP",system-ui,sans-serif}
+main{max-width:520px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:21px;margin:0 0 12px;line-height:1.4}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
+.sub{color:var(--sub);font-size:14px;margin:0 0 6px}
+.big{font-size:30px;font-weight:700;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.main{min-height:52px;width:100%;border:0;border-radius:12px;background:var(--ac);color:var(--on);font-weight:600;font-size:17px;padding:10px}
+.ghost{min-height:44px;padding:8px 14px;border-radius:12px;border:1.5px solid var(--line);background:transparent;font-size:15px}
+.dkb{width:100%;margin-top:10px;border-color:var(--dk);color:var(--dk)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:40px;padding:6px 12px;border-radius:999px;border:1.5px solid var(--line);background:transparent;font-size:14px}
+.chip.on{background:var(--chip);border-color:var(--ac);font-weight:600}
+.dots{display:flex;gap:6px;margin-bottom:14px}
+.dots i{flex:1;height:6px;border-radius:3px;background:var(--line)}
+.dots i.ok{background:var(--ok)}.dots i.ng{background:var(--ng)}.dots i.dk{background:var(--dk)}.dots i.cur{background:var(--ac)}
+.q{font-size:22px;line-height:1.5;margin:0 0 14px;font-weight:600}
+.opts{display:grid;gap:10px}
+.opt{min-height:50px;padding:10px 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);font-size:18px;text-align:left}
+.opt.right{border-color:var(--ok);background:var(--okb)}.opt.wrong{border-color:var(--ng);background:var(--ngb)}
+input,textarea{width:100%;min-height:50px;padding:10px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:18px;margin-bottom:10px}
+textarea{font-size:13px;min-height:70px}
+.built{min-height:54px;border-bottom:2px solid var(--line);padding:6px 0;margin-bottom:12px;display:flex;flex-wrap:wrap;gap:6px}
+.pool{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.tok{min-height:44px;padding:6px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);font-size:18px}
+.built .tok{background:var(--chip)}
+.tok[disabled]{opacity:.35}
+.step{display:flex;gap:10px;padding:8px 12px;margin-top:6px;border-radius:10px;background:var(--chip);font-size:15px}
+.step b{flex:none;width:72px;color:var(--ac)}
+.fb{margin-top:14px;padding:14px;border-radius:12px;font-size:15px}
+.fb.ok{background:var(--okb)}.fb.ng{background:var(--ngb)}.fb.dk{background:var(--dkb)}
+.fb h2{font-size:17px;margin:0 0 4px}.fb p{margin:4px 0}
+ul{padding-left:20px;margin:6px 0}
+.note{color:var(--sub);font-size:13px}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+const T={
+a:['be動詞と主語の数','中1','主語が複数（2人・2つ以上）のときは are。1人（1つ）は is、I は am です。',['主語は何？','1つか、2つ以上か','am / is / are から選ぶ']],
+b:['三単現のs','中1','主語が he・she・1人（1つ）のときは、動詞に s（es）をつけます。',['主語は？','1人（1つ）か、I・you・複数か','1人（1つ）なら動詞に s']],
+c:['do / does ＋ もとの形','中1','否定文・疑問文では、do / does のあとの動詞は「もとの形」。主語が1人（1つ）なら does です。',['主語は？（he・she なら does）','否定か疑問か','do(es) ＋ もとの形']],
+d:['過去形','Unit 1','過去のことは動詞を過去形にします（play→played、go→went、buy→bought）。',['いつのこと？（昨日・去年なら過去）','動詞は何？','過去形にする']],
+e:['can・will・to のあと','Unit 2・3','can・will・must・to のあとの動詞は、いつも「もとの形」。s も ed もつけません。',['can・will・must・to はある？','あれば、そのあとは…','動詞はもとの形']],
+f:['to不定詞と動名詞','Unit 2','want to ～ は「～したい」。like ～ing や good at ～ing は動詞に ing をつけます。',['前の言葉は？（want / like / good at）','to ～ か ～ing か','前の言葉に合う形を選ぶ']],
+g:['現在進行形','中1','「今～している」は be動詞（am / is / are）＋ ～ing で表します。',['主語は？（be動詞を決める）','今まさにしていることか','be動詞 ＋ 動詞の ing 形']],
+h:['疑問詞','中1','What（何）、Where（どこ）、When（いつ）、Who（だれ）、Why（なぜ）。疑問詞は文の最初に置きます。',['何をたずねている？（もの・場所・時・人・理由）','それに合う疑問詞は？','答えの文と合っているか確かめる']],
+i:['代名詞（I と me など）','中1','「～は」の形（I・he・she・we・they）と、「～を・～に」の形（me・him・her・us・them）を使い分けます。',['その言葉は動詞の前か、後ろか','前なら「～は」、後ろなら「～を・～に」','合う形を選ぶ']],
+j:['There is / are','Unit 4','「～がある・いる」は、1つなら There is、2つ以上なら There are。あとの名詞の数で決めます。',['何がある？（名詞をさがす）','1つか、2つ以上か','is か are かを決める']],
+k:['未来（be going to / will）','Unit 3','未来のことは be going to ＋ もとの形、または will ＋ もとの形。どちらも動詞はもとの形です。',['いつのこと？（明日・来週なら未来）','be going to か will か','あとの動詞はもとの形']],
+l:['must / have to / should','Unit 5','must・have to は「～しなければならない」、should は「～したほうがよい」。あとの動詞はもとの形です（主語が he・she のときは has to）。',['どんな意味？（義務・助言）','must / have to / should のどれか','あとの動詞はもとの形']],
+m:['接続詞（when / if / because / that）','Unit 1・3・6','when（～のとき）、if（もし～なら）、because（～なので）、that（～だと思う）。',['2つの文の関係は？（とき・条件・理由・考え）','それに合う接続詞は？','文をつなぐ']],
+n:['比較（-er / -est / more / as ～ as）','Unit 7','2つを比べるなら比較級（-er / more）＋ than。一番なら the ＋ 最上級（-est / most）。同じくらいは as ～ as。',['何と何を比べている？','2つ・3つ以上・同じ、のどれか','形を選ぶ']],
+o:['受け身','Unit 8','「～される」は be動詞 ＋ 過去分詞。「～によって」は by を使います。',['「～する」か「～される」か','be動詞を決める（主語と時）','動詞を過去分詞にする']],
+p:['to不定詞（目的・形容詞的）','Unit 4・6','to ＋ もとの形は、「～するために」（目的）、「～するための」（名詞を説明）、「～して」（気持ちの原因）などの意味になります。',['to ～ は何を説明している？','何のために？（目的・原因）','to ＋ もとの形']],
+q:['look・give・want の使い方','Unit 1・4・8','look / sound ＋ 形容詞は「～に見える・聞こえる」。show / give ＋ 人 ＋ もの、want ＋ 人 ＋ to ～ の「人」は me・him・her など「～を・～に」の形にします。',['動詞は何？（look / sound / show / want）','そのあとに入るのは、形容詞か、人か','形を選ぶ']]
+};
+const Q=[
+['a','c','My parents ( ___ ) at home.','are',['is','are']],
+['a','c','The books ( ___ ) new.','are',['is','are']],
+['a','c','Mika ( ___ ) happy.','is',['am','is','are']],
+['a','t','I ___ a student.','am'],
+['b','c','Tom ( ___ ) the piano.','plays',['play','plays']],
+['b','c','My sister ( ___ ) music.','likes',['like','likes']],
+['b','c','They ( ___ ) soccer.','play',['play','plays']],
+['b','t','She ___ (study) math every day.','studies'],
+['c','c','She ( ___ ) like him.','doesn’t',['don’t','doesn’t']],
+['c','c','I don’t ( ___ ) TV.','watch',['watch','watches','watched']],
+['c','c','( ___ ) he play tennis?','Does',['Do','Does']],
+['c','c','Where ( ___ ) you live?','do',['are','do','does']],
+['d','c','I ( ___ ) soccer yesterday.','played',['play','played']],
+['d','c','She ( ___ ) to school yesterday.','went',['go','went']],
+['d','c','We ( ___ ) Kyoto last year.','visited',['visit','visited']],
+['d','t','He ___ (buy) a new bag yesterday.','bought'],
+['e','c','He can ( ___ ) soccer.','play',['play','plays','to play']],
+['e','c','I want to ( ___ ) lunch.','eat',['eat','eats','ate']],
+['e','c','She will ( ___ ) to Okinawa.','go',['go','goes','went']],
+['e','c','You must ( ___ ) the map.','check',['check','checks','to check']],
+['f','c','I like ( ___ ) tennis.','playing',['play','playing']],
+['f','c','I want ( ___ ) tennis.','to play',['to play','playing']],
+['f','c','She is good at ( ___ ).','swimming',['swim','swimming']],
+['f','c','Tom wants ( ___ ) math.','to study',['study','to study']],
+['g','c','I am ( ___ ) TV now.','watching',['watch','watching','watched']],
+['g','c','She is ( ___ ) in the park.','running',['run','runs','running']],
+['g','c','They ( ___ ) playing soccer now.','are',['is','are','am']],
+['g','t','Tom is ___ (study) English now.','studying'],
+['h','c','( ___ ) is your birthday?','When',['What','When','Where']],
+['h','c','( ___ ) is that boy? — He is my brother.','Who',['Who','Where','Why']],
+['h','c','( ___ ) do you live? — In Sapporo.','Where',['What','Where','When']],
+['h','c','( ___ ) are you sad? — Because I lost my bag.','Why',['Why','Who','What']],
+['i','c','( ___ ) like music.','We',['We','Us']],
+['i','c','I like ( ___ ).（彼女を）','her',['she','her']],
+['i','c','They play soccer with ( ___ ).','us',['we','us']],
+['i','c','( ___ ) are my friends.','They',['They','Them']],
+['j','c','There ( ___ ) a big garden near here.','is',['is','are']],
+['j','c','There ( ___ ) three Merlions in the park.','are',['is','are']],
+['j','c','( ___ ) there a station near your house?','Is',['Is','Are','Do']],
+['j','t','There ___ two cats under the table.','are'],
+['k','c','I am going to ( ___ ) my cousins tomorrow.','visit',['visit','visits','visited']],
+['k','c','It ( ___ ) be hot next week.','will',['will','is','does']],
+['k','c','( ___ ) you going to study English tonight?','Are',['Are','Do','Will']],
+['k','t','She will ___ (go) to Okinawa next month.','go'],
+['l','c','You must ( ___ ) quiet in the library.','be',['be','are','is']],
+['l','c','We ( ___ ) to protect ourselves.','have',['have','has','must']],
+['l','c','He ( ___ ) to study today.','has',['have','has','must']],
+['l','c','You look tired. You ( ___ ) take a rest.','should',['should','are','do']],
+['m','c','I like this song ( ___ ) it is cool.','because',['when','because','that']],
+['m','c','( ___ ) it rains tomorrow, we will stay home.','If',['If','Because','That']],
+['m','c','I think ( ___ ) you did a great job.','that',['that','if','because']],
+['m','c','Please call me ( ___ ) you get home.','when',['when','because','that']],
+['n','c','This festival is ( ___ ) than that one.','bigger',['big','bigger','biggest']],
+['n','c','Teamwork is the ( ___ ) important thing.','most',['more','most','much']],
+['n','c','A school in space is ( ___ ) exciting than a normal one.','more',['more','most','as']],
+['n','c','I am as tall ( ___ ) my brother.','as',['as','than','of']],
+['o','c','English ( ___ ) in many countries.','is used',['uses','is used','is use']],
+['o','c','This cake ( ___ ) by my mother.','was made',['made','was made','makes']],
+['o','c','The window ( ___ ) by Tom yesterday.','was broken',['broke','was broken','is broken']],
+['o','t','Rice is ___ (eat) in Japan.','eaten'],
+['p','c','She is here ( ___ ) Fred.','to help',['to help','helping','helps']],
+['p','c','I need something ( ___ ) my shoulders.','to cover',['to cover','covering','covers']],
+['p','c','I am glad ( ___ ) that.','to hear',['to hear','hearing','hears']],
+['p','c','I went to the library ( ___ ) books.','to borrow',['to borrow','borrow','borrowing']],
+['q','c','They ( ___ ) happy.','looked',['looked','looked at','watched']],
+['q','c','It ( ___ ) exciting.','sounds',['sounds','hears','listens']],
+['q','c','Show ( ___ ) your guidebook.','me',['I','me','my']],
+['q','c','I want ( ___ ) to help me.','you',['you','your','yours']],
+['a','c','Ken and Mika ( ___ ) friends.','are',['is','are']],
+['a','c','The cat ( ___ ) under the chair.','is',['is','are']],
+['a','c','My brother and I ( ___ ) kind.','are',['am','is','are']],
+['a','t','He ___ busy.','is'],
+['a','w','「あなたたちは私の友達です。」','You are my friends.',['are','You','my','friends.']],
+['a','t','「私の両親は家にいます。」を英語に。','My parents are at home.',null,['My parents are home.']],
+['b','c','He ( ___ ) to school every day.','goes',['go','goes','going']],
+['b','c','My mother ( ___ ) dinner.','cooks',['cook','cooks']],
+['b','c','Mika ( ___ ) English every day.','studies',['study','studies','studys']],
+['b','t','He ___ (watch) TV every night.','watches'],
+['b','w','「彼女は毎日ピアノをひきます。」','She plays the piano every day.',['She','the','plays','piano','every','day.'],['Every day she plays the piano.']],
+['b','t','「トムは毎日英語を勉強します。」を英語に。','Tom studies English every day.',null,['Every day Tom studies English.']],
+['c','c','He ( ___ ) not like fish.','does',['do','does','is']],
+['c','c','I ( ___ ) not know him.','do',['do','does','am']],
+['c','c','Does she ( ___ ) tennis?','play',['play','plays','played']],
+['c','t','She does not ___ (like) cats.','like'],
+['c','w','「あなたは犬を飼っていますか。」','Do you have a dog?',['Do','have','a','you','dog?']],
+['c','t','「彼は野球をしません。」を英語に。','He doesn’t play baseball.',null,['He does not play baseball.']],
+['d','c','We ( ___ ) to the park yesterday.','went',['go','went','goed']],
+['d','c','She ( ___ ) a cake yesterday.','made',['make','made','maked']],
+['d','c','Did you ( ___ ) the movie?','see',['see','saw','seen']],
+['d','t','He ___ (come) here last week.','came'],
+['d','w','「私たちは昨日、公園でサッカーをしました。」','We played soccer in the park yesterday.',['We','soccer','in','played','the','park','yesterday.'],['Yesterday we played soccer in the park.','We played soccer yesterday in the park.','In the park we played soccer yesterday.']],
+['d','t','「あなたは昨日、朝食を食べましたか。」を英語に。','Did you eat breakfast yesterday?',null,['Did you have breakfast yesterday?']],
+['e','c','She can ( ___ ) very fast.','run',['run','runs','running']],
+['e','c','We will ( ___ ) soccer tomorrow.','play',['play','plays','played']],
+['e','c','I want to ( ___ ) a new bag.','buy',['buy','buys','bought']],
+['e','t','Tom can ___ (swim) well.','swim'],
+['e','w','「私は本を読みたいです。」','I want to read a book.',['I','to','a','book.','want','read']],
+['e','t','「彼女は上手に歌えます。」を英語に。','She can sing well.',null,['She can sing very well.']],
+['f','c','She enjoys ( ___ ) the piano.','playing',['play','playing','to play']],
+['f','c','I want ( ___ ) a doctor.','to be',['to be','being','am']],
+['f','t','「私は泳ぐことが好きです。」を英語に。','I like swimming.',null,['I like to swim.']],
+['h','c','( ___ ) do you study English? — Because I like it.','Why',['Why','Who','Where']],
+['h','w','「あなたはどこでテニスをしますか。」','Where do you play tennis?',['Where','you','do','tennis?','play']],
+['h','t','「あなたはなぜ英語を勉強しますか。」を英語に。','Why do you study English?'],
+['g','w','「トムは今、英語を勉強しています。」','Tom is studying English now.',['Tom','is','English','studying','now.'],['Now Tom is studying English.']],
+['i','w','「彼らは私たちと野球をします。」','They play baseball with us.',['They','with','us.','baseball','play']],
+['j','w','「近くに大きな公園があります。」','There is a big park near here.',['There','is','a','big','park','near','here.']],
+['k','w','「私は明日、いとこに会うつもりです。」','I am going to see my cousins tomorrow.',['I','am','going','to','see','my','cousins','tomorrow.'],['Tomorrow I am going to see my cousins.']],
+['l','w','「あなたは早く寝たほうがよいです。」','You should go to bed early.',['You','should','go','to','bed','early.']],
+['m','w','「もし雨なら、私たちは家にいます。」','If it rains, we will stay home.',['If','it','rains','we','will','stay','home.'],['We will stay home if it rains.']],
+['n','w','「この祭りはあの祭りより大きいです。」','This festival is bigger than that one.',['This','festival','is','bigger','than','that','one.']],
+['o','w','「この絵は私の母によってかかれました。」','This picture was painted by my mother.',['This','picture','was','painted','by','my','mother.']],
+['p','w','「私は本を借りるために図書館へ行きました。」','I went to the library to borrow books.',['I','went','to','the','library','to','borrow','books.']],
+['f','c','I want ( ___ ) a new bike.','to have',['have','to have','having']],
+['f','c','She is good at ( ___ ) pictures.','drawing',['draw','to draw','drawing']],
+['f','c','We enjoyed ( ___ ) in the sea.','swimming',['swim','to swim','swimming']],
+['f','t','My brother likes ___ (play) video games.','playing'],
+['f','w','「私は英語を勉強したい。」','I want to study English.',['I','to','study','want','English.']],
+['b','c','My father ( ___ ) TV after dinner.','watches',['watch','watches','watchs']],
+['b','t','Ken ___ (have) two cats.','has'],
+['b','t','She ___ (go) to school by bike.','goes'],
+['b','c','Mr. Sato ( ___ ) English at my school.','teaches',['teach','teaches','teachs']],
+['b','w','「私の姉は毎日英語を勉強します。」','My sister studies English every day.',['My','sister','studies','English','every','day.']],
+['c','c','My brother ( ___ ) play soccer.','doesn\'t',['don\'t','doesn\'t']],
+['c','c','( ___ ) your friends like music?','Do',['Do','Does']],
+['c','c','Does she ( ___ ) English every day?','study',['study','studies','studying']],
+['c','t','He doesn\'t ___ (like) math.','like'],
+['c','w','「彼女は毎日英語を勉強しますか。」','Does she study English every day?',['Does','she','study','English','every','day?']],
+['a','c','We ( ___ ) students.','are',['am','is','are']],
+['a','c','The students ( ___ ) in the gym.','are',['is','are']],
+['a','w','「私たちは学生です。」','We are students.',['We','are','students.']],
+['d','c','The students ( ___ ) happy yesterday.','were',['was','were']],
+['d','c','I ( ___ ) tired last night.','was',['was','were']],
+['d','t','We ___ (go) to the park last Sunday.','went'],
+['d','t','She ___ (teach) us English last year.','taught'],
+['d','w','「私たちは昨日家にいましたが、今日は学校にいます。」','We were at home yesterday but we are at school today.',['We','were','at','home','yesterday','but','we','are','at','school','today.']],
+['e','c','He can ( ___ ) the guitar.','play',['play','plays','played']],
+['e','t','I will ___ (visit) Kyoto next week.','visit'],
+['g','c','Mika is ( ___ ) a book now.','reading',['read','reads','reading']],
+['g','c','They ( ___ ) playing tennis now.','are',['is','are']],
+['g','t','I am ___ (study) English now.','studying'],
+['g','w','「彼は今、走っています。」','He is running now.',['He','running','is','now.']],
+['g','w','「あなたは何をしていますか。」','What are you doing?',['What','are','you','doing?']],
+['h','c','( ___ ) is your birthday? — It\'s May 5.','When',['What','When','Where']],
+['h','c','( ___ ) do you live? — In Sapporo.','Where',['Who','Where','Why']],
+['h','c','( ___ ) is that boy? — He is my brother.','Who',['Who','What','When']],
+['h','w','「あなたは何を食べたいですか。」','What do you want to eat?',['What','do','you','want','to','eat?']],
+['h','w','「あなたはなぜ英語が好きなのですか。」','Why do you like English?',['Why','do','you','like','English?']],
+['i','c','I like Ken. I often play soccer with ( ___ ).','him',['he','him','his']],
+['i','c','( ___ ) are my friends. I like them.','They',['They','Them']],
+['i','c','Please help ( ___ ).','me',['I','me']],
+['i','t','Mika is my friend. I know ___ (she) well.','her'],
+['i','w','「私は彼らをよく知っています。」','I know them well.',['I','them','know','well.']],
+['j','c','There ( ___ ) three dogs in the park.','are',['is','are']],
+['j','c','There ( ___ ) a book on the desk.','is',['is','are']],
+['j','t','There ___ two cats in my house.','are'],
+['j','w','「机の上に本が1冊あります。」','There is a book on the desk.',['There','is','a','book','on','the','desk.']],
+['j','w','「教室には生徒が何人かいます。」','There are some students in the classroom.',['There','are','some','students','in','the','classroom.']],
+['k','c','I am going ( ___ ) visit my uncle tomorrow.','to',['to','will','for']],
+['k','c','It will ( ___ ) rainy tomorrow.','be',['be','is','are']],
+['k','t','She is going to ___ (watch) a movie next Sunday.','watch'],
+['k','w','「私は明日、買い物に行くつもりです。」','I am going to go shopping tomorrow.',['I','am','going','to','go','shopping','tomorrow.']],
+['k','w','「明日は雨が降るでしょう。」','It will rain tomorrow.',['It','will','rain','tomorrow.']],
+['l','c','I ( ___ ) study English today.','must',['must','am','to']],
+['l','c','She ( ___ ) to clean the room.','has',['have','has']],
+['l','c','I ( ___ ) to get up early yesterday.','had',['have','has','had']],
+['l','t','You should ___ (go) to bed early.','go'],
+['l','w','「あなたは宿題をしなければなりません。」','You have to do your homework.',['You','have','to','do','your','homework.']],
+['m','c','I was doing my homework ( ___ ) he came.','when',['when','if','because']],
+['m','c','( ___ ) it rains tomorrow, I will stay home.','If',['If','Because','When']],
+['m','c','I was tired ( ___ ) I studied hard yesterday.','because',['because','if','that']],
+['m','w','「私は、彼は親切だと思います。」','I think that he is kind.',['I','think','that','he','is','kind.']],
+['m','w','「私は疲れていたので、早く寝ました。」','I went to bed early because I was tired.',['I','went','to','bed','early','because','I','was','tired.']],
+['n','c','This bag is ( ___ ) than that one.','heavier',['heavy','heavier','heaviest']],
+['n','c','Ken is the ( ___ ) in my class.','tallest',['taller','tallest','tall']],
+['n','c','This book is ( ___ ) interesting than that one.','more',['more','most','very']],
+['n','t','Mika is ___ (good) than me at English.','better'],
+['n','w','「私の犬はあなたの犬と同じくらい大きいです。」','My dog is as big as your dog.',['My','dog','is','as','big','as','your','dog.']],
+['o','c','English ( ___ ) in many countries.','is spoken',['speaks','is spoken','spoke']],
+['o','c','This room was ( ___ ) by Ken.','cleaned',['clean','cleaned','cleaning']],
+['o','t','This picture was ___ (paint) by my mother.','painted'],
+['o','t','The window was ___ (break) yesterday.','broken'],
+['o','w','「この本は多くの人に読まれています。」','This book is read by many people.',['This','book','is','read','by','many','people.']],
+['p','c','I went to the park ( ___ ) play tennis.','to',['to','for','at']],
+['p','c','I have a lot of homework ( ___ ) do.','to',['to','doing','for']],
+['p','c','I was happy ( ___ ) hear the news.','to',['to','for','of']],
+['p','t','I got up early ___ (catch) the first train.','to catch'],
+['p','w','「私は何か飲むものがほしい。」','I want something to drink.',['I','want','something','to','drink.']],
+['q','c','That song ( ___ ) nice.','sounds',['sound','sounds','soundings']],
+['q','c','Please give ( ___ ) the book.','me',['I','me','my']],
+['q','c','My mother wants ( ___ ) to study.','me',['I','me','my']],
+['q','t','You look ___ (happy) today.','happy'],
+['q','w','「彼女は私に写真を見せてくれました。」','She showed me a picture.',['She','showed','me','a','picture.']]
+];
+const SK='eg1';let S;
+try{S=JSON.parse(localStorage.getItem(SK))}catch(e){}
+S=S||{};S.d=S.d||{};S.t=S.t||{};S.m=S.m||{};S.w=S.w||{};S.sel=S.sel||Object.keys(T);
+const save=()=>{try{localStorage.setItem(SK,JSON.stringify(S))}catch(e){}};
+const pad=n=>String(n).padStart(2,'0');
+const dk=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const today=()=>dk(new Date()),month=()=>today().slice(0,7);
+const wk=()=>{const d=new Date();d.setDate(d.getDate()-((d.getDay()+6)%7));return dk(d)};
+const day=()=>S.d[today()]=S.d[today()]||{q:0,done:0};
+const mon=()=>S.m[month()]=S.m[month()]||{t:0,m:0};
+const shuf=a=>a.slice().sort(()=>Math.random()-.5);
+const norm=s=>s.toLowerCase().replace(/[’‘]/g,"'").replace(/[.?!,]/g,'').replace(/\b(does|do|did|is|are|was|were) not\b/g,"$1n't").replace(/\bcan ?not\b/g,"can't").replace(/\s+/g,' ').trim();
+const okAns=(q,s)=>[q[3]].concat(q[5]||[]).some(a=>norm(a)===norm(s));
+function add(a,k){const m=mon();let g=a;
+ if(k==='q'){const d=day();g=Math.max(0,Math.min(a,30-d.q));d.q+=g}
+ if(k==='m'){g=Math.max(0,Math.min(a,1600-m.m));m.m+=g}
+ g=Math.max(0,Math.min(g,5000-m.t));m.t+=g;return g}
+function h(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+const app=document.getElementById('app');
+let sess,done,hn;
+function home(){
+ app.innerHTML='';app.append(h('h1',0,'英文法トレーニング'));
+ const m=mon(),wd=Object.keys(S.d).filter(k=>k>=wk()&&S.d[k].done).length;
+ const c=h('div','card');
+ c.append(h('p','sub','今月の合計'),h('p','big','¥'+m.t.toLocaleString()));
+ c.append(h('p','sub','今週取り組んだ日：'+wd+'日（4日・6日でボーナス）'));
+ c.append(h('p','sub','セットのボーナスは、正解した数に応じてふえます。月に20日取り組むと、特別ボーナスもあります。'));
+ app.append(c);
+ const go=h('button','main','今日のセットを始める（8問）');go.onclick=start;
+ app.append(go);
+ const rv=Object.keys(S.t).filter(k=>S.t[k].rev);
+ const r=h('div','card');r.style.marginTop='14px';
+ r.append(h('p','sub','再学習リスト'));
+ if(rv.length){const u=h('ul');rv.forEach(k=>u.append(h('li',0,T[k][0]+'（習得まで あと'+(3-S.t[k].s)+'回）')));r.append(u)}
+ else r.append(h('p',0,'今はありません。「わからない」や間違いがあると、ここに入ります。'));
+ app.append(r);
+ const g=h('div','card');g.append(h('p','sub','練習する範囲'));
+ const ch=h('div','chips');
+ Object.keys(T).forEach(k=>{const b=h('button','chip'+(S.sel.includes(k)?' on':''),T[k][0]+'（'+T[k][1]+'）');
+  b.onclick=()=>{const i=S.sel.indexOf(k);if(i>=0){if(S.sel.length>1)S.sel.splice(i,1)}else S.sel.push(k);save();home()};ch.append(b)});
+ g.append(ch);app.append(g);
+ const bk=h('div','card');bk.append(h('p','sub','記録のバックアップ'));
+ const ta=h('textarea');ta.rows=3;ta.setAttribute('aria-label','バックアップコード');ta.placeholder='ここにコードを貼ると、記録を復元できます';
+ const b1=h('button','ghost','コードを作る'),b2=h('button','ghost','コードから復元');b2.style.marginLeft='8px';
+ b1.onclick=()=>{try{ta.value=btoa(unescape(encodeURIComponent(JSON.stringify(S))));ta.select()}catch(e){ta.value='作れませんでした'}};
+ b2.onclick=()=>{try{const o=JSON.parse(decodeURIComponent(escape(atob(ta.value.trim()))));if(o&&o.d&&o.t&&o.m){S=o;save();home()}else throw 0}catch(e){ta.value='';ta.placeholder='コードを読み取れませんでした'}};
+ bk.append(ta,b1,b2);app.append(bk);
+ app.append(h('p','note','記録はこのiPhoneの中に保存されます。機種変更や消去に備えて、ときどきコードを作って控えておくと安心です。間違えても、ヒントを使っても、賞金は減りません。'));
+}
+function start(){
+ const rv=shuf(Object.keys(S.t).filter(k=>S.t[k].rev));
+ let out=[];rv.slice(0,3).forEach(t=>out.push(shuf(Q.filter(x=>x[0]===t))[0]));
+ shuf(Q.filter(x=>S.sel.includes(x[0])&&!out.includes(x))).forEach(x=>{if(out.length<8)out.push(x)});
+ shuf(Q.filter(x=>!out.includes(x))).forEach(x=>{if(out.length<8)out.push(x)});
+ sess={qs:shuf(out),i:0,res:[],earn:0,mast:[]};show();
+}
+function show(){
+ app.innerHTML='';done=false;hn=0;
+ if(sess.i>=sess.qs.length)return result();
+ const q=sess.qs[sess.i],ty=T[q[0]];
+ const d=h('div','dots');sess.qs.forEach((_,k)=>d.append(h('i',k<sess.res.length?sess.res[k]:k===sess.i?'cur':'')));app.append(d);
+ const c=h('div','card');
+ c.append(h('p','sub',{c:'えらぼう',w:'ならべかえよう',t:'英語で書こう'}[q[1]]),h('p','q',q[2]));
+ if(q[1]==='c'){
+  const o=h('div','opts');
+  shuf(q[4]).forEach(x=>{const b=h('button','opt',x);b.onclick=()=>{if(done)return;const ok=x===q[3];
+   b.classList.add(ok?'right':'wrong');[...o.children].forEach(y=>{if(y.textContent===q[3])y.classList.add('right')});fin(ok?'ok':'ng')};o.append(b)});
+  c.append(o);
+ }else if(q[1]==='w'){
+  const bt=h('div','built'),pl=h('div','pool'),pk=[];
+  const draw=()=>{bt.innerHTML='';pk.forEach(k=>{const b=h('button','tok',q[4][k]);b.onclick=()=>{if(done)return;pk.splice(pk.indexOf(k),1);draw()};bt.append(b)});
+   [...pl.children].forEach(b=>b.disabled=pk.includes(+b.dataset.k))};
+  shuf(q[4].map((_,k)=>k)).forEach(k=>{const b=h('button','tok',q[4][k]);b.dataset.k=k;b.onclick=()=>{if(done)return;pk.push(k);draw()};pl.append(b)});
+  const okb=h('button','main','答え合わせ');
+  okb.onclick=()=>{if(done||!pk.length)return;fin(okAns(q,pk.map(k=>q[4][k]).join(' '))?'ok':'ng')};
+  c.append(bt,pl,okb);
+ }else{
+  const i=h('input');i.setAttribute('autocapitalize','none');i.setAttribute('autocorrect','off');i.setAttribute('spellcheck','false');i.setAttribute('aria-label','答えを入力');i.placeholder='ここに英語で書く';
+  const b=h('button','main','答え合わせ');
+  const go=()=>{if(done||!i.value.trim())return;i.disabled=true;fin(okAns(q,i.value)?'ok':'ng')};
+  b.onclick=go;i.onkeydown=e=>{if(e.key==='Enter')go()};c.append(i,b);
+ }
+ const dkBtn=h('button','ghost dkb','わからない（答えを見る）');
+ dkBtn.onclick=()=>{if(!done)fin('dk')};c.append(dkBtn);
+ const hb=h('button','ghost','ヒントを見る'),st=h('div');hb.style.marginTop='10px';
+ hb.onclick=()=>{if(done||hn>=3)return;const s=h('div','step');s.append(h('b',0,['①まず','②つぎに','③さいごに'][hn]),h('span',0,ty[3][hn]));st.append(s);hn++;hb.textContent=hn>=3?'ヒントは以上です':'次のヒント'};
+ c.append(hb,st);
+ const fb=h('div');fb.id='fb';c.append(fb);app.append(c);
+}
+function fin(kind){
+ done=true;const q=sess.qs[sess.i],ty=T[q[0]];
+ const t=S.t[q[0]]=S.t[q[0]]||{rev:0,s:0,l:''};
+ const dr=day();dr[kind]=(dr[kind]||0)+1;
+ if(kind==='ok'){sess.earn+=add(3,'q');
+  if(t.rev&&t.l!==today()){t.s++;t.l=today();
+   if(t.s>=3){t.rev=0;t.s=0;t.l='';sess.earn+=add(200,'m');sess.mast.push(ty[0])}}}
+ else{if(kind==='dk')sess.earn+=add(3,'q');t.rev=1;t.s=0;t.l=''}
+ sess.res.push(kind);save();
+ document.querySelectorAll('.opt,.main,.ghost,.tok,input').forEach(e=>e.disabled=true);
+ const fb=document.getElementById('fb');fb.className='fb '+kind;
+ fb.append(h('h2',0,kind==='ok'?'○ せいかい':kind==='dk'?'「わからない」と言えました':'× おしい！'));
+ if(kind!=='ok')fb.append(h('p',0,'正解：'+q[3]));
+ fb.append(h('p',0,ty[2]));
+ if(kind==='dk')fb.append(h('p',0,'正直に言えるのは、力がのびる大事な一歩です。'));
+ if(kind!=='ok')fb.append(h('p',0,'「'+ty[0]+'」は再学習リストに入りました。あとで別の問題で出ます。'));
+ const n=h('button','main',sess.i===sess.qs.length-1?'結果を見る':'次へ');n.style.marginTop='12px';
+ n.onclick=()=>{sess.i++;show();scrollTo(0,0)};fb.append(n);n.focus();
+}
+function result(){
+ const dd=day(),ok=sess.res.filter(x=>x==='ok').length,dkn=sess.res.filter(x=>x==='dk').length;
+ const bn=Math.round(30*ok/sess.qs.length);
+ sess.earn+=add(Math.max(0,bn-(dd.b||0)));dd.b=Math.max(dd.b||0,bn);
+ if(!dd.done){dd.done=1;
+  const n=Object.keys(S.d).filter(k=>k>=wk()&&S.d[k].done).length;
+  const w0=S.w[wk()]||0;
+  if(n>=6&&w0<2){S.w[wk()]=2;sess.earn+=add(w0?150:300)}
+  else if(n>=4&&w0<1){S.w[wk()]=1;sess.earn+=add(150)}
+  const mm=mon(),md=Object.keys(S.d).filter(k=>k.slice(0,7)===month()&&S.d[k].done).length;
+  if(md>=20&&!mm.a){mm.a=1;sess.earn+=add(500)}}
+ save();
+ app.append(h('h1',0,'今日のおつかれさま'));
+ const c=h('div','card');
+ c.append(h('p','sub','せいかい'),h('p','big',ok+' / '+sess.qs.length));
+ if(dkn)c.append(h('p',0,'「わからない」と言えた問題：'+dkn+'問'));
+ if(sess.mast.length){c.append(h('p',0,'習得できた型：'));const u=h('ul');sess.mast.forEach(x=>u.append(h('li',0,x)));c.append(u)}
+ c.append(h('p','sub','今日の加算：+'+sess.earn+'円（今月の合計 ¥'+mon().t.toLocaleString()+'）'));
+ app.append(c);
+ const b=h('button','main','ホームにもどる');b.onclick=home;app.append(b);
+}
+home();
+</script>
+</body>
+</html>
