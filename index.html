@@ -36,6 +36,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--ac);outline-off
 .x{flex:none;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);font-size:22px;line-height:1;color:var(--sub)}
 .ov{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center;z-index:10}
 .sheet{background:var(--card);width:100%;max-width:520px;border-radius:18px 18px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom))}
+.mp{text-align:center;max-height:88vh;overflow:auto}.mp .mw{font-size:16px;font-weight:700;color:var(--text,inherit)}.mp .note{font-size:13px}.tr4{display:flex;gap:6px;justify-content:center;margin-top:8px}.t4{flex:1;text-align:center;font-size:11px;color:var(--sub)}.t4.lk img{filter:grayscale(1);opacity:.25}.t4.cur{outline:2px solid #c97b3a;border-radius:8px}.sg{font-size:12px;color:var(--sub);margin:12px 0 6px}.sgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.sl{background:none;border:0;padding:2px;font:inherit;font-size:10px;color:var(--sub);cursor:pointer}.sl span{display:block;margin-top:2px}.sl.em{color:var(--sub)}
 .sheet h2{font-size:18px;margin:0 0 6px}.sheet p{margin:0 0 14px;color:var(--sub);font-size:14px}
 .dots i{flex:1;height:6px;border-radius:3px;background:var(--line)}
 .dots i.ok{background:var(--ok)}.dots i.ng{background:var(--ng)}.dots i.dk{background:var(--dk)}.dots i.cur{background:var(--ac)}
@@ -1005,7 +1006,7 @@ function home(){
  c.append(h('p','sub','今月の合計'),h('p','big',m.t.toLocaleString()+' pt'));
  c.append(h('p','sub','今週のスタンプ：'+wd+' 日（5日でコンプ）'));
  c.append(h('p','sub','セットのボーナスは、正解数に応じて増えます。月に20日取り組むと、特別ボーナスもあります。'));
- P.log.push(c);
+ P.log.push(c);P.log.push(shelfCard());
  const cm=h('div','card');cm.style.padding='10px 14px';
  const stRow=h('div','stamps'),wkd=Object.keys(S.d).filter(k=>k>=wk()&&k<addDays(wk(),7)&&S.d[k].done).length,rst=S.rest||{};
  ['月','火','水','木','金','土','日'].forEach((l,i)=>{const k=addDays(wk(),i),dn=S.d[k]&&S.d[k].done;
@@ -1184,9 +1185,13 @@ function fin(kind,mine){
  done=true;const q=sess.qs[sess.i],ty=T[q[0]];(sess.log=sess.log||[]).push({q:q,kind:kind,mine:mine||''});
  const t=S.t[q[0]]=S.t[q[0]]||{rev:0,s:0,l:''};
  const dr=day();dr[kind]=(dr[kind]||0)+1;{S.sq=S.sq||{};const id=Q.indexOf(q);S.sq[id]=(S.sq[id]||0)+1}t.n=(t.n||0)+1;if(kind==='ok')t.c=(t.c||0)+1;t.h=((t.h||'')+(kind==='ok'?'o':'x')).slice(-8);
+ {const c=mcx(),id=Q.indexOf(q);S.ms=S.ms||{};
+  if(kind==='ok'){c.cur=(c.cur||0)+1;if(c.cur>(c.best||0))c.best=c.cur;if(S.ms[id]){c.rv=(c.rv||0)+1;if(S.ms[id]===addDays(today(),-1))c.sl=1;delete S.ms[id]}}
+  else{c.cur=0;S.ms[id]=today()}
+  const st=tstate(q[0])[0];if(st===1)t.wk=1;if(st===2&&!t.bt){t.bt=1;if(t.wk)c.rb=(c.rb||0)+1}}
  if(kind==='ok'){sess.earn+=(sess.tr?0:add(3,'q'));
   if(t.rev&&t.l!==today()){t.s++;t.l=today();
-   if(t.s>=3){t.rev=0;t.s=0;t.l='';t.mc=(t.mc||0)+1;(t.md=t.md||[]).push(today());sess.earn+=add(200,'m');sess.mast.push(ty[0])}}}
+   if(t.s>=3){t.rev=0;t.s=0;t.l='';t.mc=(t.mc||0)+1;(t.md=t.md||[]).push(today());sess.earn+=add(200,'m');sess.mast.push(ty[0]);t.mx=1}}}
  else{if(kind==='dk'&&!sess.tr)sess.earn+=add(3,'q');t.rev=1;t.s=0;t.l=''}
  sess.res.push(kind);save();
  document.querySelectorAll('.opt,.main,.ghost,.tok,input').forEach(e=>e.disabled=true);document.querySelectorAll('.dkb,.hbtn').forEach(e=>e.style.display='none');
@@ -1206,7 +1211,7 @@ function fin(kind,mine){
 function result(){
  const dd=day(),ok=sess.res.filter(x=>x==='ok').length,dkn=sess.res.filter(x=>x==='dk').length;
  const bn=Math.round(30*ok/sess.qs.length);
- if(sess.tr){}
+ if(sess.tr){mcx().tr=(mcx().tr||0)+1;dd.tr=(dd.tr||0)+1}
  else if(sess.ext){dd.x=(dd.x||0)+1;if(!dd.star){dd.star=1;S.stars=(S.stars||0)+1;sess.newStar=1;if(S.stars%5===0){sess.earn+=add(100);sess.sb=1}}}
  else{sess.earn+=add(Math.max(0,bn-(dd.b||0)));dd.b=Math.max(dd.b||0,bn)}
  if(!sess.ext&&!sess.tr&&!dd.done){dd.done=1;
@@ -1214,7 +1219,7 @@ function result(){
   if(n>=5&&!S.w[wk()]){S.w[wk()]=1;sess.earn+=add(200);sess.comp=1}
   const mm=mon(),md=Object.keys(S.d).filter(k=>k.slice(0,7)===month()&&S.d[k].done).length;
   if(md>=20&&!mm.a){mm.a=1;sess.earn+=add(500)}}
- save();sessEv('end');
+ const nm=evalMedals({sess:sess});save();sessEv('end');
  app.append(h('h1',0,sess.tr?'特訓の結果':sess.ext?'延長戦の結果':'今日の結果'));
  const c=h('div','card');
  c.append(h('p','sub','正解'),h('p','big',ok+' / '+sess.qs.length));
@@ -1226,10 +1231,93 @@ function result(){
  c.append(h('p','sub','今日のポイント：+'+sess.earn+' pt（今月の合計 '+mon().t.toLocaleString()+' pt）'));
  app.append(c);
  const miss=(sess.log||[]).filter(e=>e.kind!=='ok');
- if(miss.length){const mb=h('button','ghost','間違えた問題を見る（'+miss.length+'問）');mb.style.cssText='width:100%;margin-bottom:8px';mb.onclick=()=>reviewSheet(miss,'間違えた問題');app.append(mb)}
+ if(miss.length){const mb=h('button','ghost','間違えた問題を見る（'+miss.length+'問）');mb.style.cssText='width:100%;margin-bottom:8px';mb.onclick=()=>{mcx().rvw=(mcx().rvw||0)+miss.length;save();reviewSheet(miss,'間違えた問題')};app.append(mb)}
+ if(nm.length){const mc2=h('div','card');mc2.append(h('p','sub','新しいメダル'));const rw=h('div','sgrid');nm.forEach(([id,t])=>{const m=MDB[id],b2=h('button','sl');b2.append(medalImg(m,t,56),h('span',0,m.n));b2.onclick=()=>medalSheet(m,t,false,null);rw.append(b2)});mc2.append(rw);app.append(mc2);setTimeout(()=>medalPop(nm),400)}
  const b=h('button','main','ホームに戻る');b.onclick=home;app.append(b);
 }
-const VER='20261207230013';
+/* ---- メダル ---- */
+const TIERS=['bronze','silver','gold','platinum'],TL=['ブロンズ','シルバー','ゴールド','プラチナ'];
+const mcx=()=>S.mc=S.mc||{};
+const MD=[
+{id:'streak',n:'ストリーク',g:'続ける',t:4,thr:[3,7,14,30],u:'日',c:'連続して取り組んだ日数',d:'毎日つづけて取り組んだ日数の最高記録。',w:['3日つづいた。いい流れ！','7日連続。習慣になってきたね','14日連続。ほんものの継続力','30日連続。もうレギュラーだね']},
+{id:'attendance',n:'皆勤',g:'続ける',t:4,thr:[1,3,6,12],u:'か月',c:'月20日以上取り組んだ月の数',d:'1か月に20日以上取り組んだ月の数。',w:['1か月、よく通ったね','3か月。コツコツが力になる','半年。ずっと続けてきたね','1年。ほんとうにすごい']},
+{id:'routine',n:'ルーティン',g:'続ける',t:4,thr:[10,30,60,100],u:'日',c:'取り組んだ日の合計',d:'取り組んだ日の合計。連続でなくてもOK。',w:['10日。もう立派なスタート','30日。習慣の力が見えてきた','60日。毎日の積み重ね！','100日。ここまで来たのは本物']},
+{id:'shoot',n:'シュート',g:'量',t:4,thr:[100,300,1000,3000],u:'問',c:'正解数の合計',d:'正解した問題の合計。',w:['100問正解。シュート練習の成果！','300問。決定力がついてきた','1000問。エースの数字','3000問。伝説級の積み重ね']},
+{id:'overtime',n:'OT',g:'量',t:4,thr:[5,20,50,100],u:'回',c:'延長戦に挑んだ回数',d:'延長戦に挑んだ回数。',w:['延長戦に挑戦、いい根性！','20回。粘り強さが武器だね','50回。延長戦の常連','100回。勝負強さはチーム一']},
+{id:'workout',n:'特訓',g:'量',t:4,thr:[5,20,50,100],u:'回',c:'特訓モードの回数',d:'特訓モードで練習した回数。',w:['特訓スタート。伸びしろに向かおう','20回。努力が形になってきた','50回。基礎が身についてきた','100回。練習量は誰にも負けない']},
+{id:'collector',n:'コレクター',g:'質',t:4,thr:[5,15,30,39],u:'テーマ',c:'バッチリにしたテーマ数（全39）',d:'バッチリにしたテーマの数。',w:['5テーマ。もう形になってきた','15テーマ。コレクション順調','30テーマ。あとひといき','39テーマ。全部そろった！']},
+{id:'master',n:'マスター',g:'質',t:4,thr:[3,10,20,39],u:'テーマ',c:'マスターにしたテーマ数（全39）',d:'マスターにしたテーマの数。',w:['最初のマスター。自信にしよう','10テーマ。もう頼れる存在','20テーマ。半分以上がマスター','全テーマ、マスター。完全制覇！']},
+{id:'rebound',n:'リバウンド',g:'質',t:4,thr:[3,10,20,30],u:'テーマ',c:'伸びしろのテーマを、バッチリ以上に引き上げた数',d:'伸びしろだったテーマを、バッチリ以上に引き上げた数。',w:['苦手が得意に変わりはじめた','10テーマ。ねばり勝ち','20テーマ。リバウンド王','30テーマ。苦手がほとんどなくなったね']},
+{id:'revenge',n:'リベンジ',g:'質',t:4,thr:[10,50,150,300],u:'問',c:'以前に間違えた問題を、あとで正解した数',d:'以前に間違えた問題を、あとで正解した数。',w:['リベンジ成功。10問！','50問。間違いが力になった','150問。もう同じミスはしない','300問。リベンジの達人']},
+{id:'comeback',n:'カムバック',g:'質',t:4,thr:[1,3,5,10],u:'回',c:'降格したテーマを、またマスターに戻した回数',d:'降格したテーマを、またマスターに戻した回数。',w:['もう一度、マスターに戻れた','3回。立ち直りが早い','5回。何度でも戻ってくる','10回。不屈のカムバック']},
+{id:'flawless',n:'ノーミス',g:'質',t:4,thr:[10,20,30,50],u:'問',c:'連続正解の最高記録',d:'ミスなしで正解を続けた最高記録。',w:['10問連続正解。ノーミス！','20問連続。集中力がすごい','30問連続。ほぼ完ぺき','50問連続。伝説の記録']},
+{id:'honesty',n:'正直',g:'姿勢',t:4,thr:[10,30,100,300],u:'回',c:'「わからない」を正直に押した回数',d:'「わからない」を正直に押した回数。わからないと言えるのは、力がつく一歩。',w:['わからないと言えた。それが成長','30回。自分をよく知っているね','100回。正直さが力になる','300回。本物の学び上手']},
+{id:'review',n:'見直し',g:'姿勢',t:4,thr:[10,30,100,300],u:'回',c:'間違えた問題を見返した回数',d:'間違えた問題を見返した回数。',w:['見直しの習慣がついてきた','30回。見直しが得意になった','100回。復習の達人','300回。見直しのプロ']},
+{id:'reflection',n:'振り返り',g:'姿勢',t:4,thr:[4,12,24,48],u:'回',c:'週末の振り返りを終えた回数',d:'週末の振り返りを終えた回数。',off:1,w:['週末の振り返り、はじめの一歩','12回。振り返りが習慣に','24回。続ける力がある','48回。1年分の振り返り']},
+{id:'debut',n:'初陣',g:'特別',t:1,c:'最初の10問を終えたとき',d:'最初の10問を終えた記念のメダル。',w:'ここから試合開始。Tip-off！',chk:x=>x.sess&&!x.sess.ext&&!x.sess.tr},
+{id:'perfect',n:'パーフェクト',g:'特別',t:1,c:'10問すべて正解したとき',d:'10問すべて正解した証。',w:'全問正解。パーフェクトゲーム！',chk:x=>x.sess&&!x.sess.tr&&x.sess.qs.length>=10&&x.sess.res.every(r=>r==='ok')},
+{id:'buzzer_beater',n:'ブザービーター',g:'特別',t:1,c:'10問目の正解で、全問正解を決めたとき',d:'最後の1問で全問正解を決めたメダル。',w:'ブザーと同時に決まった！',hid:1,off:1},
+{id:'double_double',n:'ダブルダブル',g:'特別',t:1,c:'同じ日に、通常の10問と延長戦を終えたとき',d:'同じ日に、通常の10問と延長戦を終えた。',w:'1日に2つ、やりきったね',chk:()=>{const d=S.d[today()]||{};return d.done&&d.x>0}},
+{id:'triple_double',n:'トリプルダブル',g:'特別',t:1,c:'同じ日に、通常・延長戦・特訓の3つをやったとき',d:'同じ日に、通常・延長戦・特訓の3つをやった。',w:'トリプルダブル。今日は主役だ',hid:1,chk:()=>{const d=S.d[today()]||{};return d.done&&d.x>0&&d.tr>0}},
+{id:'steal',n:'スティール',g:'特別',t:1,c:'前の日に間違えた問題を、翌日に正解したとき',d:'前の日に間違えた問題を、翌日に正解した。',w:'昨日のミスを、きょう取り返した！',hid:1,chk:()=>mcx().sl},
+{id:'bench_return',n:'ベンチ復帰',g:'特別',t:1,c:'お休み宣言のあと、また戻ってきたとき',d:'お休みのあと、また戻ってきた。',w:'おかえり。またコートに立とう',hid:1,chk:()=>{const d=S.d[today()];return d&&d.done&&Object.keys(S.rest||{}).some(k=>k<today())}},
+{id:'new_year',n:'元日',g:'特別',t:1,c:'1月1日に取り組んだとき',d:'1月1日に取り組んだ。',w:'元日から1本目。いいスタート！',hid:1,chk:()=>{const d=S.d[today()];return today().slice(5)==='01-01'&&d&&(d.done||d.x||d.tr)}},
+{id:'all_themes',n:'全テーマ初挑戦',g:'特別',t:1,c:'39テーマすべてに、一度は挑戦したとき',d:'39テーマすべてに、一度は挑戦した。',w:'全テーマ初挑戦。ここからが本番',chk:()=>Object.keys(T).every(k=>S.t[k]&&S.t[k].n>0)},
+{id:'complete',n:'コンプリート',g:'特別',t:1,c:'39テーマすべてをマスターにしたとき',d:'39テーマすべてをマスターにした。',w:'全テーマ、マスター。やりきった！',chk:()=>Object.keys(T).every(k=>S.t[k]&&S.t[k].mx)},
+{id:'hall_of_fame',n:'殿堂入り',g:'特別',t:1,c:'すべてのメダルを集めたとき',d:'すべてのメダルを集めた。',w:'殿堂入り。きみが、いちばんの選手だ',hof:1},
+{id:'above_average',n:'平均点超え',g:'保護者が授与',t:1,p:1,off:1,c:'定期テストで平均点を超えたとき',d:'定期テストで平均点を超えた。',w:'平均点超え。努力が数字になった'},
+{id:'personal_best',n:'自己ベスト',g:'保護者が授与',t:1,p:1,off:1,c:'定期テストで自己ベストを更新したとき',d:'定期テストで自己ベストを更新した。',w:'自己ベスト更新。伸びてるよ'},
+{id:'score_80',n:'80点',g:'保護者が授与',t:1,p:1,off:1,c:'定期テストで80点以上をとったとき',d:'定期テストで80点以上をとった。',w:'80点の壁を越えた'},
+{id:'score_90',n:'90点',g:'保護者が授与',t:1,p:1,off:1,c:'定期テストで90点以上をとったとき',d:'定期テストで90点以上をとった。',w:'90点。すごい！'}
+];
+const MDB=Object.fromEntries(MD.map(m=>[m.id,m]));
+const mpath=(m,t)=>'medals/'+(m.p?'parent-awards':m.t===4?TIERS[t]:'special')+'/'+m.id+'.svg';
+function mval(id){const ds=Object.keys(S.d),sum=f=>ds.reduce((a,k)=>a+(S.d[k][f]||0),0),c=S.mc||{},ths=Object.keys(S.t);
+ switch(id){
+  case'streak':return streakInfo()[1];
+  case'attendance':{const m={};ds.forEach(k=>{if(S.d[k].done)m[k.slice(0,7)]=(m[k.slice(0,7)]||0)+1});return Object.values(m).filter(n=>n>=20).length}
+  case'routine':return ds.filter(k=>S.d[k].done).length;
+  case'shoot':return sum('ok');case'overtime':return sum('x');case'workout':return c.tr||0;
+  case'collector':return ths.filter(k=>S.t[k].bt).length;case'master':return ths.filter(k=>S.t[k].mx).length;
+  case'rebound':return c.rb||0;case'revenge':return c.rv||0;case'comeback':return c.cb||0;case'flawless':return c.best||0;
+  case'honesty':return sum('dk');case'review':return c.rvw||0;case'reflection':return c.rf||0}
+ return 0}
+const gotM=m=>{const v=(S.me||{})[m.id];return !!v&&(m.t===4?Object.keys(v).length>0:true)};
+function evalMedals(ctx){const me=S.me=S.me||{},out=[];ctx=ctx||{};
+ MD.forEach(m=>{if(m.off||m.hof)return;
+  if(m.t===4){const v=mval(m.id);m.thr.forEach((th,i)=>{if(v>=th){me[m.id]=me[m.id]||{};if(!me[m.id][TIERS[i]]){me[m.id][TIERS[i]]=today();out.push([m.id,i])}}})}
+  else if(m.chk&&!me[m.id]){let ok=false;try{ok=!!m.chk(ctx)}catch(e){}if(ok){me[m.id]=today();out.push([m.id,0])}}});
+ const hof=MDB.hall_of_fame;
+ if(!me.hall_of_fame&&MD.filter(m=>!m.off&&!m.hof).every(m=>m.t===4?(me[m.id]||{}).platinum:me[m.id])){me.hall_of_fame=today();out.push(['hall_of_fame',0])}
+ if(out.length)save();return out}
+function medalImg(m,t,w){const i=h('img');i.src=mpath(m,t);i.alt=m.n;i.style.cssText='width:'+w+'px;height:auto;aspect-ratio:100/116;display:block;margin:0 auto';return i}
+function emptySlot(w){const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 100 116');s.style.cssText='width:'+w+'px;height:auto;aspect-ratio:100/116;display:block;margin:0 auto';s.innerHTML='<path d="M50 4 L96 31 V85 L50 112 4 85 V31Z" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="6 6" opacity=".35"/>';return s}
+function medalSheet(m,tier,isNew,next){
+ const ov=h('div','ov'),sh=h('div','sheet mp');document.body.append(ov);ov.append(sh);
+ const close=()=>{ov.remove();if(next)next()};ov.onclick=e=>{if(e.target===ov)close()};
+ const me=(S.me||{})[m.id],got=m.t===4?(me&&me[TIERS[tier]]):me;
+ if(isNew)sh.append(h('p','sub','新しいメダル！'));
+ sh.append(got?medalImg(m,tier,150):emptySlot(120));
+ sh.append(h('h2',0,m.n+(m.t===4?'　'+TL[tier]:'')));
+ if(got){sh.append(h('p','mw',m.t===4?m.w[tier]:m.w));sh.append(h('p','note',m.d));sh.append(h('p','note','取った日：'+got.replace(/-/g,'/')))}
+ else{sh.append(h('p',0,m.c));if(m.t===4){const v=mval(m.id),nx=m.thr.findIndex(t=>v<t);sh.append(h('p','note','いまの記録：'+v+m.u+(nx>=0?'　／　つぎは '+m.thr[nx]+m.u:'')))}}
+ if(m.t===4){const r=h('div','tr4');m.thr.forEach((th,i)=>{const d=h('div','t4'+((me&&me[TIERS[i]])?'':' lk')+(i===tier?' cur':''));d.append(medalImg(m,i,52),h('span',0,th+m.u));r.append(d)});sh.append(r)}
+ const b=h('button','main',next?'つぎへ':'とじる');b.style.marginTop='12px';b.onclick=close;sh.append(b)}
+function medalPop(list,i){i=i||0;if(i>=list.length)return;const [id,t]=list[i];medalSheet(MDB[id],t,true,i+1<list.length?()=>medalPop(list,i+1):null)}
+function shelfCard(){
+ const me=S.me||{},c=h('div','card shelf');let n=0;Object.keys(me).forEach(id=>{const v=me[id];n+=typeof v==='object'?Object.keys(v).length:1});
+ c.append(h('p','sub','メダル棚'),h('p','big',n+' 個'));
+ ['続ける','量','質','姿勢','特別','保護者が授与'].forEach(g=>{
+  const ms=MD.filter(m=>m.g===g&&(gotM(m)||(!m.hid&&!m.p&&!m.off)||(!m.hid&&!m.p&&m.off)));
+  if(!ms.length)return;
+  c.append(h('p','sg',g));const grid=h('div','sgrid');
+  ms.forEach(m=>{const hi=m.t===4?(()=>{const v=me[m.id]||{};for(let i=3;i>=0;i--)if(v[TIERS[i]])return i;return -1})():(gotM(m)?0:-1);
+   const b=h('button','sl'+(hi<0?' em':''));b.setAttribute('aria-label',m.n+(hi<0?'（まだ）':'')); b.append(hi<0?emptySlot(56):medalImg(m,hi,56),h('span',0,m.n));
+   b.onclick=()=>medalSheet(m,hi<0?0:hi,false,null);grid.append(b)});
+  c.append(grid)});
+ return c}
+
+const VER='20261207234647';
 {try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j&&j.v&&j.v!==VER&&sessionStorage.getItem('eg1v')!==j.v){sessionStorage.setItem('eg1v',j.v);location.replace(location.pathname+'?v='+j.v)}}).catch(()=>{})}catch(e){}}
 home();flush();
 {const sp=document.getElementById('splash');let to;const go=()=>{clearTimeout(to);sp.classList.add('out');setTimeout(()=>sp.remove(),600)};sp.onclick=go;to=setTimeout(go,3200)}
