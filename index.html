@@ -515,7 +515,8 @@ function show(){
   const okb=h('button','main','答え合わせ');
   okb.onclick=()=>{if(done||!pk.length)return;fin(okAns(q,pk.map(k=>q[4][k]).join(' '))?'ok':'ng')};
   const rs=h('button','ghost','やりなおし');rs.onclick=()=>{if(done)return;pk.length=0;draw()};
-  const rw=h('div');rw.style.cssText='display:flex;gap:8px';okb.style.flex='1';rw.append(rs,okb);
+  const un=h('button','ghost','↩ 1語');un.setAttribute('aria-label','1語もどす');un.onclick=()=>{if(done)return;pk.pop();draw()};
+  const rw=h('div');rw.style.cssText='display:flex;gap:8px';okb.style.flex='1';rw.append(un,rs,okb);
   c.append(bt,pl,rw);
  }else{
   const i=h('input');i.setAttribute('autocapitalize','none');i.setAttribute('autocorrect','off');i.setAttribute('spellcheck','false');i.setAttribute('aria-label','答えを入力');i.placeholder='ここに英語で書く';
