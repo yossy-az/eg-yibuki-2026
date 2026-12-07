@@ -620,7 +620,7 @@ const wk=()=>{const d=new Date();d.setDate(d.getDate()-((d.getDay()+6)%7));retur
 const day=()=>S.d[today()]=S.d[today()]||{q:0,done:0};
 const mon=()=>S.m[month()]=S.m[month()]||{t:0,m:0};
 const shuf=a=>a.slice().sort(()=>Math.random()-.5);
-const norm=s=>s.toLowerCase().replace(/[’‘]/g,"'").replace(/[.?!,]/g,'').replace(/\b(does|do|did|is|are|was|were) not\b/g,"$1n't").replace(/\bcan ?not\b/g,"can't").replace(/\s+/g,' ').trim();
+const norm=s=>s.normalize('NFKC').toLowerCase().replace(/[’‘]/g,"'").replace(/[.?!,]/g,'').replace(/\b(does|do|did|is|are|was|were) not\b/g,"$1n't").replace(/\bcan ?not\b/g,"can't").replace(/\s+/g,' ').trim();
 const okAns=(q,s)=>[q[3]].concat(q[5]||[]).some(a=>norm(a)===norm(s));
 function add(a,k){const m=mon();let g=a;
  if(k==='q'){const d=day();g=Math.max(0,Math.min(a,30-d.q));d.q+=g}
@@ -809,7 +809,7 @@ function show(){
   const rw=h('div');rw.style.cssText='display:flex;gap:8px';okb.style.flex='1';rw.append(un,rs,okb);
   c.append(bt,pl,rw);
  }else{
-  const i=h('input');i.setAttribute('autocapitalize','none');i.setAttribute('autocorrect','off');i.setAttribute('spellcheck','false');i.setAttribute('aria-label','答えを入力');i.placeholder='ここに英語で書く';
+  const i=h('input');i.setAttribute('autocapitalize','none');i.setAttribute('lang','en');i.setAttribute('inputmode','text');i.setAttribute('enterkeyhint','done');i.setAttribute('autocomplete','off');i.setAttribute('autocorrect','off');i.setAttribute('spellcheck','false');i.setAttribute('aria-label','答えを入力');i.placeholder='ここに英語で書く';
   const b=h('button','main','答え合わせ');
   const go=()=>{if(done||!i.value.trim())return;i.disabled=true;fin(okAns(q,i.value)?'ok':'ng')};
   b.onclick=go;i.onkeydown=e=>{if(e.key==='Enter')go()};c.append(i,b);
