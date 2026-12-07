@@ -84,9 +84,9 @@ function view(S,EV){
  c.append(h('p','note','「わからない」が多い日は、正直に申告できているサインでもあります。極端に多い場合は声かけの目安に。'));app.append(c);
 
  if(EV){const days0=Object.keys(S.d);const cut=fmt(new Date(now.getTime()-13*864e5)).replace(/-/g,'')*1;
-  const e=EV.filter(r=>r[0]>=cut),ends=e.filter(r=>r[2]==='end'),qs=e.filter(r=>r[2]==='quit'),rs=e.filter(r=>r[2]==='rest'),xs=e.filter(r=>r[2]==='xend');
+  const e=EV.filter(r=>r[0]>=cut),ends=e.filter(r=>r[2]==='end'),qs=e.filter(r=>r[2]==='quit'),rs=e.filter(r=>r[2]==='rest'),xs=e.filter(r=>r[2]==='xend'),ts=e.filter(r=>r[2]==='tend');
   const ln=[];
-  ln.push('直近14日で、8問を最後まで終えた日：'+ends.length+' 日／中断：'+qs.length+' 回／お休み宣言：'+rs.length+' 回／延長戦：'+xs.length+' 回');
+  ln.push('直近14日で、8問を最後まで終えた日：'+ends.length+' 日／中断：'+qs.length+' 回／お休み宣言：'+rs.length+' 回／延長戦：'+xs.length+' 回／特訓：'+ts.length+' 回');
   if(ends.length){const t=ends.map(r=>r[7]).sort((a,b)=>a-b),md=t[Math.floor(t.length/2)];ln.push('8問にかかる時間の目安：約 '+Math.max(1,Math.round(md/60))+' 分'+(md>600?'（長めです。難しく感じている可能性があります）':''))}
   if(qs.length){const av=Math.round(qs.reduce((a,r)=>a+r[8],0)/qs.length);ln.push('中断は平均 '+av+' 問目で起きています'+(qs.length>=3?'。続けにくい理由を、LINEで聞いてみるタイミングかもしれません':''))}
   const hr=e.filter(r=>r[2]==='end').map(r=>Math.floor(r[1]/100));if(hr.length){const b={};hr.forEach(x=>b[x]=(b[x]||0)+1);const top=Object.keys(b).sort((x,y)=>b[y]-b[x])[0];ln.push('終えることが多い時間帯：'+top+'時台')}
