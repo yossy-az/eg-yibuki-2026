@@ -49,9 +49,11 @@ ul{padding-left:20px;margin:6px 0}
 .seg button{flex:1;min-height:42px;border:0;border-radius:9px;background:transparent;font-size:15px;color:var(--sub)}
 .seg button.on{background:var(--card);color:var(--ink);font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,.15)}
 .grp{font-size:13px;font-weight:700;color:var(--sub);margin:12px 0 6px}
+.rg{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:4px 0 6px}.rg select{min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;padding:0 10px}
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .tile{display:flex;align-items:center;gap:8px;min-height:48px;padding:8px 10px;border-radius:12px;border:1.5px solid var(--line);background:transparent;font-size:14px;text-align:left;line-height:1.3}
 .tile.on{border-color:var(--ac);background:var(--chip);font-weight:600}
+.tile .nm{display:flex;flex-direction:column}.tile small{color:var(--sub);font-weight:400;font-size:11px}
 .tile .ck{flex:none;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--on)}
 .tile.on .ck{background:var(--ac);border-color:var(--ac)}
 .ring{display:flex;align-items:center;gap:16px}
@@ -65,24 +67,32 @@ ul{padding-left:20px;margin:6px 0}
 <main id="app"></main>
 <script>
 const T={
-a:['be動詞と主語の数','中1','主語が複数（2人・2つ以上）のときは are。1人（1つ）は is、I は am です。',['主語は何？','1つか、2つ以上か','am / is / are から選ぶ']],
-b:['三単現のs','中1','主語が he・she・1人（1つ）のときは、動詞に s（es）をつけます。',['主語は？','1人（1つ）か、I・you・複数か','1人（1つ）なら動詞に s']],
-c:['do / does ＋ もとの形','中1','否定文・疑問文では、do / does のあとの動詞は「もとの形」。主語が1人（1つ）なら does です。',['主語は？（he・she なら does）','否定か疑問か','do(es) ＋ もとの形']],
-d:['過去形','Unit 1','過去のことは動詞を過去形にします（play→played、go→went、buy→bought）。',['いつのこと？（昨日・去年なら過去）','動詞は何？','過去形にする']],
-e:['can・will・to のあと','Unit 2・3','can・will・must・to のあとの動詞は、いつも「もとの形」。s も ed もつけません。',['can・will・must・to はある？','あれば、そのあとは…','動詞はもとの形']],
-f:['to不定詞と動名詞','Unit 2','want to ～ は「～したい」。like ～ing や good at ～ing は動詞に ing をつけます。',['前の言葉は？（want / like / good at）','to ～ か ～ing か','前の言葉に合う形を選ぶ']],
-g:['現在進行形','中1','「今～している」は be動詞（am / is / are）＋ ～ing で表します。',['主語は？（be動詞を決める）','今まさにしていることか','be動詞 ＋ 動詞の ing 形']],
-h:['疑問詞','中1','What（何）、Where（どこ）、When（いつ）、Who（だれ）、Why（なぜ）。疑問詞は文の最初に置きます。',['何をたずねている？（もの・場所・時・人・理由）','それに合う疑問詞は？','答えの文と合っているか確かめる']],
+a:['be動詞（am / is / are）','中1 U1・U4','主語が複数（2人・2つ以上）のときは are。1人（1つ）は is、I は am です。',['主語は何？','1つか、2つ以上か','am / is / are から選ぶ']],
+b:['三単現のs','中1 U6','主語が he・she・1人（1つ）のときは、動詞に s（es）をつけます。',['主語は？','1人（1つ）か、I・you・複数か','1人（1つ）なら動詞に s']],
+c:['do / does ＋ もとの形','中1 U2・U6','否定文・疑問文では、do / does のあとの動詞は「もとの形」。主語が1人（1つ）なら does です。',['主語は？（he・she なら does）','否定か疑問か','do(es) ＋ もとの形']],
+d:['過去形','中1 U7・中2 U1','過去のことは動詞を過去形にします（play→played、go→went、buy→bought）。',['いつのこと？（昨日・去年なら過去）','動詞は何？','過去形にする']],
+e:['can・will・to のあと','中1 U1・中2 U3','can・will・must・to のあとの動詞は、いつも「もとの形」。s も ed もつけません。',['can・will・must・to はある？','あれば、そのあとは…','動詞はもとの形']],
+f:['不定詞（名詞的）と動名詞','中2 U2','want to ～ は「～したい」。like ～ing や good at ～ing は動詞に ing をつけます。',['前の言葉は？（want / like / good at）','to ～ か ～ing か','前の言葉に合う形を選ぶ']],
+g:['現在進行形','中1 U8','「今～している」は be動詞（am / is / are）＋ ～ing で表します。',['主語は？（be動詞を決める）','今まさにしていることか','be動詞 ＋ 動詞の ing 形']],
+h:['疑問詞','中1 U3・U5','What（何）、Where（どこ）、When（いつ）、Who（だれ）、Why（なぜ）。疑問詞は文の最初に置きます。',['何をたずねている？（もの・場所・時・人・理由）','それに合う疑問詞は？','答えの文と合っているか確かめる']],
 i:['代名詞（I と me など）','中1','「～は」の形（I・he・she・we・they）と、「～を・～に」の形（me・him・her・us・them）を使い分けます。',['その言葉は動詞の前か、後ろか','前なら「～は」、後ろなら「～を・～に」','合う形を選ぶ']],
-j:['There is / are','Unit 4','「～がある・いる」は、1つなら There is、2つ以上なら There are。あとの名詞の数で決めます。',['何がある？（名詞をさがす）','1つか、2つ以上か','is か are かを決める']],
-k:['未来（be going to / will）','Unit 3','未来のことは be going to ＋ もとの形、または will ＋ もとの形。どちらも動詞はもとの形です。',['いつのこと？（明日・来週なら未来）','be going to か will か','あとの動詞はもとの形']],
-l:['must / have to / should','Unit 5','must・have to は「～しなければならない」、should は「～したほうがよい」。あとの動詞はもとの形です（主語が he・she のときは has to）。',['どんな意味？（義務・助言）','must / have to / should のどれか','あとの動詞はもとの形']],
-m:['接続詞（when / if / because / that）','Unit 1・3・6','when（～のとき）、if（もし～なら）、because（～なので）、that（～だと思う）。',['2つの文の関係は？（とき・条件・理由・考え）','それに合う接続詞は？','文をつなぐ']],
-n:['比較（-er / -est / more / as ～ as）','Unit 7','2つを比べるなら比較級（-er / more）＋ than。一番なら the ＋ 最上級（-est / most）。同じくらいは as ～ as。',['何と何を比べている？','2つ・3つ以上・同じ、のどれか','形を選ぶ']],
-o:['受け身','Unit 8','「～される」は be動詞 ＋ 過去分詞。「～によって」は by を使います。',['「～する」か「～される」か','be動詞を決める（主語と時）','動詞を過去分詞にする']],
-p:['to不定詞（目的・形容詞的）','Unit 4・6','to ＋ もとの形は、「～するために」（目的）、「～するための」（名詞を説明）、「～して」（気持ちの原因）などの意味になります。',['to ～ は何を説明している？','何のために？（目的・原因）','to ＋ もとの形']],
-q:['look・give・want の使い方','Unit 1・4・8','look / sound ＋ 形容詞は「～に見える・聞こえる」。show / give ＋ 人 ＋ もの、want ＋ 人 ＋ to ～ の「人」は me・him・her など「～を・～に」の形にします。',['動詞は何？（look / sound / show / want）','そのあとに入るのは、形容詞か、人か','形を選ぶ']]
+j:['There is / are','中2 U4','「～がある・いる」は、1つなら There is、2つ以上なら There are。あとの名詞の数で決めます。',['何がある？（名詞をさがす）','1つか、2つ以上か','is か are かを決める']],
+k:['未来（be going to / will）','中2 U3','未来のことは be going to ＋ もとの形、または will ＋ もとの形。どちらも動詞はもとの形です。',['いつのこと？（明日・来週なら未来）','be going to か will か','あとの動詞はもとの形']],
+l:['must / have to / should','中2 U5','must・have to は「～しなければならない」、should は「～したほうがよい」。あとの動詞はもとの形です（主語が he・she のときは has to）。',['どんな意味？（義務・助言）','must / have to / should のどれか','あとの動詞はもとの形']],
+m:['接続詞（when / if / because / that）','中2 U1〜U6','when（～のとき）、if（もし～なら）、because（～なので）、that（～だと思う）。',['2つの文の関係は？（とき・条件・理由・考え）','それに合う接続詞は？','文をつなぐ']],
+n:['比較','中2 U7','2つを比べるなら比較級（-er / more）＋ than。一番なら the ＋ 最上級（-est / most）。同じくらいは as ～ as。',['何と何を比べている？','2つ・3つ以上・同じ、のどれか','形を選ぶ']],
+o:['受け身','中2 U8','「～される」は be動詞 ＋ 過去分詞。「～によって」は by を使います。',['「～する」か「～される」か','be動詞を決める（主語と時）','動詞を過去分詞にする']],
+p:['不定詞（目的・形容詞的）','中2 U4・U6','to ＋ もとの形は、「～するために」（目的）、「～するための」（名詞を説明）、「～して」（気持ちの原因）などの意味になります。',['to ～ は何を説明している？','何のために？（目的・原因）','to ＋ もとの形']],
+q:['look・give・want の使い方','中2 U1・U4・U8','look / sound ＋ 形容詞は「～に見える・聞こえる」。show / give ＋ 人 ＋ もの、want ＋ 人 ＋ to ～ の「人」は me・him・her など「～を・～に」の形にします。',['動詞は何？（look / sound / show / want）','そのあとに入るのは、形容詞か、人か','形を選ぶ']],
+r:['命令文','中1 U5','「～しなさい」「～して」は、主語をつけず動詞のもとの形で始めます。「～しないで」は Don\'t ＋ 動詞。ていねいにするなら Please をつけます。',['主語（You）は必要？','動詞のもとの形で始める','「しないで」なら Don\'t を先頭に']],
+s:['過去進行形','中1 U8','「～していた」は was / were ＋ ～ing。主語が I・he・she・1つなら was、you・複数なら were です。',['いつのこと？（過去）','主語で was / were を決める','動詞に ing をつける']],
+t:['It is ～ to …','中2 U5','「…することは～だ」は It is ～ to ＋ 動詞のもとの形。文の頭の It は、あとの to … を指す形だけの主語です。',['文の頭は It','is のあとに形容詞（difficult・important など）','to ＋ 動詞のもとの形']],
+u:['want / make の使い方','中2 U8','want ＋ 人 ＋ to ～ は「人に～してほしい」、make ＋ 人・もの ＋ 形容詞 は「～を…にする」。人には me・him・her など「～を」の形を使います。',['動詞は want か make か','人は「～を」の形（me・him・her）','あとは to ＋ もとの形、または形容詞']],
+v:['過去の疑問文・否定文','中1 U7','過去の疑問文は Did ＋ 主語 ＋ もとの形、否定文は didn\'t ＋ もとの形。did のあとの動詞は過去形にしません。',['過去の文？（yesterday・last など）','Did / didn\'t を使う','動詞はもとの形']],
+w:['Are you / Do you / Can you','中1 U2','be動詞の文は Are you ～?、一般動詞は Do you ～?、can の文は Can you ～?。答えるときも同じ形（Yes, I am. / Yes, I do. / Yes, I can.）を使います。',['どの形の文？（be動詞・一般動詞・can）','疑問文は先頭に出す','答えは質問と同じ形']],
+x:['3人称のbe動詞・Who・Is this','中1 U4','he・she・this・名前など1人（1つ）の主語は is。「この人はだれ？」は Who is ～?、「これは～ですか」は Is this ～?。',['主語は1人（1つ）？','be動詞は is','たずねるときは is を前に出す']]
 };
+const U={a:104,b:106,c:106,d:201,e:203,f:202,g:108,h:105,i:100,j:204,k:203,l:205,m:206,n:207,o:208,p:206,q:208,r:105,s:108,t:205,u:208,v:107,w:102,x:104};
 const Q=[
 ['a','c','My parents ( ___ ) at home.','are',['is','are']],
 ['a','c','The books ( ___ ) new.','are',['is','are']],
@@ -276,11 +286,73 @@ const Q=[
 ['q','c','Please give ( ___ ) the book.','me',['I','me','my']],
 ['q','c','My mother wants ( ___ ) to study.','me',['I','me','my']],
 ['q','t','You look ___ (happy) today.','happy'],
-['q','w','「彼女は私に写真を見せてくれました。」','She showed me a picture.',['She','showed','me','a','picture.']]
+['q','w','「彼女は私に写真を見せてくれました。」','She showed me a picture.',['She','showed','me','a','picture.']],
+['r','c','( ___ ) the door, please.','Open',['Open','Opens','You open']],
+['r','c','( ___ ) late for school!','Don\'t be',['Don\'t','Don\'t be','Not be']],
+['r','c','( ___ ) play video games now.','Don\'t',['Not','Don\'t','No']],
+['r','t','___ (be) quiet in the library.','Be'],
+['r','t','___ (go) to bed early.','Go'],
+['r','c','( ___ ) your hands before dinner.','Wash',['Wash','Washes','You wash']],
+['r','w','「ここで走らないで。」','Don\'t run here.',['Don\'t','run','here.']],
+['r','w','「窓を開けてください。」','Please open the window.',['Please','open','the','window.'],['Open the window, please.']],
+['r','w','「静かにしてください。」','Please be quiet.',['Please','be','quiet.'],['Be quiet, please.']],
+['r','w','「毎日英語を勉強しなさい。」','Study English every day.',['Study','English','every','day.']],
+['s','c','I was ( ___ ) TV when you called.','watching',['watch','watching','watched']],
+['s','c','They ( ___ ) playing soccer at that time.','were',['was','were']],
+['s','c','She ( ___ ) studying English then.','was',['was','were']],
+['s','t','I was ___ (cook) dinner at six.','cooking'],
+['s','t','We were ___ (run) in the park.','running'],
+['s','c','( ___ ) you sleeping at ten last night?','Were',['Was','Were']],
+['s','w','「私は宿題をしていました。」','I was doing my homework.',['I','was','doing','my','homework.']],
+['s','w','「彼らは音楽を聞いていました。」','They were listening to music.',['They','were','listening','to','music.']],
+['t','c','It is important ( ___ ) study English.','to',['to','for','of']],
+['t','c','( ___ ) is fun to play soccer.','It',['It','This','That']],
+['t','c','It is difficult ( ___ ) speak English.','to',['to','speak','speaking']],
+['t','t','It is easy ___ (read) this book.','to read'],
+['t','t','It is good for you ___ (get) up early.','to get'],
+['t','w','「英語を話すことは楽しい。」','It is fun to speak English.',['It','is','fun','to','speak','English.']],
+['t','w','「毎日運動することは大切です。」','It is important to exercise every day.',['It','is','important','to','exercise','every','day.']],
+['t','w','「その本を読むのは難しい。」','It is difficult to read the book.',['It','is','difficult','to','read','the','book.']],
+['u','c','I want you ( ___ ) me.','to help',['help','to help','helping']],
+['u','c','My mother wants ( ___ ) to clean my room.','me',['I','me','my']],
+['u','c','The movie made ( ___ ) happy.','me',['I','me','my']],
+['u','c','The news made her ( ___ ).','sad',['sad','sadly','sadness']],
+['u','t','Ken wants his father ___ (play) catch with him.','to play'],
+['u','t','The song makes us ___ (happy).','happy'],
+['u','w','「私はあなたに来てほしい。」','I want you to come.',['I','want','you','to','come.']],
+['u','w','「その手紙は彼女を悲しくさせました。」','The letter made her sad.',['The','letter','made','her','sad.']],
+['v','c','( ___ ) you play tennis yesterday?','Did',['Do','Did','Does']],
+['v','c','I didn\'t ( ___ ) TV last night.','watch',['watch','watched','watching']],
+['v','c','Did she ( ___ ) to the library?','go',['go','went','goes']],
+['v','t','He didn\'t ___ (buy) a new bag.','buy'],
+['v','t','Did you ___ (see) Ken yesterday?','see'],
+['v','c','She ( ___ ) study math last night.','didn\'t',['don\'t','doesn\'t','didn\'t']],
+['v','w','「あなたは昨日、宿題をしましたか。」','Did you do your homework yesterday?',['Did','you','do','your','homework','yesterday?']],
+['v','w','「私は昨日、友達に会いませんでした。」','I didn\'t see my friend yesterday.',['I','didn\'t','see','my','friend','yesterday.']],
+['v','w','「彼女は昨日、学校に来ましたか。」','Did she come to school yesterday?',['Did','she','come','to','school','yesterday?']],
+['v','w','「私たちは先週、映画を見ませんでした。」','We didn\'t watch a movie last week.',['We','didn\'t','watch','a','movie','last','week.']],
+['w','c','( ___ ) you a soccer fan?','Are',['Are','Do','Can']],
+['w','c','( ___ ) you like music?','Do',['Are','Do','Can']],
+['w','c','( ___ ) you swim fast?','Can',['Are','Do','Can']],
+['w','c','Are you hungry? — Yes, I ( ___ ).','am',['am','do','can']],
+['w','c','Do you play the piano? — No, I ( ___ ).','don\'t',['am not','don\'t','can\'t']],
+['w','c','Can you cook? — Yes, I ( ___ ).','can',['am','do','can']],
+['w','t','___ you a student? — Yes, I am.','Are'],
+['w','t','___ you speak English? — Yes, I can.','Can'],
+['w','w','「あなたは犬が好きですか。」','Do you like dogs?',['Do','you','like','dogs?']],
+['w','w','「あなたはテニスができますか。」','Can you play tennis?',['Can','you','play','tennis?']],
+['x','c','This ( ___ ) my new friend.','is',['am','is','are']],
+['x','c','( ___ ) is that girl? — She is Mika.','Who',['What','Who','Where']],
+['x','c','Is ( ___ ) your brother? — Yes, he is.','he',['he','him','his']],
+['x','c','Is this your bag? — No, it ( ___ ).','isn\'t',['isn\'t','aren\'t','doesn\'t']],
+['x','t','Ken ___ a good soccer player.','is'],
+['x','t','___ this your pen? — Yes, it is.','Is'],
+['x','w','「あちらの男性はだれですか。」','Who is that man?',['Who','is','that','man?']],
+['x','w','「彼女は私の新しい友達です。」','She is my new friend.',['She','is','my','new','friend.']]
 ];
 const SK='eg1';let S;
 try{S=JSON.parse(localStorage.getItem(SK))}catch(e){}
-S=S||{};S.d=S.d||{};S.t=S.t||{};S.m=S.m||{};S.w=S.w||{};S.sel=S.sel||Object.keys(T);if(S.auto===undefined)S.auto=true;
+S=S||{};S.d=S.d||{};S.t=S.t||{};S.m=S.m||{};S.w=S.w||{};S.sel=S.sel||Object.keys(T);if(S.auto===undefined)S.auto=true;Object.keys(S.t).forEach(k=>{if(!T[k])delete S.t[k]});if(S.v!==2){S.sel=Object.keys(T);S.v=2}S.sel=S.sel.filter(k=>T[k]);if(!S.sel.length)S.sel=Object.keys(T);
 const save=()=>{try{localStorage.setItem(SK,JSON.stringify(S))}catch(e){}};
 const pad=n=>String(n).padStart(2,'0');
 const dk=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
@@ -356,11 +428,15 @@ function home(){
  g.append(seg);
  if(S.auto){g.append(h('p','note','苦手なところを多めに出します。'))}
  else{
-  [['中1',k=>T[k][1]==='中1'],['中2',k=>T[k][1]!=='中1']].forEach(([lb,f])=>{
-   const ks=Object.keys(T).filter(f);if(!ks.length)return;
+  const rg=h('div','rg');rg.append(h('span','note','テスト範囲：'));
+  const se=h('select');[[999,'ぜんぶ'],[199,'中1 ぜんぶ']].concat([1,2,3,4,5,6,7,8].map(n=>[200+n,'中2 Unit '+n+' まで'])).forEach(([v,l])=>{const o=h('option',0,l);o.value=v;se.append(o)});
+  const ap=h('button','ghost','この範囲にする');ap.onclick=()=>{const v=+se.value;S.sel=Object.keys(T).filter(k=>v===999||U[k]<=v||(v===199&&U[k]<200));if(!S.sel.length)S.sel=Object.keys(T);save();home()};
+  rg.append(se,ap);g.append(rg);
+  [['中1',k=>T[k][1].startsWith('中1')],['中2',k=>T[k][1].startsWith('中2')]].forEach(([lb,f])=>{
+   const ks=Object.keys(T).filter(f).sort((x,y)=>U[x]-U[y]);if(!ks.length)return;
    g.append(h('p','grp',lb));const gr=h('div','tiles');
    ks.forEach(k=>{const on=S.sel.includes(k),b=h('button','tile'+(on?' on':''));
-    b.append(h('span','ck',on?'✓':''),h('span',0,T[k][0]));
+    const nm=h('span','nm');nm.append(h('span',0,T[k][0]),h('small',0,T[k][1]));b.append(h('span','ck',on?'✓':''),nm);
     b.setAttribute('aria-pressed',on);
     b.onclick=()=>{const i=S.sel.indexOf(k);if(i>=0){if(S.sel.length>1)S.sel.splice(i,1)}else S.sel.push(k);save();home()};gr.append(b)});
    g.append(gr)});

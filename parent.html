@@ -51,7 +51,7 @@ ul{padding-left:20px;margin:6px 0}
 table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:right}th:first-child,td:first-child{text-align:left}
 .tag{display:inline-block;padding:1px 8px;border-radius:999px;background:var(--chip);font-size:12px}
 </style></head><body><main id="app"></main><script>
-const TN={"a": "be動詞と主語の数", "b": "三単現のs", "c": "do / does ＋ もとの形", "d": "過去形", "e": "can・will・to のあと", "f": "to不定詞と動名詞", "g": "現在進行形", "h": "疑問詞", "i": "代名詞（I と me など）", "j": "There is / are", "k": "未来（be going to / will）", "l": "must / have to / should", "m": "接続詞（when / if / because / that）", "n": "比較（-er / -est / more / as ～ as）", "o": "受け身", "p": "to不定詞（目的・形容詞的）", "q": "look・give・want の使い方"};
+const TN={"a": "be動詞（am / is / are）（中1 U1・U4）", "b": "三単現のs（中1 U6）", "c": "do / does ＋ もとの形（中1 U2・U6）", "d": "過去形（中1 U7・中2 U1）", "e": "can・will・to のあと（中1 U1・中2 U3）", "f": "不定詞（名詞的）と動名詞（中2 U2）", "g": "現在進行形（中1 U8）", "h": "疑問詞（中1 U3・U5）", "i": "代名詞（I と me など）（中1）", "j": "There is / are（中2 U4）", "k": "未来（be going to / will）（中2 U3）", "l": "must / have to / should（中2 U5）", "m": "接続詞（when / if / because / that）（中2 U1〜U6）", "n": "比較（中2 U7）", "o": "受け身（中2 U8）", "p": "不定詞（目的・形容詞的）（中2 U4・U6）", "q": "look・give・want の使い方（中2 U1・U4・U8）", "r": "命令文（中1 U5）", "s": "過去進行形（中1 U8）", "t": "It is ～ to …（中2 U5）", "u": "want / make の使い方（中2 U8）", "v": "過去の疑問文・否定文（中1 U7）", "w": "Are you / Do you / Can you（中1 U2）", "x": "3人称のbe動詞・Who・Is this（中1 U4）"};
 const app=document.getElementById('app');
 const h=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const pad=n=>String(n).padStart(2,'0'),fmt=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
