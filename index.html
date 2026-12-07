@@ -50,7 +50,7 @@ textarea{font-size:13px;min-height:70px}
 ul{padding-left:20px;margin:6px 0}
 .note{color:var(--sub);font-size:13px}
 #tb{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
-#tb button{flex:1;min-height:48px;border:0;background:transparent;font-size:14px;color:var(--sub)}
+#tb button{flex:1;min-height:52px;border:0;background:transparent;font-size:11px;color:var(--sub);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
 #tb button.on{color:var(--ac);font-weight:700}
 .seg{display:flex;background:var(--chip);border-radius:12px;padding:4px;gap:4px;margin:2px 0 10px}
 .seg button{flex:1;min-height:42px;border:0;border-radius:9px;background:transparent;font-size:15px;color:var(--sub)}
@@ -380,7 +380,10 @@ let sess,done,hn;
 let curTab='home';
 function setTabbar(on){let t=document.getElementById('tb');if(!on){if(t)t.remove();return}
  if(!t){t=h('nav');t.id='tb';document.body.append(t)}t.innerHTML='';
- [['home','ホーム'],['log','記録'],['set','設定']].forEach(([k,l])=>{const b=h('button',curTab===k?'on':'',l);b.onclick=()=>{curTab=k;home();scrollTo(0,0)};t.append(b)})}
+ [['home','ホーム','<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/><path d="M10 20v-6h4v6"/>'],['log','記録','<path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/>'],['set','設定','<circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1"/>']].forEach(([k,l,ic])=>{
+  const b=h('button',curTab===k?'on':'');b.setAttribute('aria-label',l);if(curTab===k)b.setAttribute('aria-current','page');
+  b.innerHTML='<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ic+'</svg><span>'+l+'</span>';
+  b.onclick=()=>{curTab=k;home();scrollTo(0,0)};t.append(b)})}
 function home(){
  app.innerHTML='';const P={home:[],log:[],set:[]};setTabbar(true);app.className='tabs';app.append(h('h1',0,{home:'英文法トレーニング',log:'記録',set:'設定'}[curTab]));
  const m=mon(),wd=Object.keys(S.d).filter(k=>k>=wk()&&S.d[k].done).length;
