@@ -36,7 +36,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--ac);outline-off
 .x{flex:none;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);font-size:22px;line-height:1;color:var(--sub)}
 .ov{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center;z-index:10}
 .sheet{background:var(--card);width:100%;max-width:520px;border-radius:18px 18px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom))}
-.mp{text-align:center;max-height:88vh;overflow:auto}.mp .mw{font-size:16px;font-weight:700;color:var(--text,inherit)}.mp .note{font-size:13px}.tr4{display:flex;gap:6px;justify-content:center;margin-top:8px}.t4{flex:1;text-align:center;font-size:11px;color:var(--sub)}.t4.lk img{filter:grayscale(1);opacity:.25}.t4.cur{outline:2px solid #c97b3a;border-radius:8px}.sg{font-size:12px;color:var(--sub);margin:12px 0 6px}.sgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.sl{background:none;border:0;padding:2px;font:inherit;font-size:10px;color:var(--sub);cursor:pointer}.sl span{display:block;margin-top:2px}.sl.em{color:var(--sub)}
+.mp{text-align:center;max-height:88vh;overflow:auto}.mp .mw{font-size:16px;font-weight:700;color:var(--text,inherit)}.mp .note{font-size:13px}.tr4{display:flex;gap:6px;justify-content:center;margin-top:8px}.t4{flex:1;text-align:center;font-size:11px;color:var(--sub)}.t4.lk img{filter:grayscale(1);opacity:.25}.t4.cur{outline:2px solid #c97b3a;border-radius:8px}.sgl{font-size:12px;color:var(--sub);margin:12px 0 6px}.sgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.sl{background:none;border:0;padding:2px;font:inherit;font-size:10px;color:var(--sub);cursor:pointer}.sl span{display:block;margin-top:2px}.sl.em{color:var(--sub)}
 .sheet h2{font-size:18px;margin:0 0 6px}.sheet p{margin:0 0 14px;color:var(--sub);font-size:14px}
 .dots i{flex:1;height:6px;border-radius:3px;background:var(--line)}
 .dots i.ok{background:var(--ok)}.dots i.ng{background:var(--ng)}.dots i.dk{background:var(--dk)}.dots i.cur{background:var(--ac)}
@@ -1006,7 +1006,7 @@ function home(){
  c.append(h('p','sub','今月の合計'),h('p','big',m.t.toLocaleString()+' pt'));
  c.append(h('p','sub','今週のスタンプ：'+wd+' 日（5日でコンプ）'));
  c.append(h('p','sub','セットのボーナスは、正解数に応じて増えます。月に20日取り組むと、特別ボーナスもあります。'));
- P.log.push(c);P.log.push(shelfCard());
+ P.log.push(c);P.log.push(shelfCard());P.log.push(unitShelf());
  const cm=h('div','card');cm.style.padding='10px 14px';
  const stRow=h('div','stamps'),wkd=Object.keys(S.d).filter(k=>k>=wk()&&k<addDays(wk(),7)&&S.d[k].done).length,rst=S.rest||{};
  ['月','火','水','木','金','土','日'].forEach((l,i)=>{const k=addDays(wk(),i),dn=S.d[k]&&S.d[k].done;
@@ -1270,8 +1270,10 @@ const MD=[
 {id:'score_80',n:'80点',g:'保護者が授与',t:1,p:1,off:1,c:'定期テストで80点以上をとったとき',d:'定期テストで80点以上をとった。',w:'80点の壁を越えた'},
 {id:'score_90',n:'90点',g:'保護者が授与',t:1,p:1,off:1,c:'定期テストで90点以上をとったとき',d:'定期テストで90点以上をとった。',w:'90点。すごい！'}
 ];
+const UM=[["a","be動詞","be動詞（am / is / are）","「be動詞」バッチリ。次はマスターを目指そう","「be動詞」マスター。もう自分の武器だね"],["b","三単現のs","三単現のs","「三単現のs」バッチリ。次はマスターを目指そう","「三単現のs」マスター。もう自分の武器だね"],["c","do/does","do / does ＋ もとの形","「do/does」バッチリ。次はマスターを目指そう","「do/does」マスター。もう自分の武器だね"],["d","過去形規則","過去形（規則動詞）","「過去形規則」バッチリ。次はマスターを目指そう","「過去形規則」マスター。もう自分の武器だね"],["d2","過去形不規則","過去形（不規則動詞・was / were）","「過去形不規則」バッチリ。次はマスターを目指そう","「過去形不規則」マスター。もう自分の武器だね"],["e","can/willのあと","can・will・to のあと","「can/willのあと」バッチリ。次はマスターを目指そう","「can/willのあと」マスター。もう自分の武器だね"],["f","to不定詞","不定詞（名詞的）want to ～","「to不定詞」バッチリ。次はマスターを目指そう","「to不定詞」マスター。もう自分の武器だね"],["f2","動名詞～ing","動名詞（～ing）","「動名詞～ing」バッチリ。次はマスターを目指そう","「動名詞～ing」マスター。もう自分の武器だね"],["g","現在進行形","現在進行形","「現在進行形」バッチリ。次はマスターを目指そう","「現在進行形」マスター。もう自分の武器だね"],["h","疑問詞","疑問詞","「疑問詞」バッチリ。次はマスターを目指そう","「疑問詞」マスター。もう自分の武器だね"],["i","I と meなど","代名詞（I と me など）","「I と meなど」バッチリ。次はマスターを目指そう","「I と meなど」マスター。もう自分の武器だね"],["j","Thereis/are","There is / are","「Thereis/are」バッチリ。次はマスターを目指そう","「Thereis/are」マスター。もう自分の武器だね"],["k","未来","未来（be going to / will）","「未来」バッチリ。次はマスターを目指そう","「未来」マスター。もう自分の武器だね"],["l","must/have to","must / have to / should","「must/have to」バッチリ。次はマスターを目指そう","「must/have to」マスター。もう自分の武器だね"],["n","比較級","比較級（～er / more）","「比較級」バッチリ。次はマスターを目指そう","「比較級」マスター。もう自分の武器だね"],["n2","最上級","最上級（the ～est / most）","「最上級」バッチリ。次はマスターを目指そう","「最上級」マスター。もう自分の武器だね"],["n3","as～as","as ～ as（同じくらい）","「as～as」バッチリ。次はマスターを目指そう","「as～as」マスター。もう自分の武器だね"],["o","受け身","受け身","「受け身」バッチリ。次はマスターを目指そう","「受け身」マスター。もう自分の武器だね"],["r","命令文Let's","命令文・Let's","「命令文Let's」バッチリ。次はマスターを目指そう","「命令文Let's」マスター。もう自分の武器だね"],["s","過去進行形","過去進行形","「過去進行形」バッチリ。次はマスターを目指そう","「過去進行形」マスター。もう自分の武器だね"],["t","It is～ to","It is ～ to …","「It is～ to」バッチリ。次はマスターを目指そう","「It is～ to」マスター。もう自分の武器だね"],["u","want/make","want / make の使い方","「want/make」バッチリ。次はマスターを目指そう","「want/make」マスター。もう自分の武器だね"],["v","過去疑問否定","過去の疑問文・否定文","「過去疑問否定」バッチリ。次はマスターを目指そう","「過去疑問否定」マスター。もう自分の武器だね"],["w","Are/Do/Can you","Are you / Do you / Can you","「Are/Do/Can you」バッチリ。次はマスターを目指そう","「Are/Do/Can you」マスター。もう自分の武器だね"],["x","is・WhoIs this","3人称のbe動詞・Who・Is this","「is・WhoIs this」バッチリ。次はマスターを目指そう","「is・WhoIs this」マスター。もう自分の武器だね"],["m1","when/that","when・that の文","「when/that」バッチリ。次はマスターを目指そう","「when/that」マスター。もう自分の武器だね"],["m2","if","if の文","「if」バッチリ。次はマスターを目指そう","「if」マスター。もう自分の武器だね"],["m3","because","because の文","「because」バッチリ。次はマスターを目指そう","「because」マスター。もう自分の武器だね"],["p1","to（説明）","不定詞（形容詞的用法）","「to（説明）」バッチリ。次はマスターを目指そう","「to（説明）」マスター。もう自分の武器だね"],["p2","to（目的）","不定詞（目的・原因）","「to（目的）」バッチリ。次はマスターを目指そう","「to（目的）」マスター。もう自分の武器だね"],["q1","look/sound","look・sound ＋ 形容詞","「look/sound」バッチリ。次はマスターを目指そう","「look/sound」マスター。もう自分の武器だね"],["q2","give/show","give・show ＋ 人 ＋ もの","「give/show」バッチリ。次はマスターを目指そう","「give/show」マスター。もう自分の武器だね"],["y1","複数形","複数形（s / es）","「複数形」バッチリ。次はマスターを目指そう","「複数形」マスター。もう自分の武器だね"],["y2","a/an/the","a / an / the","「a/an/the」バッチリ。次はマスターを目指そう","「a/an/the」マスター。もう自分の武器だね"],["y3","my/your","my・your・his など","「my/your」バッチリ。次はマスターを目指そう","「my/your」マスター。もう自分の武器だね"],["y4","in/on/at","前置詞（in / on / at）","「in/on/at」バッチリ。次はマスターを目指そう","「in/on/at」マスター。もう自分の武器だね"],["y5","時刻・曜日","時刻・曜日・日付・数","「時刻・曜日」バッチリ。次はマスターを目指そう","「時刻・曜日」マスター。もう自分の武器だね"],["y6","How～?","How ～?（数・値段・年れい）","「How～?」バッチリ。次はマスターを目指そう","「How～?」マスター。もう自分の武器だね"],["y7","alwaysなど","always・usually など","「alwaysなど」バッチリ。次はマスターを目指そう","「alwaysなど」マスター。もう自分の武器だね"]];
+UM.forEach(([k,sn,tn,w1,w2])=>[['batchiri','バッチリ',w1],['master','マスター',w2]].forEach(([st,lb,w],i)=>MD.push({id:'unit_'+k+'_'+st,n:sn+' '+lb,g:'単元',t:1,unit:1,tid:k,st:st,si:i,c:tn+'が「'+lb+'」になったとき',d:tn+'が「'+lb+'」になった。',w:w,chk:()=>{const x=S.t[k]||{};return i?!!(x.mx||x.mc>0):!!(x.bt||x.mx||x.mc>0||tstate(k)[0]===2)}})));
 const MDB=Object.fromEntries(MD.map(m=>[m.id,m]));
-const mpath=(m,t)=>'medals/'+(m.p?'parent-awards':m.t===4?TIERS[t]:'special')+'/'+m.id+'.svg';
+const mpath=(m,t)=>m.unit?'medals/unit/'+m.tid+'_'+m.st+'.svg':'medals/'+(m.p?'parent-awards':m.t===4?TIERS[t]:'special')+'/'+m.id+'.svg';
 function mval(id){const ds=Object.keys(S.d),sum=f=>ds.reduce((a,k)=>a+(S.d[k][f]||0),0),c=S.mc||{},ths=Object.keys(S.t);
  switch(id){
   case'streak':return streakInfo()[1];
@@ -1288,7 +1290,7 @@ function evalMedals(ctx){const me=S.me=S.me||{},out=[];ctx=ctx||{};
   if(m.t===4){const v=mval(m.id);m.thr.forEach((th,i)=>{if(v>=th){me[m.id]=me[m.id]||{};if(!me[m.id][TIERS[i]]){me[m.id][TIERS[i]]=today();out.push([m.id,i])}}})}
   else if(m.chk&&!me[m.id]){let ok=false;try{ok=!!m.chk(ctx)}catch(e){}if(ok){me[m.id]=today();out.push([m.id,0])}}});
  const hof=MDB.hall_of_fame;
- if(!me.hall_of_fame&&MD.filter(m=>!m.off&&!m.hof).every(m=>m.t===4?(me[m.id]||{}).platinum:me[m.id])){me.hall_of_fame=today();out.push(['hall_of_fame',0])}
+ if(!me.hall_of_fame&&MD.filter(m=>!m.off&&!m.hof&&!m.unit).every(m=>m.t===4?(me[m.id]||{}).platinum:me[m.id])){me.hall_of_fame=today();out.push(['hall_of_fame',0])}
  if(out.length)save();return out}
 function medalImg(m,t,w){const i=h('img');i.src=mpath(m,t);i.alt=m.n;i.style.cssText='width:'+w+'px;height:auto;aspect-ratio:100/116;display:block;margin:0 auto';return i}
 function emptySlot(w){const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 100 116');s.style.cssText='width:'+w+'px;height:auto;aspect-ratio:100/116;display:block;margin:0 auto';s.innerHTML='<path d="M50 4 L96 31 V85 L50 112 4 85 V31Z" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="6 6" opacity=".35"/>';return s}
@@ -1301,6 +1303,7 @@ function medalSheet(m,tier,isNew,next){
  sh.append(h('h2',0,m.n+(m.t===4?'　'+TL[tier]:'')));
  if(got){sh.append(h('p','mw',m.t===4?m.w[tier]:m.w));sh.append(h('p','note',m.d));sh.append(h('p','note','取った日：'+got.replace(/-/g,'/')))}
  else{sh.append(h('p',0,m.c));if(m.t===4){const v=mval(m.id),nx=m.thr.findIndex(t=>v<t);sh.append(h('p','note','いまの記録：'+v+m.u+(nx>=0?'　／　つぎは '+m.thr[nx]+m.u:'')))}}
+ if(m.unit){const r=h('div','tr4');['batchiri','master'].forEach((st,i)=>{const mm=MDB['unit_'+m.tid+'_'+st],d=h('div','t4'+((S.me||{})[mm.id]?'':' lk')+(i===m.si?' cur':''));d.append(medalImg(mm,0,64),h('span',0,i?'マスター':'バッチリ'));r.append(d)});sh.append(r)}
  if(m.t===4){const r=h('div','tr4');m.thr.forEach((th,i)=>{const d=h('div','t4'+((me&&me[TIERS[i]])?'':' lk')+(i===tier?' cur':''));d.append(medalImg(m,i,52),h('span',0,th+m.u));r.append(d)});sh.append(r)}
  const b=h('button','main',next?'つぎへ':'とじる');b.style.marginTop='12px';b.onclick=close;sh.append(b)}
 function medalPop(list,i){i=i||0;if(i>=list.length)return;const [id,t]=list[i];medalSheet(MDB[id],t,true,i+1<list.length?()=>medalPop(list,i+1):null)}
@@ -1310,13 +1313,18 @@ function shelfCard(){
  ['続ける','量','質','姿勢','特別','保護者が授与'].forEach(g=>{
   const ms=MD.filter(m=>m.g===g&&(gotM(m)||(!m.hid&&!m.p&&!m.off)||(!m.hid&&!m.p&&m.off)));
   if(!ms.length)return;
-  c.append(h('p','sg',g));const grid=h('div','sgrid');
+  c.append(h('p','sgl',g));const grid=h('div','sgrid');
   ms.forEach(m=>{const hi=m.t===4?(()=>{const v=me[m.id]||{};for(let i=3;i>=0;i--)if(v[TIERS[i]])return i;return -1})():(gotM(m)?0:-1);
    const b=h('button','sl'+(hi<0?' em':''));b.setAttribute('aria-label',m.n+(hi<0?'（まだ）':'')); b.append(hi<0?emptySlot(56):medalImg(m,hi,56),h('span',0,m.n));
    b.onclick=()=>medalSheet(m,hi<0?0:hi,false,null);grid.append(b)});
   c.append(grid)});
  return c}
 
+function unitShelf(){const me=S.me||{},c=h('div','card shelf');let n=0;UM.forEach(u=>{if(me['unit_'+u[0]+'_batchiri'])n++;if(me['unit_'+u[0]+'_master'])n++});
+ c.append(h('p','sub','単元メダル'),h('p','big',n+' / '+UM.length*2));const g=h('div','sgrid');
+ UM.forEach(u=>{const ms=MDB['unit_'+u[0]+'_master'],bt=MDB['unit_'+u[0]+'_batchiri'],gm=!!me[ms.id],gb=!!me[bt.id],m=gm?ms:bt;
+  const b=h('button','sl'+(gm||gb?'':' em'));b.setAttribute('aria-label',u[1]+(gm?' マスター':gb?' バッチリ':'（まだ）'));b.append(gm||gb?medalImg(m,0,56):emptySlot(56),h('span',0,u[1]));b.onclick=()=>medalSheet(m,0,false,null);g.append(b)});
+ c.append(g);return c}
 const VER='20261207234647';
 {try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j&&j.v&&j.v!==VER&&sessionStorage.getItem('eg1v')!==j.v){sessionStorage.setItem('eg1v',j.v);location.replace(location.pathname+'?v='+j.v)}}).catch(()=>{})}catch(e){}}
 home();flush();
