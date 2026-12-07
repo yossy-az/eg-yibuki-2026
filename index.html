@@ -45,6 +45,11 @@ textarea{font-size:13px;min-height:70px}
 .fb h2{font-size:17px;margin:0 0 4px}.fb p{margin:4px 0}
 ul{padding-left:20px;margin:6px 0}
 .note{color:var(--sub);font-size:13px}
+.ring{display:flex;align-items:center;gap:16px}
+.ring svg{flex:none}
+.hl{margin:0 0 8px;padding:10px 12px;border-radius:10px;background:var(--chip);font-size:15px}
+.bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin:6px 0 10px}
+.bar i{display:block;height:100%;background:var(--ok)}
 </style>
 </head>
 <body>
@@ -287,6 +292,33 @@ let sess,done,hn;
 function home(){
  app.innerHTML='';app.append(h('h1',0,'英文法トレーニング'));
  const m=mon(),wd=Object.keys(S.d).filter(k=>k>=wk()&&S.d[k].done).length;
+
+ const dr0=S.d[today()]||{},n0=(dr0.ok||0)+(dr0.dk||0)+(dr0.ng||0),goal=8,pc=Math.min(1,n0/goal);
+ const rc=h('div','card ring');
+ const NS='http://www.w3.org/2000/svg',sv=document.createElementNS(NS,'svg');
+ sv.setAttribute('width','96');sv.setAttribute('height','96');sv.setAttribute('viewBox','0 0 100 100');sv.setAttribute('role','img');sv.setAttribute('aria-label','今日 '+Math.min(n0,goal)+'問 / '+goal+'問');
+ const C=2*Math.PI*42;
+ [['var(--line)',0],['var(--ok)',1]].forEach(([col,f])=>{const ci=document.createElementNS(NS,'circle');
+  ci.setAttribute('cx','50');ci.setAttribute('cy','50');ci.setAttribute('r','42');ci.setAttribute('fill','none');ci.setAttribute('stroke',col);ci.setAttribute('stroke-width','10');
+  if(f){ci.setAttribute('stroke-linecap','round');ci.setAttribute('stroke-dasharray',(C*pc)+' '+C);ci.setAttribute('transform','rotate(-90 50 50)')}
+  sv.append(ci)});
+ const tx=document.createElementNS(NS,'text');tx.setAttribute('x','50');tx.setAttribute('y','58');tx.setAttribute('text-anchor','middle');tx.setAttribute('font-size','22');tx.setAttribute('font-weight','700');tx.setAttribute('fill','currentColor');tx.textContent=Math.min(n0,goal)+'/'+goal;
+ sv.append(tx);
+ const rt=h('div');rt.append(h('p','sub','今日のリング'),h('p',0,pc>=1?'リングが閉じたよ！おつかれさま':'あと '+(goal-n0)+' 問でリングが閉じるよ'));
+ rc.append(sv,rt);app.append(rc);
+ const ds=Object.keys(S.d),acc=(a,b)=>{let o=0,t=0;ds.forEach(k=>{if(k>=a&&k<b){const r=S.d[k];o+=r.ok||0;t+=(r.ok||0)+(r.dk||0)+(r.ng||0)}});return[o,t]};
+ const pm=new Date(wk()+'T00:00:00');pm.setDate(pm.getDate()-7);
+ const [o1,t1]=acc(wk(),'9999'),[o2,t2]=acc(dk(pm),wk());
+ const mastered=Object.keys(S.t).filter(k=>S.t[k].mc>0&&T[k]);
+ const hls=[];
+ if(mastered.length)hls.push('これまでに克服した型は '+mastered.length+' 個！');
+ if(wd)hls.push('今週は '+wd+' 日、取り組めたよ。');
+ if(t1>=8&&t2>=8){const d=Math.round(100*o1/t1)-Math.round(100*o2/t2);hls.push(d>0?'せいかい率が先週より +'+d+'% のびたよ！':'今週のせいかい率は '+Math.round(100*o1/t1)+'%。')}
+ else if(t1>=8)hls.push('今週のせいかい率は '+Math.round(100*o1/t1)+'%。');
+ const dkw=ds.filter(k=>k>=wk()).reduce((a,k)=>a+(S.d[k].dk||0),0);
+ if(dkw)hls.push('「わからない」と言えた問題が '+dkw+' 問。正直に言えるのは、力になるよ。');
+ if(!hls.length)hls.push('今日のセットで、最初の記録を作ろう！');
+ const hc=h('div','card');hc.append(h('p','sub','ハイライト'));hls.forEach(x=>hc.append(h('p','hl',x)));app.append(hc);
  const c=h('div','card');
  c.append(h('p','sub','今月の合計'),h('p','big','¥'+m.t.toLocaleString()));
  c.append(h('p','sub','今週取り組んだ日：'+wd+'日（4日・6日でボーナス）'));
@@ -300,6 +332,14 @@ function home(){
  if(rv.length){const u=h('ul');rv.forEach(k=>u.append(h('li',0,T[k][0]+'（習得まで あと'+(3-S.t[k].s)+'回）')));r.append(u)}
  else r.append(h('p',0,'今はありません。「わからない」や間違いがあると、ここに入ります。'));
  app.append(r);
+
+ const mk=Object.keys(S.t).filter(k=>S.t[k].mc>0&&T[k]),tot=Object.keys(T).length;
+ const mc=h('div','card');mc.append(h('p','sub','できるようになったこと'));
+ const bar=h('div','bar');const bi=h('i');bi.style.width=Math.round(100*mk.length/tot)+'%';bar.append(bi);
+ mc.append(h('p',0,'克服した型：'+mk.length+' / '+tot),bar);
+ if(mk.length){const u=h('ul');mk.forEach(k=>u.append(h('li',0,'✓ '+T[k][0]+(S.t[k].mc>1?'（'+S.t[k].mc+'回）':''))));mc.append(u)}
+ else mc.append(h('p','note','「わからない」や間違いから、3日で3回せいかいできると、ここにふえていくよ。'));
+ app.append(mc);
  const g=h('div','card');g.append(h('p','sub','練習する範囲'));
  const ch=h('div','chips');
  Object.keys(T).forEach(k=>{const b=h('button','chip'+(S.sel.includes(k)?' on':''),T[k][0]+'（'+T[k][1]+'）');
@@ -356,10 +396,10 @@ function show(){
 function fin(kind){
  done=true;const q=sess.qs[sess.i],ty=T[q[0]];
  const t=S.t[q[0]]=S.t[q[0]]||{rev:0,s:0,l:''};
- const dr=day();dr[kind]=(dr[kind]||0)+1;
+ const dr=day();dr[kind]=(dr[kind]||0)+1;t.n=(t.n||0)+1;if(kind==='ok')t.c=(t.c||0)+1;
  if(kind==='ok'){sess.earn+=add(3,'q');
   if(t.rev&&t.l!==today()){t.s++;t.l=today();
-   if(t.s>=3){t.rev=0;t.s=0;t.l='';sess.earn+=add(200,'m');sess.mast.push(ty[0])}}}
+   if(t.s>=3){t.rev=0;t.s=0;t.l='';t.mc=(t.mc||0)+1;sess.earn+=add(200,'m');sess.mast.push(ty[0])}}}
  else{if(kind==='dk')sess.earn+=add(3,'q');t.rev=1;t.s=0;t.l=''}
  sess.res.push(kind);save();
  document.querySelectorAll('.opt,.main,.ghost,.tok,input').forEach(e=>e.disabled=true);
