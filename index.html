@@ -55,6 +55,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--ac);outline-off
 .calh{display:flex;align-items:center;justify-content:space-between;margin:2px 0 6px}.calt{font-weight:700;font-size:15px}.calb{border:0;background:var(--chip);color:var(--ink);width:36px;height:32px;border-radius:10px;font-size:18px;line-height:1;padding:0}.calb:disabled{opacity:.35}
 .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}.cal b{font-size:11px;color:var(--sub);font-weight:500}.cal i{display:block}
 .cd{height:34px;display:flex;align-items:center;justify-content:center;border-radius:10px;font-size:13px;color:var(--ink)}.cd.on{background:var(--ok);color:#fff;font-weight:700}.cd.rest{border:1.5px dashed var(--line);color:var(--sub)}.cd.t{outline:2px solid var(--ac);outline-offset:-1px}.cd.f{opacity:.4}.cd sup{font-size:8px;margin-left:1px;line-height:1}
+.tc.pk{outline:3px solid var(--ac);outline-offset:1px}
 .bl{display:inline-block;min-width:3.2em;height:1.1em;vertical-align:-.15em;margin:0 .1em;border-radius:6px;background:var(--chip);border-bottom:3px solid var(--ac)}
 .q{font-size:22px;line-height:1.5;margin:0 0 14px;font-weight:600}
 .opts{display:grid;gap:10px}
@@ -730,7 +731,7 @@ function home(){
    sh.append(k,e);ov.append(sh);document.body.append(ov)};cap.append(rb)}
  else if(!dnToday)cap.append(h('span','note','お休みは今週使用済み'));
  cm.append(cap);P.home.push(cm);
- const go=h('button','main',dnToday?'延長戦に挑む  ★':'今日の10問をはじめる');go.onclick=()=>start(!!dnToday);
+ const go=h('button','main',dnToday?'延長戦に挑む  ★':'今日の10問をはじめる');go.onclick=()=>dnToday?choose():start(false);
  P.home.push(go);
  const rv=Object.keys(S.t).filter(k=>S.t[k].rev);
  const r=h('div','card');
@@ -799,6 +800,20 @@ function home(){
  P.set.push(h('p','note','記録はこのiPhoneの中に保存されます。機種変更や消去に備えて、ときどきコードを作って控えておくと安心です。間違えても、ヒントを使っても、ポイントは減りません。'));
  P[curTab].forEach(x=>app.append(x));
 }
+function choose(){
+ const ov=h('div','ov'),sh=h('div','sheet');document.body.append(ov);ov.append(sh);
+ const close=()=>ov.remove();ov.onclick=e=>{if(e.target===ov)close()};
+ const menu=()=>{sh.innerHTML='';sh.append(h('h2',0,'続けて、どうする？'),h('p',0,'延長戦は、いろいろなテーマから10問。特訓は、選んだテーマだけ10問です。'));
+  const a=h('button','main','延長戦に挑む  ★'),b=h('button','ghost','テーマを選んで特訓する');b.style.cssText='width:100%;margin-top:8px';
+  a.onclick=()=>{close();start(true)};b.onclick=pickTheme;sh.append(a,b)};
+ const pickTheme=()=>{sh.innerHTML='';sh.append(h('h2',0,'どのテーマを特訓する？'));
+  const ids=Object.keys(T).sort((x,y)=>(U[x]||0)-(U[y]||0)),LB=['これから','もう少し','バッチリ'];
+  const grid=h('div','tmap'),info=h('p','note','マスをタップして選びます。'),go=h('button','main','特訓をはじめる（10問）');go.disabled=true;let sel=null;
+  ids.forEach(k=>{const st=tstate(k)[0],c=h('button','tc s'+st,SH[k]||T[k][0]);c.onclick=()=>{sel=k;go.disabled=false;grid.querySelectorAll('.tc').forEach(x=>x.classList.remove('pk'));c.classList.add('pk');info.textContent=T[k][0]+'（'+T[k][1]+'）：'+LB[st]};grid.append(c)});
+  go.onclick=()=>{if(sel){close();start(false,sel)}};
+  const bk=h('button','ghost','もどる');bk.style.cssText='width:100%;margin-top:8px';bk.onclick=menu;
+  sh.append(grid,info,go,bk)};
+ menu()}
 function start(ext,theme){
  curTab='home';const N=10,pool=Q.filter(x=>S.auto||S.sel.includes(x[0])),sq=S.sq||{};
  const sid=x=>sq[Q.indexOf(x)]||0;let out=[];
