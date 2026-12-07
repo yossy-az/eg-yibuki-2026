@@ -1232,7 +1232,7 @@ function result(){
  app.append(c);
  const miss=(sess.log||[]).filter(e=>e.kind!=='ok');
  if(miss.length){const mb=h('button','ghost','間違えた問題を見る（'+miss.length+'問）');mb.style.cssText='width:100%;margin-bottom:8px';mb.onclick=()=>{mcx().rvw=(mcx().rvw||0)+miss.length;save();reviewSheet(miss,'間違えた問題')};app.append(mb)}
- if(nm.length){const mc2=h('div','card');mc2.append(h('p','sub','新しいメダル'));const rw=h('div','sgrid');nm.forEach(([id,t])=>{const m=MDB[id],b2=h('button','sl');b2.append(medalImg(m,t,56),h('span',0,m.n));b2.onclick=()=>medalSheet(m,t,false,null);rw.append(b2)});mc2.append(rw);app.append(mc2);setTimeout(()=>medalPop(nm.slice(0,3)),400)}
+ if(nm.length){const mc2=h('div','card');mc2.append(h('p','sub','新しいメダル'));const rw=h('div','sgrid');nm.forEach(([id,t])=>{const m=MDB[id],b2=h('button','sl');b2.append(medalImg(m,t,56),h('span',0,m.n));b2.onclick=()=>medalSheet(m,t,false,null);rw.append(b2)});mc2.append(rw);app.append(mc2);setTimeout(()=>medalPop(popList(nm)),400)}
  const b=h('button','main','ホームに戻る');b.onclick=home;app.append(b);
 }
 /* ---- メダル ---- */
@@ -1306,6 +1306,8 @@ function medalSheet(m,tier,isNew,next){
  if(m.unit){const r=h('div','tr4');['batchiri','master'].forEach((st,i)=>{const mm=MDB['unit_'+m.tid+'_'+st],d=h('div','t4'+((S.me||{})[mm.id]?'':' lk')+(i===m.si?' cur':''));d.append(medalImg(mm,0,64),h('span',0,i?'マスター':'バッチリ'));r.append(d)});sh.append(r)}
  if(m.t===4){const r=h('div','tr4');m.thr.forEach((th,i)=>{const d=h('div','t4'+((me&&me[TIERS[i]])?'':' lk')+(i===tier?' cur':''));d.append(medalImg(m,i,52),h('span',0,th+m.u));r.append(d)});sh.append(r)}
  const b=h('button','main',next?'つぎへ':'とじる');b.style.marginTop='12px';b.onclick=close;sh.append(b)}
+function popList(nm){const first=Object.keys(S.d).length<=1&&nm.some(x=>x[0]==='debut');if(first)return nm.filter(x=>x[0]==='debut');
+ return nm.slice().sort((a,b)=>((MDB[b[0]].unit?0:10)+b[1])-((MDB[a[0]].unit?0:10)+a[1])).slice(0,2)}
 function medalPop(list,i){i=i||0;if(i>=list.length)return;const [id,t]=list[i];medalSheet(MDB[id],t,true,i+1<list.length?()=>medalPop(list,i+1):null)}
 function shelfCard(){
  const me=S.me||{},c=h('div','card shelf');let n=0;Object.keys(me).forEach(id=>{const v=me[id];n+=typeof v==='object'?Object.keys(v).length:1});
@@ -1325,7 +1327,7 @@ function unitShelf(){const me=S.me||{},c=h('div','card shelf');let n=0;UM.forEac
  UM.forEach(u=>{const ms=MDB['unit_'+u[0]+'_master'],bt=MDB['unit_'+u[0]+'_batchiri'],gm=!!me[ms.id],gb=!!me[bt.id],m=gm?ms:bt;
   const b=h('button','sl'+(gm||gb?'':' em'));b.setAttribute('aria-label',u[1]+(gm?' マスター':gb?' バッチリ':'（まだ）'));b.append(gm||gb?medalImg(m,0,56):emptySlot(56),h('span',0,u[1]));b.onclick=()=>medalSheet(m,0,false,null);g.append(b)});
  c.append(g);return c}
-const VER='20261208000638';
+const VER='20261208001326';
 {try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j&&j.v&&j.v!==VER&&sessionStorage.getItem('eg1v')!==j.v){sessionStorage.setItem('eg1v',j.v);location.replace(location.pathname+'?v='+j.v)}}).catch(()=>{})}catch(e){}}
 home();flush();
 {const sp=document.getElementById('splash');let to;const go=()=>{clearTimeout(to);sp.classList.add('out');setTimeout(()=>sp.remove(),600)};sp.onclick=go;to=setTimeout(go,3200)}
