@@ -39,6 +39,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--ac);outline-off
 .sheet h2{font-size:18px;margin:0 0 6px}.sheet p{margin:0 0 14px;color:var(--sub);font-size:14px}
 .dots i{flex:1;height:6px;border-radius:3px;background:var(--line)}
 .dots i.ok{background:var(--ok)}.dots i.ng{background:var(--ng)}.dots i.dk{background:var(--dk)}.dots i.cur{background:var(--ac)}
+.bl{display:inline-block;min-width:3.2em;height:1.1em;vertical-align:-.15em;margin:0 .1em;border-radius:6px;background:var(--chip);border-bottom:3px solid var(--ac)}
 .q{font-size:22px;line-height:1.5;margin:0 0 14px;font-weight:600}
 .opts{display:grid;gap:10px}
 .opt{min-height:50px;padding:10px 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);font-size:18px;text-align:left}
@@ -775,6 +776,7 @@ function start(){
  sess={qs:shuf(out),i:0,res:[],earn:0,mast:[],t0:Date.now()};show();
 }
 function sessEv(y){const c=k=>sess.res.filter(x=>x===k).length;ev(y,{n:sess.res.length,ok:c('ok'),dk:c('dk'),ng:c('ng'),s:Math.round((Date.now()-sess.t0)/1000),a:sess.i+1})}
+function pq(t){const p=h('p','q');t.split(/(\( ___ \)|___)/).forEach(x=>{if(x==='( ___ )'||x==='___'){const b=h('span','bl','\u00a0');b.setAttribute('aria-label','空欄');p.append(b)}else if(x)p.append(document.createTextNode(x))});return p}
 function show(){
  setTabbar(false);app.className='';app.innerHTML='';done=false;hn=0;
  if(sess.i>=sess.qs.length)return result();
@@ -789,7 +791,7 @@ function show(){
   sh.append(k,e);ov.append(sh);document.body.append(ov)};
  top.append(d,xb);app.append(top);
  const c=h('div','card');
- c.append(h('p','sub',{c:'選択',w:'並べ替え',t:'英作'}[q[1]]),h('p','q',q[2]));
+ c.append(h('p','sub',{c:'選択',w:'並べ替え',t:'英作'}[q[1]]),pq(q[2]));
  if(q[1]==='c'){
   const o=h('div','opts');
   shuf(q[4]).forEach(x=>{const b=h('button','opt',x);b.onclick=()=>{if(done)return;const ok=x===q[3];
