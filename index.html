@@ -875,7 +875,7 @@ function show(){
    b.classList.add(ok?'right':'wrong');[...o.children].forEach(y=>{if(y.textContent===q[3])y.classList.add('right')});fin(ok?'ok':'ng',x)};o.append(b)});
   c.append(o);
  }else if(q[1]==='w'){
-  const bt=h('div','built'),pl=h('div','pool'),pk=[],EP=q[3].slice(-1),dp=k=>q[4][k].replace(/[.?!]$/,'');
+  const bt=h('div','built'),pl=h('div','pool'),pk=[],EP=q[3].slice(-1),dp=k=>{const t=q[4][k].replace(/[.?!]$/,'');return /^(I|I'm|I'll|I've|I'd|English|Japanese|Hokkaido|Sapporo|Japan|Ken|Tom|Mika)$/.test(t)?t:t.toLowerCase()};
   const draw=()=>{bt.innerHTML='';pk.forEach(k=>{const b=h('button','tok',dp(k));b.onclick=()=>{if(done)return;pk.splice(pk.indexOf(k),1);draw()};bt.append(b)});if(pk.length&&/[.?!]/.test(EP))bt.append(h('span','ep',EP));
    [...pl.children].forEach(b=>b.disabled=pk.includes(+b.dataset.k))};
   shuf(q[4].map((_,k)=>k)).forEach(k=>{const b=h('button','tok',dp(k));b.dataset.k=k;b.onclick=()=>{if(done)return;pk.push(k);draw()};pl.append(b)});
@@ -944,7 +944,7 @@ function result(){
  if(miss.length){const mb=h('button','ghost','間違えた問題を見る（'+miss.length+'問）');mb.style.cssText='width:100%;margin-bottom:8px';mb.onclick=()=>reviewSheet(miss,'間違えた問題');app.append(mb)}
  const b=h('button','main','ホームに戻る');b.onclick=home;app.append(b);
 }
-const VER='20261207163520';
+const VER='20261207163903';
 {try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j&&j.v&&j.v!==VER&&sessionStorage.getItem('eg1v')!==j.v){sessionStorage.setItem('eg1v',j.v);location.replace(location.pathname+'?v='+j.v)}}).catch(()=>{})}catch(e){}}
 home();flush();
 {const sp=document.getElementById('splash');let to;const go=()=>{clearTimeout(to);sp.classList.add('out');setTimeout(()=>sp.remove(),600)};sp.onclick=go;to=setTimeout(go,3200)}
