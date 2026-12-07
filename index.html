@@ -60,6 +60,13 @@ textarea{font-size:13px;min-height:70px}
 .fb h2{font-size:16px;margin:0 0 2px}.fb p{margin:2px 0}
 ul{padding-left:20px;margin:6px 0}
 .note{color:var(--sub);font-size:13px}
+.stk{margin:4px 0 0}.stk b{font-size:19px}
+.stamps{display:flex;justify-content:space-between;margin:6px 0 4px}
+.sw{display:flex;flex-direction:column;align-items:center;gap:2px}.sw small{font-size:11px;color:var(--sub)}
+.st{width:36px;height:36px;border-radius:50%;border:1.5px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;color:var(--on)}
+.st.on{background:var(--ok);border-color:var(--ok)}.st.rest{border-style:dashed;color:var(--sub);font-weight:500;font-size:13px}.st.today{border-color:var(--ac);border-width:2.5px}
+.cap{display:flex;justify-content:space-between;align-items:center}
+.link{background:none;border:0;color:var(--ac);font-size:13px;padding:4px 0;text-decoration:underline}
 #tb{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
 #tb button{flex:1;min-height:52px;border:0;background:transparent;font-size:11px;color:var(--sub);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
 #tb button.on{color:var(--ac);font-weight:700}
@@ -548,7 +555,49 @@ const Q=[
 ['x','t','Mika ___ a nice girl.','is'],
 ['x','t','Is she your sister? — No, she ___ .','isn\'t'],
 ['x','w','「こちらは私の友達のケンです。」','This is my friend Ken.',['This','is','my','friend','Ken.']],
-['x','w','「彼は私たちの新しい先生ですか。」','Is he our new teacher?',['Is','he','our','new','teacher?']]
+['x','w','「彼は私たちの新しい先生ですか。」','Is he our new teacher?',['Is','he','our','new','teacher?']],
+['a','c','The basketball game ( ___ ) exciting.','is',['am','is','are']],
+['a','c','Our team members ( ___ ) very tall.','are',['is','are']],
+['b','c','My brother ( ___ ) basketball every Sunday.','plays',['play','plays','playing']],
+['b','t','She ___ (watch) basketball games on TV.','watches'],
+['c','c','( ___ ) your sister like basketball?','Does',['Do','Does','Is']],
+['c','c','He doesn\'t ( ___ ) basketball on weekdays.','play',['play','plays','played']],
+['d','c','We ( ___ ) the basketball game at the gym last night.','watched',['watch','watched','watching']],
+['d','t','Our team ___ (win) the game yesterday.','won'],
+['g','c','The players are ( ___ ) now.','practicing',['practice','practicing','practiced']],
+['g','w','「彼はいまシュートの練習をしています。」','He is practicing shooting now.',['He','is','practicing','shooting','now.']],
+['j','c','There ( ___ ) ten players on the court.','are',['is','are']],
+['j','w','「体育館にはバスケットボールがいくつかあります。」','There are some basketballs in the gym.',['There','are','some','basketballs','in','the','gym.']],
+['k','c','We are going ( ___ ) watch a basketball game tomorrow.','to',['to','will','for']],
+['k','w','「私は来週、バスケの試合を見に行くつもりです。」','I am going to see a basketball game next week.',['I','am','going','to','see','a','basketball','game','next','week.']],
+['l','c','Basketball players ( ___ ) wear shoes in the gym.','must',['must','are','to']],
+['l','t','Players have ___ (practice) every day.','to practice'],
+['m1','c','I think ( ___ ) our team will win.','that',['that','when','because']],
+['m1','w','「私は、この選手はすごいと思います。」','I think that this player is great.',['I','think','that','this','player','is','great.']],
+['m2','c','We will win ( ___ ) we practice hard.','if',['if','that','so']],
+['m3','c','I like basketball ( ___ ) it is exciting.','because',['because','that','so']],
+['n','c','Basketball players are ( ___ ) than me.','taller',['tall','taller','tallest']],
+['n','c','He is the ( ___ ) player on our team.','best',['good','better','best']],
+['o','c','Basketball ( ___ ) by many people in the world.','is played',['plays','is played','played']],
+['p2','c','I went to the gym ( ___ ) watch the basketball game.','to',['to','for','at']],
+['q1','c','The new basketball uniform ( ___ ) cool.','looks',['look','looks','looking at']],
+['t','c','It is fun ( ___ ) watch basketball games.','to',['to','for','of']],
+['t','w','「バスケットボールをするのは楽しい。」','It is fun to play basketball.',['It','is','fun','to','play','basketball.']],
+['u','c','The coach wants us ( ___ ) harder.','to practice',['practice','to practice','practicing']],
+['u','w','「その試合は私たちを興奮させました。」','The game made us excited.',['The','game','made','us','excited.']],
+['v','c','( ___ ) your team win the basketball game last week?','Did',['Do','Does','Did']],
+['v','w','「私は昨日、バスケをしませんでした。」','I didn\'t play basketball yesterday.',['I','didn\'t','play','basketball','yesterday.']],
+['w','c','( ___ ) you play basketball? — Yes, I do.','Do',['Are','Do','Can']],
+['w','w','「あなたはバスケットボールが好きですか。」','Do you like basketball?',['Do','you','like','basketball?']],
+['x','c','( ___ ) is that tall player? — He is our captain.','Who',['Who','What','Where']],
+['x','t','Is he a basketball player? — Yes, he ___ .','is'],
+['r','c','( ___ ) the ball to me, please.','Pass',['Pass','Passes','You pass']],
+['r','w','「私にボールをパスしてください。」','Please pass the ball to me.',['Please','pass','the','ball','to','me.'],['Pass the ball to me, please.']],
+['s','c','I was ( ___ ) basketball when you called.','playing',['play','playing','played']],
+['e','c','I can ( ___ ) three-point shots.','make',['make','makes','making']],
+['f','c','I enjoy ( ___ ) basketball games.','watching',['watch','to watch','watching']],
+['h','c','( ___ ) is the next basketball game? — It is on Saturday.','When',['When','Who','Where']],
+['i','c','Our coach is kind. We all like ( ___ ).','him',['he','him','his']]
 ];
 const SK='eg1';let S;
 try{S=JSON.parse(localStorage.getItem(SK))}catch(e){}
@@ -570,6 +619,18 @@ function add(a,k){const m=mon();let g=a;
 function h(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 const app=document.getElementById('app');
 let sess,done,hn;
+
+const addDays=(k,n)=>{const d=new Date(k+'T00:00:00');d.setDate(d.getDate()+n);return dk(d)};
+function streakInfo(){
+ const rest=S.rest||{},dn=k=>S.d[k]&&S.d[k].done;
+ let cur=0,d=today();if(!dn(d)&&!rest[d])d=addDays(d,-1);
+ for(let i=0;i<400;i++){if(dn(d))cur++;else if(!rest[d])break;d=addDays(d,-1)}
+ const ks=Object.keys(S.d).filter(dn).sort();let best=S.best||0;
+ if(ks.length){let run=0,k=ks[0];const end=today();for(let i=0;i<800&&k<=end;i++){if(dn(k)){run++;if(run>best)best=run}else if(!rest[k])run=0;k=addDays(k,1)}}
+ if(cur>best)best=cur;
+ return [cur,best]}
+function restUsedThisWeek(){const r=S.rest||{};return Object.keys(r).filter(k=>k>=wk()&&k<addDays(wk(),7)).length}
+const isB=x=>/basketball|player|coach|court|three-point|team/i.test(x[2]+' '+x[3]);
 let curTab='home';
 function setTabbar(on){let t=document.getElementById('tb');if(!on){if(t)t.remove();return}
  if(!t){t=h('nav');t.id='tb';document.body.append(t)}t.innerHTML='';
@@ -594,7 +655,9 @@ function home(){
   sv.append(ci)});
  const tx=document.createElementNS(NS,'text');tx.setAttribute('x','50');tx.setAttribute('y','58');tx.setAttribute('text-anchor','middle');tx.setAttribute('font-size','22');tx.setAttribute('font-weight','700');tx.setAttribute('fill','currentColor');tx.textContent=Math.min(n0,goal)+'/'+goal;
  sv.append(tx);
+ const [stk,bst]=streakInfo();
  const rt=h('div');rt.append(h('p','sub','今日のリング'),h('p',0,pc>=1?'リングが閉じました。今日の分は完了です':'あと '+(goal-n0)+' 問でリングが閉じます'));
+ const sp=h('p','stk');sp.append(h('b',0,'連続 '+stk+' 日'),h('span','note','　最高 '+bst+' 日'));rt.append(sp);
  rc.append(sv,rt);P.home.push(rc);
  const ds=Object.keys(S.d),acc=(a,b)=>{let o=0,t=0;ds.forEach(k=>{if(k>=a&&k<b){const r=S.d[k];o+=r.ok||0;t+=(r.ok||0)+(r.dk||0)+(r.ng||0)}});return[o,t]};
  const pm=new Date(wk()+'T00:00:00');pm.setDate(pm.getDate()-7);
@@ -611,9 +674,26 @@ function home(){
  const hc=h('div','card');hc.append(h('p','sub','ハイライト'));hls.forEach(x=>hc.append(h('p','hl',x)));P.log.push(hc);P.home.push(h('p','hl',hls[0]));
  const c=h('div','card');
  c.append(h('p','sub','今月の合計'),h('p','big',m.t.toLocaleString()+' pt'));
- c.append(h('p','sub','今週取り組んだ日：'+wd+'日（4日・6日でボーナス）'));
+ c.append(h('p','sub','今週のスタンプ：'+wd+' 日（5日でコンプ）'));
  c.append(h('p','sub','セットのボーナスは、正解数に応じて増えます。月に20日取り組むと、特別ボーナスもあります。'));
- P.log.push(c);const cm=h('div','card');cm.style.padding='10px 14px';cm.append(h('p',0,'今月 '+m.t.toLocaleString()+' pt　／　今週 '+wd+' 日'));P.home.push(cm);
+ P.log.push(c);
+ const cm=h('div','card');cm.style.padding='10px 14px';
+ const stRow=h('div','stamps'),wkd=Object.keys(S.d).filter(k=>k>=wk()&&k<addDays(wk(),7)&&S.d[k].done).length,rst=S.rest||{};
+ ['月','火','水','木','金','土','日'].forEach((l,i)=>{const k=addDays(wk(),i),dn=S.d[k]&&S.d[k].done;
+  const w=h('div','sw');const c1=h('div','st'+(dn?' on':rst[k]?' rest':'')+(k===today()?' today':''),dn?'✓':rst[k]?'休':'');
+  w.append(c1,h('small',0,l));stRow.append(w)});
+ cm.append(h('p','sub',wkd>=5?'今週のスタンプ：コンプ！':'今週のスタンプ：あと '+(5-wkd)+' 日でコンプ'),stRow);
+ const cap=h('div','cap');cap.append(h('span','note','今月 '+m.t.toLocaleString()+' pt'));
+ const dnToday=S.d[today()]&&S.d[today()].done,restToday=rst[today()];
+ if(restToday&&!dnToday)cap.append(h('span','note','今日はお休み'));
+ else if(!dnToday&&restUsedThisWeek()<1){const rb=h('button','link','今日はお休みにする');
+  rb.onclick=()=>{const ov=h('div','ov'),sh=h('div','sheet');
+   sh.append(h('h2',0,'今日はお休みにする？'),h('p',0,'お休みは、週に1回までです。連続日数は切れません。'));
+   const k=h('button','main','お休みにする'),e=h('button','ghost','やめておく');e.style.cssText='width:100%;margin-top:8px';
+   k.onclick=()=>{S.rest=S.rest||{};S.rest[today()]=1;save();ov.remove();home()};e.onclick=()=>ov.remove();
+   sh.append(k,e);ov.append(sh);document.body.append(ov)};cap.append(rb)}
+ else if(!dnToday)cap.append(h('span','note','お休みは今週使用済み'));
+ cm.append(cap);P.home.push(cm);
  const go=h('button','main','今日の8問をはじめる');go.onclick=start;
  P.home.push(go);
  const rv=Object.keys(S.t).filter(k=>S.t[k].rev);
@@ -665,6 +745,7 @@ function start(){
  curTab='home';
  const rv=shuf(Object.keys(S.t).filter(k=>S.t[k].rev));
  let out=[];rv.slice(0,3).forEach(t=>out.push(shuf(Q.filter(x=>x[0]===t))[0]));
+ {const bq=shuf(Q.filter(x=>isB(x)&&(S.auto||S.sel.includes(x[0]))&&!out.includes(x)));if(bq.length&&out.length<8)out.push(bq[0])}
  shuf(Q.filter(x=>(S.auto||S.sel.includes(x[0]))&&!out.includes(x))).forEach(x=>{if(out.length<8)out.push(x)});
  shuf(Q.filter(x=>!out.includes(x))).forEach(x=>{if(out.length<8)out.push(x)});
  sess={qs:shuf(out),i:0,res:[],earn:0,mast:[]};show();
@@ -738,9 +819,7 @@ function result(){
  sess.earn+=add(Math.max(0,bn-(dd.b||0)));dd.b=Math.max(dd.b||0,bn);
  if(!dd.done){dd.done=1;
   const n=Object.keys(S.d).filter(k=>k>=wk()&&S.d[k].done).length;
-  const w0=S.w[wk()]||0;
-  if(n>=6&&w0<2){S.w[wk()]=2;sess.earn+=add(w0?150:300)}
-  else if(n>=4&&w0<1){S.w[wk()]=1;sess.earn+=add(150)}
+  if(n>=5&&!S.w[wk()]){S.w[wk()]=1;sess.earn+=add(200);sess.comp=1}
   const mm=mon(),md=Object.keys(S.d).filter(k=>k.slice(0,7)===month()&&S.d[k].done).length;
   if(md>=20&&!mm.a){mm.a=1;sess.earn+=add(500)}}
  save();
@@ -749,6 +828,7 @@ function result(){
  c.append(h('p','sub','正解'),h('p','big',ok+' / '+sess.qs.length));
  if(dkn)c.append(h('p',0,'「わからない」と言えた問題：'+dkn+'問'));
  if(sess.mast.length){c.append(h('p',0,'克服したテーマ：'));const u=h('ul');sess.mast.forEach(x=>u.append(h('li',0,x)));c.append(u)}
+ {const wn=Object.keys(S.d).filter(k=>k>=wk()&&k<addDays(wk(),7)&&S.d[k].done).length;c.append(h('p',0,sess.comp?'今週のスタンプがコンプしました！':'今週のスタンプ：'+Math.min(wn,5)+' / 5'))}
  c.append(h('p','sub','今日のポイント：+'+sess.earn+' pt（今月の合計 '+mon().t.toLocaleString()+' pt）'));
  app.append(c);
  const b=h('button','main','ホームに戻る');b.onclick=home;app.append(b);
