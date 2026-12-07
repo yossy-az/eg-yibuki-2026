@@ -313,48 +313,48 @@ function home(){
   sv.append(ci)});
  const tx=document.createElementNS(NS,'text');tx.setAttribute('x','50');tx.setAttribute('y','58');tx.setAttribute('text-anchor','middle');tx.setAttribute('font-size','22');tx.setAttribute('font-weight','700');tx.setAttribute('fill','currentColor');tx.textContent=Math.min(n0,goal)+'/'+goal;
  sv.append(tx);
- const rt=h('div');rt.append(h('p','sub','今日のリング'),h('p',0,pc>=1?'リングが閉じたよ！おつかれさま':'あと '+(goal-n0)+' 問でリングが閉じるよ'));
+ const rt=h('div');rt.append(h('p','sub','今日のリング'),h('p',0,pc>=1?'リングが閉じました。今日の分は完了です':'あと '+(goal-n0)+' 問でリングが閉じます'));
  rc.append(sv,rt);app.append(rc);
  const ds=Object.keys(S.d),acc=(a,b)=>{let o=0,t=0;ds.forEach(k=>{if(k>=a&&k<b){const r=S.d[k];o+=r.ok||0;t+=(r.ok||0)+(r.dk||0)+(r.ng||0)}});return[o,t]};
  const pm=new Date(wk()+'T00:00:00');pm.setDate(pm.getDate()-7);
  const [o1,t1]=acc(wk(),'9999'),[o2,t2]=acc(dk(pm),wk());
  const mastered=Object.keys(S.t).filter(k=>S.t[k].mc>0&&T[k]);
  const hls=[];
- if(mastered.length)hls.push('これまでに克服した型は '+mastered.length+' 個！');
- if(wd)hls.push('今週は '+wd+' 日、取り組めたよ。');
- if(t1>=8&&t2>=8){const d=Math.round(100*o1/t1)-Math.round(100*o2/t2);hls.push(d>0?'正解率が先週より +'+d+'% のびたよ！':'今週の正解率は '+Math.round(100*o1/t1)+'%。')}
+ if(mastered.length)hls.push('これまでに '+mastered.length+' 個のテーマを克服しました。');
+ if(wd)hls.push('今週は '+wd+' 日、取り組めました。');
+ if(t1>=8&&t2>=8){const d=Math.round(100*o1/t1)-Math.round(100*o2/t2);hls.push(d>0?'正解率が先週より +'+d+'% 上がりました。':'今週の正解率は '+Math.round(100*o1/t1)+'%。')}
  else if(t1>=8)hls.push('今週の正解率は '+Math.round(100*o1/t1)+'%。');
  const dkw=ds.filter(k=>k>=wk()).reduce((a,k)=>a+(S.d[k].dk||0),0);
- if(dkw)hls.push('「わからない」と言えた問題が '+dkw+' 問。正直に言えるのは、力になるよ。');
- if(!hls.length)hls.push('今日のセットで、最初の記録を作ろう！');
+ if(dkw)hls.push('「わからない」と言えた問題が '+dkw+' 問。これは、力がつく大事な一歩です。');
+ if(!hls.length)hls.push('最初の1セットで、記録がスタートします。');
  const hc=h('div','card');hc.append(h('p','sub','ハイライト'));hls.forEach(x=>hc.append(h('p','hl',x)));app.append(hc);
  const c=h('div','card');
  c.append(h('p','sub','今月の合計'),h('p','big',m.t.toLocaleString()+' pt'));
  c.append(h('p','sub','今週取り組んだ日：'+wd+'日（4日・6日でボーナス）'));
- c.append(h('p','sub','セットのボーナスは、正解した数に応じてふえます。月に20日取り組むと、特別ボーナスもあります。'));
+ c.append(h('p','sub','セットのボーナスは、正解数に応じて増えます。月に20日取り組むと、特別ボーナスもあります。'));
  app.append(c);
- const go=h('button','main','今日のセットを始める（8問）');go.onclick=start;
+ const go=h('button','main','今日の8問をはじめる');go.onclick=start;
  app.append(go);
  const rv=Object.keys(S.t).filter(k=>S.t[k].rev);
  const r=h('div','card');r.style.marginTop='14px';
- r.append(h('p','sub','再学習リスト'));
- if(rv.length){const u=h('ul');rv.forEach(k=>u.append(h('li',0,T[k][0]+'（習得まで あと'+(3-S.t[k].s)+'回）')));r.append(u)}
+ r.append(h('p','sub','もういちどリスト'));
+ if(rv.length){const u=h('ul');rv.forEach(k=>u.append(h('li',0,T[k][0]+'（あと'+(3-S.t[k].s)+'回で克服）')));r.append(u)}
  else r.append(h('p',0,'今はありません。「わからない」や間違いがあると、ここに入ります。'));
  app.append(r);
 
  const mk=Object.keys(S.t).filter(k=>S.t[k].mc>0&&T[k]),tot=Object.keys(T).length;
  const mc=h('div','card');mc.append(h('p','sub','できるようになったこと'));
  const bar=h('div','bar');const bi=h('i');bi.style.width=Math.round(100*mk.length/tot)+'%';bar.append(bi);
- mc.append(h('p',0,'克服した型：'+mk.length+' / '+tot),bar);
+ mc.append(h('p',0,'克服したテーマ：'+mk.length+' / '+tot),bar);
  if(mk.length){const u=h('ul');mk.forEach(k=>u.append(h('li',0,'✓ '+T[k][0]+(S.t[k].mc>1?'（'+S.t[k].mc+'回）':''))));mc.append(u)}
- else mc.append(h('p','note','「わからない」や間違いから、3日で3回正解できると、ここにふえていくよ。'));
+ else mc.append(h('p','note','間違えた問題を、別の日に3回正解できると、ここに追加されます。'));
  app.append(mc);
 
  const g=h('div','card');g.append(h('p','sub','出題テーマ'));
  const seg=h('div','seg');
  [[true,'おまかせ'],[false,'自分で選ぶ']].forEach(([v,l])=>{const b=h('button',S.auto===v?'on':'',l);b.onclick=()=>{S.auto=v;save();home()};seg.append(b)});
  g.append(seg);
- if(S.auto){g.append(h('p','note','つまずきやすいところを、多めに出すよ。'))}
+ if(S.auto){g.append(h('p','note','苦手なところを多めに出します。'))}
  else{
   [['中1',k=>T[k][1]==='中1'],['中2',k=>T[k][1]!=='中1']].forEach(([lb,f])=>{
    const ks=Object.keys(T).filter(f);if(!ks.length)return;
@@ -364,7 +364,7 @@ function home(){
     b.setAttribute('aria-pressed',on);
     b.onclick=()=>{const i=S.sel.indexOf(k);if(i>=0){if(S.sel.length>1)S.sel.splice(i,1)}else S.sel.push(k);save();home()};gr.append(b)});
    g.append(gr)});
-  g.append(h('p','note','選んだテーマを中心に出るよ。まちがえたところは、自動で混ざるよ。'))}
+  g.append(h('p','note','選んだテーマを中心に出題します。間違えたところは自動で混ざります。'))}
  app.append(g);
  const bk=h('div','card');bk.append(h('p','sub','記録のバックアップ'));
  const ta=h('textarea');ta.rows=3;ta.setAttribute('aria-label','バックアップコード');ta.placeholder='ここにコードを貼ると、記録を復元できます';
@@ -387,7 +387,7 @@ function show(){
  const q=sess.qs[sess.i],ty=T[q[0]];
  const d=h('div','dots');sess.qs.forEach((_,k)=>d.append(h('i',k<sess.res.length?sess.res[k]:k===sess.i?'cur':'')));app.append(d);
  const c=h('div','card');
- c.append(h('p','sub',{c:'えらぼう',w:'ならべかえよう',t:'英語で書こう'}[q[1]]),h('p','q',q[2]));
+ c.append(h('p','sub',{c:'選択',w:'並べ替え',t:'英作'}[q[1]]),h('p','q',q[2]));
  if(q[1]==='c'){
   const o=h('div','opts');
   shuf(q[4]).forEach(x=>{const b=h('button','opt',x);b.onclick=()=>{if(done)return;const ok=x===q[3];
@@ -410,7 +410,7 @@ function show(){
  const dkBtn=h('button','ghost dkb','わからない（答えを見る）');
  dkBtn.onclick=()=>{if(!done)fin('dk')};c.append(dkBtn);
  const hb=h('button','ghost','ヒントを見る'),st=h('div');hb.style.marginTop='10px';
- hb.onclick=()=>{if(done||hn>=3)return;const s=h('div','step');s.append(h('b',0,['①まず','②つぎに','③さいごに'][hn]),h('span',0,ty[3][hn]));st.append(s);hn++;hb.textContent=hn>=3?'ヒントは以上です':'次のヒント'};
+ hb.onclick=()=>{if(done||hn>=3)return;const s=h('div','step');s.append(h('b',0,['①最初に','②次に','③最後に'][hn]),h('span',0,ty[3][hn]));st.append(s);hn++;hb.textContent=hn>=3?'ヒントは以上です':'次のヒント'};
  c.append(hb,st);
  const fb=h('div');fb.id='fb';c.append(fb);app.append(c);
 }
@@ -425,11 +425,11 @@ function fin(kind){
  sess.res.push(kind);save();
  document.querySelectorAll('.opt,.main,.ghost,.tok,input').forEach(e=>e.disabled=true);
  const fb=document.getElementById('fb');fb.className='fb '+kind;
- fb.append(h('h2',0,kind==='ok'?'○ 正解':kind==='dk'?'「わからない」と言えました':'× おしい！'));
+ fb.append(h('h2',0,kind==='ok'?'○ 正解':kind==='dk'?'「わからない」と言えました':'× 不正解'));
  if(kind!=='ok')fb.append(h('p',0,'正解：'+q[3]));
  fb.append(h('p',0,ty[2]));
  if(kind==='dk')fb.append(h('p',0,'正直に言えるのは、力がのびる大事な一歩です。'));
- if(kind!=='ok')fb.append(h('p',0,'「'+ty[0]+'」は再学習リストに入りました。あとで別の問題で出ます。'));
+ if(kind!=='ok')fb.append(h('p',0,'「'+ty[0]+'」は「もういちどリスト」に入りました。別の問題で、あとでもう一度出ます。'));
  const n=h('button','main',sess.i===sess.qs.length-1?'結果を見る':'次へ');n.style.marginTop='12px';
  n.onclick=()=>{sess.i++;show();scrollTo(0,0)};fb.append(n);n.focus();
 }
@@ -445,14 +445,14 @@ function result(){
   const mm=mon(),md=Object.keys(S.d).filter(k=>k.slice(0,7)===month()&&S.d[k].done).length;
   if(md>=20&&!mm.a){mm.a=1;sess.earn+=add(500)}}
  save();
- app.append(h('h1',0,'今日のおつかれさま'));
+ app.append(h('h1',0,'今日の結果'));
  const c=h('div','card');
  c.append(h('p','sub','正解'),h('p','big',ok+' / '+sess.qs.length));
  if(dkn)c.append(h('p',0,'「わからない」と言えた問題：'+dkn+'問'));
- if(sess.mast.length){c.append(h('p',0,'習得できた型：'));const u=h('ul');sess.mast.forEach(x=>u.append(h('li',0,x)));c.append(u)}
+ if(sess.mast.length){c.append(h('p',0,'克服したテーマ：'));const u=h('ul');sess.mast.forEach(x=>u.append(h('li',0,x)));c.append(u)}
  c.append(h('p','sub','今日のポイント：+'+sess.earn+' pt（今月の合計 '+mon().t.toLocaleString()+' pt）'));
  app.append(c);
- const b=h('button','main','ホームにもどる');b.onclick=home;app.append(b);
+ const b=h('button','main','ホームに戻る');b.onclick=home;app.append(b);
 }
 home();
 </script>
