@@ -680,7 +680,7 @@ function home(){
  const m=mon(),wd=Object.keys(S.d).filter(k=>k>=wk()&&S.d[k].done).length;
 
  if(!S.seen&&curTab==='home'){setTimeout(()=>{if(document.querySelector('.ov'))return;const ov=h('div','ov'),sh=h('div','sheet');
-  sh.append(h('h2',0,'はじめに'),h('p',0,'1日10問。わからない問題は「わからない」を押せばOK。'),h('p',0,'間違えても、ヒントを使っても、ポイントは減りません。'),h('p',0,'がんばりの記録は、お父さんにも届きます。'));
+  sh.append(h('h2',0,'はじめに'),h('p',0,'1日10問。わからない問題は「わからない」を押せばOK。'),h('p',0,'間違えても、ヒントを使っても、ポイントは減りません。'),h('p',0,'がんばりの記録は、パパにも届きます。'));
   const ok=h('button','main','わかった');ok.onclick=()=>{S.seen=1;save();ov.remove()};sh.append(ok);ov.append(sh);document.body.append(ov)},0)}
  const dr0=S.d[today()]||{},n0=(dr0.ok||0)+(dr0.dk||0)+(dr0.ng||0),goal=10,pc=Math.min(1,n0/goal);
  const rc=h('div','card ring');
@@ -943,7 +943,7 @@ function result(){
  if(miss.length){const mb=h('button','ghost','間違えた問題を見る（'+miss.length+'問）');mb.style.cssText='width:100%;margin-bottom:8px';mb.onclick=()=>reviewSheet(miss,'間違えた問題');app.append(mb)}
  const b=h('button','main','ホームに戻る');b.onclick=home;app.append(b);
 }
-const VER='20261207152635';
+const VER='20261207161110';
 {try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j&&j.v&&j.v!==VER&&sessionStorage.getItem('eg1v')!==j.v){sessionStorage.setItem('eg1v',j.v);location.replace(location.pathname+'?v='+j.v)}}).catch(()=>{})}catch(e){}}
 home();flush();
 {const sp=document.getElementById('splash');let to;const go=()=>{clearTimeout(to);sp.classList.add('out');setTimeout(()=>sp.remove(),600)};sp.onclick=go;to=setTimeout(go,3200)}
