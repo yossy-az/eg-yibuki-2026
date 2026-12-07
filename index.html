@@ -75,6 +75,7 @@ textarea{font-size:13px;min-height:70px}
 .built{gap:0 6px;align-items:center;font-size:21px}
 .built .tok{min-height:40px;padding:4px 2px;border:0;border-radius:0;background:transparent;font-size:21px;font-weight:500}
 .built .tok:active{color:var(--ng)}
+.built .ep{font-size:21px;font-weight:500;margin-left:-6px}
 .built:empty::before{content:'ここに英文ができます';color:var(--sub);font-size:15px}
 .tok[disabled]{opacity:.35}
 .step{display:flex;gap:10px;padding:8px 12px;margin-top:6px;border-radius:10px;background:var(--chip);font-size:15px}
@@ -874,12 +875,12 @@ function show(){
    b.classList.add(ok?'right':'wrong');[...o.children].forEach(y=>{if(y.textContent===q[3])y.classList.add('right')});fin(ok?'ok':'ng',x)};o.append(b)});
   c.append(o);
  }else if(q[1]==='w'){
-  const bt=h('div','built'),pl=h('div','pool'),pk=[];
-  const draw=()=>{bt.innerHTML='';pk.forEach(k=>{const b=h('button','tok',q[4][k]);b.onclick=()=>{if(done)return;pk.splice(pk.indexOf(k),1);draw()};bt.append(b)});
+  const bt=h('div','built'),pl=h('div','pool'),pk=[],EP=q[3].slice(-1),dp=k=>q[4][k].replace(/[.?!]$/,'');
+  const draw=()=>{bt.innerHTML='';pk.forEach(k=>{const b=h('button','tok',dp(k));b.onclick=()=>{if(done)return;pk.splice(pk.indexOf(k),1);draw()};bt.append(b)});if(pk.length&&/[.?!]/.test(EP))bt.append(h('span','ep',EP));
    [...pl.children].forEach(b=>b.disabled=pk.includes(+b.dataset.k))};
-  shuf(q[4].map((_,k)=>k)).forEach(k=>{const b=h('button','tok',q[4][k]);b.dataset.k=k;b.onclick=()=>{if(done)return;pk.push(k);draw()};pl.append(b)});
+  shuf(q[4].map((_,k)=>k)).forEach(k=>{const b=h('button','tok',dp(k));b.dataset.k=k;b.onclick=()=>{if(done)return;pk.push(k);draw()};pl.append(b)});
   const okb=h('button','main','答え合わせ');
-  okb.onclick=()=>{if(done||!pk.length)return;const m=pk.map(k=>q[4][k]).join(' ');fin(okAns(q,m)?'ok':'ng',m)};
+  okb.onclick=()=>{if(done||!pk.length)return;const m=pk.map(dp).join(' ')+(/[.?!]/.test(EP)?EP:'');fin(okAns(q,m)?'ok':'ng',m)};
   const rs=h('button','ghost','やりなおし');rs.onclick=()=>{if(done)return;pk.length=0;draw()};
   const un=h('button','ghost','↩ 1語');un.setAttribute('aria-label','1語もどす');un.onclick=()=>{if(done)return;pk.pop();draw()};
   const rw=h('div');rw.style.cssText='display:flex;gap:8px';okb.style.flex='1';rw.append(un,rs,okb);
@@ -943,7 +944,7 @@ function result(){
  if(miss.length){const mb=h('button','ghost','間違えた問題を見る（'+miss.length+'問）');mb.style.cssText='width:100%;margin-bottom:8px';mb.onclick=()=>reviewSheet(miss,'間違えた問題');app.append(mb)}
  const b=h('button','main','ホームに戻る');b.onclick=home;app.append(b);
 }
-const VER='20261207161110';
+const VER='20261207163520';
 {try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j&&j.v&&j.v!==VER&&sessionStorage.getItem('eg1v')!==j.v){sessionStorage.setItem('eg1v',j.v);location.replace(location.pathname+'?v='+j.v)}}).catch(()=>{})}catch(e){}}
 home();flush();
 {const sp=document.getElementById('splash');let to;const go=()=>{clearTimeout(to);sp.classList.add('out');setTimeout(()=>sp.remove(),600)};sp.onclick=go;to=setTimeout(go,3200)}
