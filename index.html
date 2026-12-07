@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-title" content="Tip-off">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#f1f4f9">
-<link rel="apple-touch-icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon-v2.png">
 <style>
 :root{--bg:#f1f4f9;--card:#fff;--ink:#14213d;--sub:#5a6578;--line:#d3dae6;--ac:#1f3a8a;--on:#fff;--ok:#16794a;--okb:#e2f3ea;--ng:#b3261e;--ngb:#fbe8e6;--chip:#e6ebf4;--dk:#8a5a00;--dkb:#fff1d6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1324;--card:#172039;--ink:#e8ecf6;--sub:#9aa6bd;--line:#2a3555;--ac:#8fa8ff;--on:#0d1324;--ok:#6fd49b;--okb:#13301f;--ng:#ff8a80;--ngb:#3a1a18;--chip:#222c48;--dk:#ffd27a;--dkb:#3a2d10}}
@@ -943,7 +943,7 @@ function result(){
  if(miss.length){const mb=h('button','ghost','間違えた問題を見る（'+miss.length+'問）');mb.style.cssText='width:100%;margin-bottom:8px';mb.onclick=()=>reviewSheet(miss,'間違えた問題');app.append(mb)}
  const b=h('button','main','ホームに戻る');b.onclick=home;app.append(b);
 }
-const VER='20261207150534';
+const VER='20261207152635';
 {try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j&&j.v&&j.v!==VER&&sessionStorage.getItem('eg1v')!==j.v){sessionStorage.setItem('eg1v',j.v);location.replace(location.pathname+'?v='+j.v)}}).catch(()=>{})}catch(e){}}
 home();flush();
 {const sp=document.getElementById('splash');let to;const go=()=>{clearTimeout(to);sp.classList.add('out');setTimeout(()=>sp.remove(),600)};sp.onclick=go;to=setTimeout(go,3200)}
