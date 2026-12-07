@@ -45,6 +45,15 @@ textarea{font-size:13px;min-height:70px}
 .fb h2{font-size:17px;margin:0 0 4px}.fb p{margin:4px 0}
 ul{padding-left:20px;margin:6px 0}
 .note{color:var(--sub);font-size:13px}
+.seg{display:flex;background:var(--chip);border-radius:12px;padding:4px;gap:4px;margin:2px 0 10px}
+.seg button{flex:1;min-height:42px;border:0;border-radius:9px;background:transparent;font-size:15px;color:var(--sub)}
+.seg button.on{background:var(--card);color:var(--ink);font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.grp{font-size:13px;font-weight:700;color:var(--sub);margin:12px 0 6px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tile{display:flex;align-items:center;gap:8px;min-height:48px;padding:8px 10px;border-radius:12px;border:1.5px solid var(--line);background:transparent;font-size:14px;text-align:left;line-height:1.3}
+.tile.on{border-color:var(--ac);background:var(--chip);font-weight:600}
+.tile .ck{flex:none;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--on)}
+.tile.on .ck{background:var(--ac);border-color:var(--ac)}
 .ring{display:flex;align-items:center;gap:16px}
 .ring svg{flex:none}
 .hl{margin:0 0 8px;padding:10px 12px;border-radius:10px;background:var(--chip);font-size:15px}
@@ -271,7 +280,7 @@ const Q=[
 ];
 const SK='eg1';let S;
 try{S=JSON.parse(localStorage.getItem(SK))}catch(e){}
-S=S||{};S.d=S.d||{};S.t=S.t||{};S.m=S.m||{};S.w=S.w||{};S.sel=S.sel||Object.keys(T);
+S=S||{};S.d=S.d||{};S.t=S.t||{};S.m=S.m||{};S.w=S.w||{};S.sel=S.sel||Object.keys(T);if(S.auto===undefined)S.auto=true;
 const save=()=>{try{localStorage.setItem(SK,JSON.stringify(S))}catch(e){}};
 const pad=n=>String(n).padStart(2,'0');
 const dk=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
@@ -313,14 +322,14 @@ function home(){
  const hls=[];
  if(mastered.length)hls.push('これまでに克服した型は '+mastered.length+' 個！');
  if(wd)hls.push('今週は '+wd+' 日、取り組めたよ。');
- if(t1>=8&&t2>=8){const d=Math.round(100*o1/t1)-Math.round(100*o2/t2);hls.push(d>0?'せいかい率が先週より +'+d+'% のびたよ！':'今週のせいかい率は '+Math.round(100*o1/t1)+'%。')}
- else if(t1>=8)hls.push('今週のせいかい率は '+Math.round(100*o1/t1)+'%。');
+ if(t1>=8&&t2>=8){const d=Math.round(100*o1/t1)-Math.round(100*o2/t2);hls.push(d>0?'正解率が先週より +'+d+'% のびたよ！':'今週の正解率は '+Math.round(100*o1/t1)+'%。')}
+ else if(t1>=8)hls.push('今週の正解率は '+Math.round(100*o1/t1)+'%。');
  const dkw=ds.filter(k=>k>=wk()).reduce((a,k)=>a+(S.d[k].dk||0),0);
  if(dkw)hls.push('「わからない」と言えた問題が '+dkw+' 問。正直に言えるのは、力になるよ。');
  if(!hls.length)hls.push('今日のセットで、最初の記録を作ろう！');
  const hc=h('div','card');hc.append(h('p','sub','ハイライト'));hls.forEach(x=>hc.append(h('p','hl',x)));app.append(hc);
  const c=h('div','card');
- c.append(h('p','sub','今月の合計'),h('p','big','¥'+m.t.toLocaleString()));
+ c.append(h('p','sub','今月の合計'),h('p','big',m.t.toLocaleString()+' pt'));
  c.append(h('p','sub','今週取り組んだ日：'+wd+'日（4日・6日でボーナス）'));
  c.append(h('p','sub','セットのボーナスは、正解した数に応じてふえます。月に20日取り組むと、特別ボーナスもあります。'));
  app.append(c);
@@ -338,25 +347,37 @@ function home(){
  const bar=h('div','bar');const bi=h('i');bi.style.width=Math.round(100*mk.length/tot)+'%';bar.append(bi);
  mc.append(h('p',0,'克服した型：'+mk.length+' / '+tot),bar);
  if(mk.length){const u=h('ul');mk.forEach(k=>u.append(h('li',0,'✓ '+T[k][0]+(S.t[k].mc>1?'（'+S.t[k].mc+'回）':''))));mc.append(u)}
- else mc.append(h('p','note','「わからない」や間違いから、3日で3回せいかいできると、ここにふえていくよ。'));
+ else mc.append(h('p','note','「わからない」や間違いから、3日で3回正解できると、ここにふえていくよ。'));
  app.append(mc);
- const g=h('div','card');g.append(h('p','sub','練習する範囲'));
- const ch=h('div','chips');
- Object.keys(T).forEach(k=>{const b=h('button','chip'+(S.sel.includes(k)?' on':''),T[k][0]+'（'+T[k][1]+'）');
-  b.onclick=()=>{const i=S.sel.indexOf(k);if(i>=0){if(S.sel.length>1)S.sel.splice(i,1)}else S.sel.push(k);save();home()};ch.append(b)});
- g.append(ch);app.append(g);
+
+ const g=h('div','card');g.append(h('p','sub','出題テーマ'));
+ const seg=h('div','seg');
+ [[true,'おまかせ'],[false,'自分で選ぶ']].forEach(([v,l])=>{const b=h('button',S.auto===v?'on':'',l);b.onclick=()=>{S.auto=v;save();home()};seg.append(b)});
+ g.append(seg);
+ if(S.auto){g.append(h('p','note','つまずきやすいところを、多めに出すよ。'))}
+ else{
+  [['中1',k=>T[k][1]==='中1'],['中2',k=>T[k][1]!=='中1']].forEach(([lb,f])=>{
+   const ks=Object.keys(T).filter(f);if(!ks.length)return;
+   g.append(h('p','grp',lb));const gr=h('div','tiles');
+   ks.forEach(k=>{const on=S.sel.includes(k),b=h('button','tile'+(on?' on':''));
+    b.append(h('span','ck',on?'✓':''),h('span',0,T[k][0]));
+    b.setAttribute('aria-pressed',on);
+    b.onclick=()=>{const i=S.sel.indexOf(k);if(i>=0){if(S.sel.length>1)S.sel.splice(i,1)}else S.sel.push(k);save();home()};gr.append(b)});
+   g.append(gr)});
+  g.append(h('p','note','選んだテーマを中心に出るよ。まちがえたところは、自動で混ざるよ。'))}
+ app.append(g);
  const bk=h('div','card');bk.append(h('p','sub','記録のバックアップ'));
  const ta=h('textarea');ta.rows=3;ta.setAttribute('aria-label','バックアップコード');ta.placeholder='ここにコードを貼ると、記録を復元できます';
  const b1=h('button','ghost','コードを作る'),b2=h('button','ghost','コードから復元');b2.style.marginLeft='8px';
  b1.onclick=()=>{try{ta.value=btoa(unescape(encodeURIComponent(JSON.stringify(S))));ta.select()}catch(e){ta.value='作れませんでした'}};
  b2.onclick=()=>{try{const o=JSON.parse(decodeURIComponent(escape(atob(ta.value.trim()))));if(o&&o.d&&o.t&&o.m){S=o;save();home()}else throw 0}catch(e){ta.value='';ta.placeholder='コードを読み取れませんでした'}};
  bk.append(ta,b1,b2);app.append(bk);
- app.append(h('p','note','記録はこのiPhoneの中に保存されます。機種変更や消去に備えて、ときどきコードを作って控えておくと安心です。間違えても、ヒントを使っても、賞金は減りません。'));
+ app.append(h('p','note','記録はこのiPhoneの中に保存されます。機種変更や消去に備えて、ときどきコードを作って控えておくと安心です。間違えても、ヒントを使っても、ポイントは減りません。'));
 }
 function start(){
  const rv=shuf(Object.keys(S.t).filter(k=>S.t[k].rev));
  let out=[];rv.slice(0,3).forEach(t=>out.push(shuf(Q.filter(x=>x[0]===t))[0]));
- shuf(Q.filter(x=>S.sel.includes(x[0])&&!out.includes(x))).forEach(x=>{if(out.length<8)out.push(x)});
+ shuf(Q.filter(x=>(S.auto||S.sel.includes(x[0]))&&!out.includes(x))).forEach(x=>{if(out.length<8)out.push(x)});
  shuf(Q.filter(x=>!out.includes(x))).forEach(x=>{if(out.length<8)out.push(x)});
  sess={qs:shuf(out),i:0,res:[],earn:0,mast:[]};show();
 }
@@ -404,7 +425,7 @@ function fin(kind){
  sess.res.push(kind);save();
  document.querySelectorAll('.opt,.main,.ghost,.tok,input').forEach(e=>e.disabled=true);
  const fb=document.getElementById('fb');fb.className='fb '+kind;
- fb.append(h('h2',0,kind==='ok'?'○ せいかい':kind==='dk'?'「わからない」と言えました':'× おしい！'));
+ fb.append(h('h2',0,kind==='ok'?'○ 正解':kind==='dk'?'「わからない」と言えました':'× おしい！'));
  if(kind!=='ok')fb.append(h('p',0,'正解：'+q[3]));
  fb.append(h('p',0,ty[2]));
  if(kind==='dk')fb.append(h('p',0,'正直に言えるのは、力がのびる大事な一歩です。'));
@@ -426,10 +447,10 @@ function result(){
  save();
  app.append(h('h1',0,'今日のおつかれさま'));
  const c=h('div','card');
- c.append(h('p','sub','せいかい'),h('p','big',ok+' / '+sess.qs.length));
+ c.append(h('p','sub','正解'),h('p','big',ok+' / '+sess.qs.length));
  if(dkn)c.append(h('p',0,'「わからない」と言えた問題：'+dkn+'問'));
  if(sess.mast.length){c.append(h('p',0,'習得できた型：'));const u=h('ul');sess.mast.forEach(x=>u.append(h('li',0,x)));c.append(u)}
- c.append(h('p','sub','今日の加算：+'+sess.earn+'円（今月の合計 ¥'+mon().t.toLocaleString()+'）'));
+ c.append(h('p','sub','今日のポイント：+'+sess.earn+' pt（今月の合計 '+mon().t.toLocaleString()+' pt）'));
  app.append(c);
  const b=h('button','main','ホームにもどる');b.onclick=home;app.append(b);
 }

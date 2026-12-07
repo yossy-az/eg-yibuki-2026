@@ -73,10 +73,10 @@ function view(S){
  const sum=(a,b,f)=>days.filter(k=>k>=a&&k<b).reduce((x,k)=>x+(S.d[k][f]||0),0);
  const mdays=days.filter(k=>k.slice(0,7)===mo&&S.d[k].done).length;
  const m=S.m[mo]||{t:0};
- let c=h('div','card');c.append(h('p','sub','今月（'+mo+'）'),h('p','big','¥'+(m.t||0).toLocaleString()));
+ let c=h('div','card');c.append(h('p','sub','今月（'+mo+'）'),h('p','big',(m.t||0).toLocaleString()+' pt（1pt＝1円）'));
  c.append(h('p','sub','取り組んだ日：'+mdays+' 日'));app.append(c);
  const ok=sum('0','9',"ok"),dkn=sum('0','9','dk'),ng=sum('0','9','ng');
- c=h('div','card');c.append(h('p','sub','全期間'),h('p',0,'せいかい '+ok+' ／「わからない」'+dkn+' ／ まちがい '+ng+'（せいかい率 '+pct(ok,ok+dkn+ng)+'）'));
+ c=h('div','card');c.append(h('p','sub','全期間'),h('p',0,'正解 '+ok+' ／「わからない」'+dkn+' ／ まちがい '+ng+'（正解率 '+pct(ok,ok+dkn+ng)+'）'));
  c.append(h('p','note','「わからない」が多い日は、正直に申告できているサインでもあります。極端に多い場合は声かけの目安に。'));app.append(c);
  c=h('div','card');c.append(h('p','sub','直近14日'));
  const tb=h('table'),hd=h('tr');['日付','○','？','×','完了'].forEach(x=>hd.append(h('th',0,x)));tb.append(hd);
@@ -84,7 +84,7 @@ function view(S){
   const tr=h('tr');[k.slice(5),r.ok||0,r.dk||0,r.ng||0,r.done?'✓':'-'].forEach(x=>tr.append(h('td',0,x)));tb.append(tr)}
  c.append(tb);app.append(c);
  c=h('div','card');c.append(h('p','sub','型ごとの状況'));
- const tb2=h('table'),h2=h('tr');['型','回答','せいかい率','状態'].forEach(x=>h2.append(h('th',0,x)));tb2.append(h2);
+ const tb2=h('table'),h2=h('tr');['型','回答','正解率','状態'].forEach(x=>h2.append(h('th',0,x)));tb2.append(h2);
  Object.keys(TN).forEach(k=>{const t=S.t[k];if(!t||!t.n)return;
   const st=t.rev?'再学習中（あと'+(3-t.s)+'回）':(t.mc?'克服済み':'—');
   const tr=h('tr');[TN[k],t.n,pct(t.c||0,t.n),st].forEach(x=>tr.append(h('td',0,x)));tb2.append(tr)});
