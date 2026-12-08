@@ -267,7 +267,7 @@ const Q=[
 ['n2','c','Teamwork is the ( ___ ) important thing.','most',['more','most','much']],
 ['n','c','A school in space is ( ___ ) exciting than a normal one.','more',['more','most','as']],
 ['n3','c','I am as tall ( ___ ) my brother.','as',['as','than','of']],
-['o','c','English ( ___ ) in many countries.','is used',['uses','is used','is use']],
+['o','c','This word ( ___ ) in many countries.','is used',['uses','is used','is use']],
 ['o','c','This cake ( ___ ) by my mother.','was made',['made','was made','makes']],
 ['o','c','The window ( ___ ) by Tom yesterday.','was broken',['broke','was broken','is broken']],
 ['o','t','Rice is ___ (eat) in Japan.','eaten'],
@@ -1311,7 +1311,7 @@ function fin(kind,mine){
   if(miss.length)fb.append(h('p','note','大文字にしよう：'+miss.join('、')+'（文のはじめ・I・国名や人名は大文字）'))}}
  {const w=h('div','why');w.append(h('b',0,'考え方　'),document.createTextNode(why(q)));if(why(q))fb.append(w)}
  {const x=TX[q[0]],rc=h('div','rule');if(x){rc.append(h('h3',0,'ルール'),h('p',0,x.r),h('h3',0,'例文'));x.e.forEach(e=>rc.append(h('p',0,'・'+e)));rc.append(h('h3',0,'まちがえやすい点'),h('p',0,x.m),h('h3',0,'覚え方'),h('p',0,x.k));
-  if(kind==='ok'){rc.style.display='none';const rb=h('button','ghost rb','ルールと例文を見る');rb.onclick=()=>{const o=rc.style.display==='none';rc.style.display=o?'block':'none';if(o){mcx().sc=(mcx().sc||0)+1;save()}rb.textContent=o?'とじる':'ルールと例文を見る'};fb.append(rb)}
+  if(kind==='ok'){rc.style.display='none';const rb=h('button','ghost rb','ルールと例文を見る');rb.onclick=()=>{const o=rc.style.display==='none';rc.style.display=o?'block':'none';if(o){const sc=sess.scq=sess.scq||{},qi=Q.indexOf(q);if(!sc[qi]){sc[qi]=1;mcx().sc=(mcx().sc||0)+1;save()}}rb.textContent=o?'とじる':'ルールと例文を見る'};fb.append(rb)}
   fb.append(rc)}else fb.append(h('p',0,ty[2]))}
  if(kind==='dk')fb.append(h('p',0,'正直に言えるのは、力がつく一歩です。'));
  if(kind!=='ok')fb.append(h('p','note','「'+tname(q[0])+'」は、あとでまた出てきます。'));
@@ -1416,7 +1416,7 @@ function evalMedals(ctx){const me=S.me=S.me||{},out=[];ctx=ctx||{};
   if(m.t===4){const v=mval(m.id);m.thr.forEach((th,i)=>{if(v>=th){me[m.id]=me[m.id]||{};if(!me[m.id][TIERS[i]]){me[m.id][TIERS[i]]=today();out.push([m.id,i])}}})}
   else if(m.chk&&!me[m.id]){let ok=false;try{ok=!!m.chk(ctx)}catch(e){}if(ok){me[m.id]=today();out.push([m.id,0])}}});
  const hof=MDB.hall_of_fame;
- if(!me.hall_of_fame&&MD.filter(m=>!m.off&&!m.hof&&!m.unit&&!m.xh).every(m=>m.t===4?(me[m.id]||{}).platinum:me[m.id])){me.hall_of_fame=today();out.push(['hall_of_fame',0])}
+ if(!me.hall_of_fame&&MD.filter(m=>!m.off&&!m.hof&&!m.unit&&!m.xh&&!m.hid).every(m=>m.t===4?(me[m.id]||{}).platinum:me[m.id])){me.hall_of_fame=today();out.push(['hall_of_fame',0])}
  if(out.length)save();return out}
 function medalImg(m,t,w){const i=h('img');i.src=mpath(m,t);i.alt=m.n;i.style.cssText='width:'+w+'px;height:auto;aspect-ratio:100/116;display:block;margin:0 auto';return i}
 function emptySlot(w){const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 100 116');s.style.cssText='width:'+w+'px;height:auto;aspect-ratio:100/116;display:block;margin:0 auto';s.innerHTML='<path d="M50 4 L96 31 V85 L50 112 4 85 V31Z" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="6 6" opacity=".35"/>';return s}
@@ -1453,7 +1453,7 @@ function unitShelf(){const me=S.me||{},c=h('div','card shelf');let n=0;UM.forEac
  UM.forEach(u=>{const ms=MDB['unit_'+u[0]+'_master'],bt=MDB['unit_'+u[0]+'_batchiri'],gm=!!me[ms.id],gb=!!me[bt.id],m=gm?ms:bt;
   const b=h('button','sl'+(gm||gb?'':' em'));b.setAttribute('aria-label',u[1]+(gm?' マスター':gb?' バッチリ':'（まだ）'));b.append(gm||gb?medalImg(m,0,56):emptySlot(56),h('span',0,u[1]));b.onclick=()=>medalSheet(m,0,false,null);g.append(b)});
  c.append(g);return c}
-const VER='20261208133634';
+const VER='20261208143944';
 {try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j&&j.v&&j.v!==VER&&sessionStorage.getItem('eg1v')!==j.v){sessionStorage.setItem('eg1v',j.v);location.replace(location.pathname+'?v='+j.v)}}).catch(()=>{})}catch(e){}}
 home();flush();
 {const sp=document.getElementById('splash');let to;const go=()=>{clearTimeout(to);sp.classList.add('out');setTimeout(()=>sp.remove(),600)};sp.onclick=go;to=setTimeout(go,3200)}
