@@ -36,7 +36,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--ac);outline-off
 .x{flex:none;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);font-size:22px;line-height:1;color:var(--sub)}
 .ov{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center;z-index:10}
 .sheet{background:var(--card);width:100%;max-width:520px;border-radius:18px 18px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom))}
-.mp{text-align:center;max-height:88vh;overflow:auto}.mp .mw{font-size:16px;font-weight:700;color:var(--text,inherit)}.mp .note{font-size:13px}.tr4{display:flex;gap:6px;justify-content:center;margin-top:8px}.t4{flex:1;text-align:center;font-size:11px;color:var(--sub)}.t4.lk img{filter:grayscale(1);opacity:.25}.t4.cur{outline:2px solid #c97b3a;border-radius:8px}.wall{margin:6px 0}.wr{display:flex;justify-content:center;gap:0;margin-top:-17px}.wr:first-child{margin-top:0}.wt{flex:none;width:46px;padding:0;border:0;background:none;font:inherit;cursor:pointer}.wt img{width:48px!important;max-width:none;margin:0 -1px!important}.wt.em img{filter:grayscale(1) brightness(.6);opacity:.16}.wt.wq{height:56px;width:46px;font-size:22px;font-weight:700;color:#fff;background:var(--sub);opacity:.22;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}.rcn{display:flex;gap:12px;justify-content:center;margin:4px 0 6px}.rc{border:0;background:none;padding:0;font:inherit;font-size:11px;color:var(--sub)}.rc span{display:block;margin-top:2px}
+.mp{text-align:center;max-height:88vh;overflow:auto}.mp .mw{font-size:16px;font-weight:700;color:var(--text,inherit)}.mp .note{font-size:13px}.tr4{display:flex;gap:6px;justify-content:center;margin-top:8px}.t4{flex:1;text-align:center;font-size:11px;color:var(--sub)}.t4.lk img{filter:grayscale(1);opacity:.25}.t4.cur{outline:2px solid #c97b3a;border-radius:8px}.wall{margin:6px 0}.wr{display:flex;justify-content:flex-start;gap:0;margin:-17px auto 0;width:322px}.wr.od{padding-left:23px;box-sizing:border-box}.wt.wsp{height:56px;pointer-events:none}.wr:first-child{margin-top:0}.wt{flex:none;width:46px;padding:0;border:0;background:none;font:inherit;cursor:pointer}.wt img{width:48px!important;max-width:none;margin:0 -1px!important}.wt.em img{filter:grayscale(1) brightness(.6);opacity:.16}.wt.wq{height:56px;width:46px;font-size:22px;font-weight:700;color:#fff;background:var(--sub);opacity:.22;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}.rcn{display:flex;gap:12px;justify-content:center;margin:4px 0 6px}.rc{border:0;background:none;padding:0;font:inherit;font-size:11px;color:var(--sub)}.rc span{display:block;margin-top:2px}
 .sgl{font-size:12px;color:var(--sub);margin:12px 0 6px}.sgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.sl{background:none;border:0;padding:2px;font:inherit;font-size:10px;color:var(--sub);cursor:pointer}.sl span{display:block;margin-top:2px}.sl.em{color:var(--sub)}
 .sheet h2{font-size:18px;margin:0 0 6px}.sheet p{margin:0 0 14px;color:var(--sub);font-size:14px}
 .dots i{flex:1;height:6px;border-radius:3px;background:var(--line)}
@@ -1439,7 +1439,11 @@ function medalPop(list,i){i=i||0;if(i>=list.length)return;const [id,t]=list[i];m
 const wallVis=m=>gotM(m)||(!m.hid&&!m.p&&!m.off&&(!m.vis||m.vis()));
 function hiTier(m){const me=S.me||{};if(m.t!==4)return gotM(m)?0:-1;const v=me[m.id]||{};for(let i=3;i>=0;i--)if(v[TIERS[i]])return i;return -1}
 function wallTile(m,hi,onTap,w){const b=h('button','wt'+(hi<0?' em':''));b.type='button';b.setAttribute('aria-label',m.n+(hi<0?'（まだ）':''));const im=medalImg(m,hi<0?0:hi,w);im.loading='lazy';im.decoding='async';b.append(im);b.onclick=onTap;return b}
-function wallBox(tiles,per){const w=h('div','wall');for(let i=0,r=0;i<tiles.length;r++){const n=r%2?per-1:per,row=h('div','wr'+(r%2?' od':''));tiles.slice(i,i+n).forEach(t=>row.append(t));w.append(row);i+=n}return w}
+function wallBox(tiles,per){const w=h('div','wall');let seed=tiles.length*7919+13;const rnd=()=>{seed=(seed*1103515245+12345)%2147483648;return seed/2147483648};
+ for(let i=0,r=0;i<tiles.length;r++){const n=r%2?per-1:per,part=tiles.slice(i,i+n),row=h('div','wr'+(r%2?' od':''));
+  let pos=part.map((_,k)=>k);if(part.length<n){const sl=[...Array(n).keys()];for(let k=n-1;k>0;k--){const q=Math.floor(rnd()*(k+1));[sl[k],sl[q]]=[sl[q],sl[k]]}pos=sl.slice(0,part.length).sort((a,b)=>a-b)}
+  for(let k=0;k<n;k++){const x=pos.indexOf(k);row.append(x>=0?part[x]:h('div','wt wsp'))}
+  w.append(row);i+=n}return w}
 function secretSheet(){const ov=h('div','ov'),sh=h('div','sheet mp');document.body.append(ov);ov.append(sh);ov.onclick=e=>{if(e.target===ov)ov.remove()};const q=h('div','wq','？');q.style.cssText='font-size:64px;opacity:.5';sh.append(q,h('h2',0,'ひみつのメダル'),h('p','note','どんな日に取れるかは、ひみつ。いつものがんばりの中で、ふと手に入るかも。'));const b=h('button','main','とじる');b.style.marginTop='12px';b.onclick=()=>ov.remove();sh.append(b)}
 function recentMedals(){const me=S.me||{},ls=[];MD.forEach(m=>{const v=me[m.id];if(!v)return;if(m.t===4)TIERS.forEach((t,i)=>{if(v[t])ls.push([v[t],m,i])});else ls.push([v,m,0])});ls.sort((a,b)=>a[0]<b[0]?1:a[0]>b[0]?-1:b[2]-a[2]);return ls.slice(0,3)}
 function shelfCard(){
@@ -1459,7 +1463,7 @@ function unitShelf(){const me=S.me||{},c=h('div','card shelf');let n=0;UM.forEac
  c.append(h('p','sub','単元メダル'),h('p','big',n+' / '+UM.length*2));
  const tiles=UM.map(u=>{const ms=MDB['unit_'+u[0]+'_master'],bt=MDB['unit_'+u[0]+'_batchiri'],gm=!!me[ms.id],gb=!!me[bt.id],m=gm?ms:bt;return wallTile(m,gm||gb?0:-1,()=>medalSheet(m,0,false,null),48)});
  c.append(wallBox(tiles,7));return c}
-const VER='20261209083233';
+const VER='20261209083655';
 {try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j&&j.v&&j.v!==VER&&sessionStorage.getItem('eg1v')!==j.v){sessionStorage.setItem('eg1v',j.v);location.replace(location.pathname+'?v='+j.v)}}).catch(()=>{})}catch(e){}}
 home();flush();
 {const sp=document.getElementById('splash');let to;const go=()=>{clearTimeout(to);sp.classList.add('out');setTimeout(()=>sp.remove(),600)};sp.onclick=go;to=setTimeout(go,3200)}
