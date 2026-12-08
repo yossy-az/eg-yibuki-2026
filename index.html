@@ -1287,6 +1287,7 @@ function fin(kind,mine){
  {const c=mcx(),id=Q.indexOf(q);S.ms=S.ms||{};
   if(kind==='ok'){c.cur=(c.cur||0)+1;if(c.cur>(c.best||0))c.best=c.cur;if(S.ms[id]){c.rv=(c.rv||0)+1;sess.earn+=add(5);if(S.ms[id]===addDays(today(),-1))c.sl=1;delete S.ms[id]}}
   else{c.cur=0;S.ms[id]=today()}
+  if(kind==='ok'&&IRR.test(q[2])){c.ir=(c.ir||0)+1;(c.vf=c.vf||{})[id]=1}
   if(t.ld!==today()){t.dd=(t.dd||0)+1;t.ld=today()}t.ls=today();
   if(kind!=='ok'&&t.ms){t.ms=0;t.dm=(t.dm||0)+1;(sess.dem=sess.dem||[]).push(ty[0])}
   if(sess.rcq&&sess.rcq.includes(q)){c.rn=(c.rn||0)+1;if(kind==='ok')c.ro=(c.ro||0)+1}
@@ -1310,7 +1311,7 @@ function fin(kind,mine){
   if(miss.length)fb.append(h('p','note','大文字にしよう：'+miss.join('、')+'（文のはじめ・I・国名や人名は大文字）'))}}
  {const w=h('div','why');w.append(h('b',0,'考え方　'),document.createTextNode(why(q)));if(why(q))fb.append(w)}
  {const x=TX[q[0]],rc=h('div','rule');if(x){rc.append(h('h3',0,'ルール'),h('p',0,x.r),h('h3',0,'例文'));x.e.forEach(e=>rc.append(h('p',0,'・'+e)));rc.append(h('h3',0,'まちがえやすい点'),h('p',0,x.m),h('h3',0,'覚え方'),h('p',0,x.k));
-  if(kind==='ok'){rc.style.display='none';const rb=h('button','ghost rb','ルールと例文を見る');rb.onclick=()=>{const o=rc.style.display==='none';rc.style.display=o?'block':'none';rb.textContent=o?'とじる':'ルールと例文を見る'};fb.append(rb)}
+  if(kind==='ok'){rc.style.display='none';const rb=h('button','ghost rb','ルールと例文を見る');rb.onclick=()=>{const o=rc.style.display==='none';rc.style.display=o?'block':'none';if(o){mcx().sc=(mcx().sc||0)+1;save()}rb.textContent=o?'とじる':'ルールと例文を見る'};fb.append(rb)}
   fb.append(rc)}else fb.append(h('p',0,ty[2]))}
  if(kind==='dk')fb.append(h('p',0,'正直に言えるのは、力がつく一歩です。'));
  if(kind!=='ok')fb.append(h('p','note','「'+tname(q[0])+'」は、あとでまた出てきます。'));
@@ -1328,7 +1329,7 @@ function result(){
   if(n>=5&&!S.w[wk()]){S.w[wk()]=1;sess.earn+=add(200);sess.comp=1}
   const mm=mon(),md=Object.keys(S.d).filter(k=>k.slice(0,7)===month()&&S.d[k].done).length;
   if(md>=20&&!mm.a){mm.a=1;sess.earn+=add(500)}}
- if(sess.ref)mcx().rf=(mcx().rf||0)+1;
+ if(sess.ref){mcx().rf=(mcx().rf||0)+1;S.rd=S.rd||{};S.rd[today()]=1}
  const nm=evalMedals({sess:sess});save();sessEv('end');
  app.append(h('h1',0,sess.tr?'特訓の結果':sess.ext?'延長戦の結果':sess.ref?'週末の振り返りの結果':'今日の結果'));
  const c=h('div','card');
@@ -1349,6 +1350,7 @@ function result(){
  const b=h('button','main','ホームに戻る');b.onclick=home;app.append(b);
 }
 /* ---- メダル ---- */
+const WINTER=['2026-12-25','2027-01-07'],IRR=/の過去(形|分詞)：___$/,IRR_IDS=Q.map((q,i)=>IRR.test(q[2])?i:-1).filter(i=>i>=0);
 const TIERS=['bronze','silver','gold','platinum'],TL=['ブロンズ','シルバー','ゴールド','プラチナ'];
 const mcx=()=>S.mc=S.mc||{};
 const MD=[
@@ -1377,6 +1379,15 @@ const MD=[
 {id:'new_year',n:'元日',g:'特別',t:1,c:'1月1日に取り組んだとき',d:'1月1日に取り組んだ。',w:'元日から1本目。いいスタート！',hid:1,chk:()=>{const d=S.d[today()];return today().slice(5)==='01-01'&&d&&(d.done||d.x||d.tr)}},
 {id:'all_themes',n:'全テーマ初挑戦',g:'特別',t:1,c:'39テーマすべてに、一度は挑戦したとき',d:'39テーマすべてに、一度は挑戦した。',w:'全テーマ初挑戦。ここからが本番',chk:()=>Object.keys(T).every(k=>S.t[k]&&S.t[k].n>0)},
 {id:'complete',n:'コンプリート',g:'特別',t:1,c:'39テーマすべてをマスターにしたとき',d:'39テーマすべてをマスターにした。',w:'全テーマ、マスター。やりきった！',chk:()=>Object.keys(T).every(k=>S.t[k]&&S.t[k].mx)},
+
+{id:'capital',n:'キャピタル',g:'質',t:4,thr:[10,50,150,400],u:'回',c:'大文字が必要な語を、正しく大文字で打った回数',d:'大文字が必要な語（文頭・I・固有名詞）を、正しく大文字で打った回数。',w:['シフトを押す習慣が、身についてきた', 'シフトを押す習慣が、身についてきた', 'シフトを押す習慣が、身についてきた', 'シフトを押す習慣が、身についてきた']},
+{id:'long-pass',n:'ロングパス',g:'質',t:4,thr:[5,20,50,100],u:'問',c:'1週間以上あいた問題（再確認）に正解した回数',d:'1週間以上あいた「再確認」の問題に、正解した回数。',w:['時間をおいても、ちゃんと覚えていた', '時間をおいても、ちゃんと覚えていた', '時間をおいても、ちゃんと覚えていた', '時間をおいても、ちゃんと覚えていた']},
+{id:'irregular',n:'イレギュラー',g:'量',t:4,thr:[10,30,60,120],u:'問',c:'不規則動詞ドリル（過去形・過去分詞）の正解数',d:'不規則動詞ドリル（過去形・過去分詞）に、正解した数。',w:['不規則も、もう怖くない', '不規則も、もう怖くない', '不規則も、もう怖くない', '不規則も、もう怖くない']},
+{id:'scouting',n:'スカウティング',g:'姿勢',t:4,thr:[10,30,100,300],u:'回',c:'「ルールと例文」を開いて読んだ回数',d:'「ルールと例文」を開いて読んだ回数。',w:['相手（文法）をよく研究している', '相手（文法）をよく研究している', '相手（文法）をよく研究している', '相手（文法）をよく研究している']},
+{id:'weekly',n:'ウィークリー',g:'続ける',t:4,thr:[1,4,12,26],u:'週',c:'平日の学習と週末の振り返りを、1週間で完走した週の数',d:'平日5日の学習と、週末の振り返りを、1週間で完走した週の数。お休み宣言の日も数えます。',w:['1週間、フルコートで戦い抜いた', '1週間、フルコートで戦い抜いた', '1週間、フルコートで戦い抜いた', '1週間、フルコートで戦い抜いた']},
+{id:'verb-forms-complete',n:'三段活用コンプリート',g:'特別',t:1,c:'24動詞の過去形・過去分詞を、すべて一度は正解',d:'不規則動詞ドリルの24動詞（過去形・過去分詞）を、すべて一度は正解した。',w:'三段活用、完全制覇',chk:()=>{const v=mcx().vf||{};return IRR_IDS.length>0&&IRR_IDS.every(i=>v[i])}},
+{id:'winter-cup',n:'ウィンターカップ',g:'特別',t:1,xh:1,c:'冬休み期間（'+WINTER[0].slice(5).replace('-','/')+'〜'+WINTER[1].slice(5).replace('-','/')+'）に、10日以上取り組む',d:'冬休み期間に、10日以上取り組んだ。',w:'冬の大会、最後まで走りきった',vis:()=>today()>=WINTER[0]&&today()<=addDays(WINTER[1],14),chk:()=>Object.keys(S.d).filter(k=>k>=WINTER[0]&&k<=WINTER[1]&&S.d[k].done).length>=10},
+{id:'morning-practice',n:'朝練',g:'特別',t:1,hid:1,c:'朝（5〜8時）に取り組む',d:'朝の時間に、取り組んだ。',w:'朝から1本、いいスタート',chk:x=>{if(!x.sess||!x.sess.t0)return false;const hh=new Date(x.sess.t0).getHours();return hh>=5&&hh<8}},
 {id:'hall_of_fame',n:'殿堂入り',g:'特別',t:1,c:'すべてのメダルを集めたとき',d:'すべてのメダルを集めた。',w:'殿堂入り。きみが、いちばんの選手だ',hof:1},
 {id:'above_average',n:'平均点超え',g:'保護者が授与',t:1,p:1,off:1,c:'定期テストで平均点を超えたとき',d:'定期テストで平均点を超えた。',w:'平均点超え。努力が数字になった'},
 {id:'personal_best',n:'自己ベスト',g:'保護者が授与',t:1,p:1,off:1,c:'定期テストで自己ベストを更新したとき',d:'定期テストで自己ベストを更新した。',w:'自己ベスト更新。伸びてるよ'},
@@ -1387,6 +1398,8 @@ const UM=[["a","be動詞","be動詞（am / is / are）","「be動詞」バッチ
 UM.forEach(([k,sn,tn,w1,w2])=>[['batchiri','バッチリ',w1],['master','マスター',w2]].forEach(([st,lb,w],i)=>MD.push({id:'unit_'+k+'_'+st,n:sn+' '+lb,g:'単元',t:1,unit:1,tid:k,st:st,si:i,c:tn+'が「'+lb+'」になったとき',d:tn+'が「'+lb+'」になった。',w:w,chk:()=>{const x=S.t[k]||{};return i?!!(x.mx||x.mc>0):!!(x.bt||x.mx||x.mc>0||(tstate(k)[0]===2&&!tstate(k)[2]))}})));
 const MDB=Object.fromEntries(MD.map(m=>[m.id,m]));
 const mpath=(m,t)=>m.unit?'medals/unit/'+m.tid+'_'+m.st+'.svg':'medals/'+(m.p?'parent-awards':m.t===4?TIERS[t]:'special')+'/'+m.id+'.svg';
+function weeksDone(){const dn=k=>(S.d[k]&&S.d[k].done)||(S.rest&&S.rest[k]),wk={};
+ Object.keys(S.rd||{}).forEach(k=>{const d=new Date(k+'T00:00:00'),g=d.getDay();if(g!==0&&g!==6)return;const mon=addDays(k,-((g+6)%7));if([0,1,2,3,4].every(i=>dn(addDays(mon,i))))wk[mon]=1});return Object.keys(wk).length}
 function mval(id){const ds=Object.keys(S.d),sum=f=>ds.reduce((a,k)=>a+(S.d[k][f]||0),0),c=S.mc||{},ths=Object.keys(S.t);
  switch(id){
   case'streak':return streakInfo()[1];
@@ -1395,7 +1408,7 @@ function mval(id){const ds=Object.keys(S.d),sum=f=>ds.reduce((a,k)=>a+(S.d[k][f]
   case'shoot':return sum('ok');case'overtime':return sum('x');case'workout':return c.tr||0;
   case'collector':return ths.filter(k=>S.t[k].bt).length;case'master':return ths.filter(k=>S.t[k].mx).length;
   case'rebound':return c.rb||0;case'revenge':return c.rv||0;case'comeback':return c.cb||0;case'flawless':return c.best||0;
-  case'honesty':return sum('dk');case'review':return c.rvw||0;case'reflection':return c.rf||0}
+  case'capital':return Math.max(0,(c.ct||0)-(c.cm||0));case'long-pass':return c.ro||0;case'irregular':return c.ir||0;case'scouting':return c.sc||0;case'weekly':return weeksDone();case'honesty':return sum('dk');case'review':return c.rvw||0;case'reflection':return c.rf||0}
  return 0}
 const gotM=m=>{const v=(S.me||{})[m.id];return !!v&&(m.t===4?Object.keys(v).length>0:true)};
 function evalMedals(ctx){const me=S.me=S.me||{},out=[];ctx=ctx||{};
@@ -1403,7 +1416,7 @@ function evalMedals(ctx){const me=S.me=S.me||{},out=[];ctx=ctx||{};
   if(m.t===4){const v=mval(m.id);m.thr.forEach((th,i)=>{if(v>=th){me[m.id]=me[m.id]||{};if(!me[m.id][TIERS[i]]){me[m.id][TIERS[i]]=today();out.push([m.id,i])}}})}
   else if(m.chk&&!me[m.id]){let ok=false;try{ok=!!m.chk(ctx)}catch(e){}if(ok){me[m.id]=today();out.push([m.id,0])}}});
  const hof=MDB.hall_of_fame;
- if(!me.hall_of_fame&&MD.filter(m=>!m.off&&!m.hof&&!m.unit).every(m=>m.t===4?(me[m.id]||{}).platinum:me[m.id])){me.hall_of_fame=today();out.push(['hall_of_fame',0])}
+ if(!me.hall_of_fame&&MD.filter(m=>!m.off&&!m.hof&&!m.unit&&!m.xh).every(m=>m.t===4?(me[m.id]||{}).platinum:me[m.id])){me.hall_of_fame=today();out.push(['hall_of_fame',0])}
  if(out.length)save();return out}
 function medalImg(m,t,w){const i=h('img');i.src=mpath(m,t);i.alt=m.n;i.style.cssText='width:'+w+'px;height:auto;aspect-ratio:100/116;display:block;margin:0 auto';return i}
 function emptySlot(w){const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 100 116');s.style.cssText='width:'+w+'px;height:auto;aspect-ratio:100/116;display:block;margin:0 auto';s.innerHTML='<path d="M50 4 L96 31 V85 L50 112 4 85 V31Z" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="6 6" opacity=".35"/>';return s}
@@ -1426,7 +1439,7 @@ function shelfCard(){
  const me=S.me||{},c=h('div','card shelf');let n=0;Object.keys(me).forEach(id=>{const v=me[id];n+=typeof v==='object'?Object.keys(v).length:1});
  c.append(h('p','sub','メダル棚'),h('p','big',n+' 個'));
  ['続ける','量','質','姿勢','特別','保護者が授与'].forEach(g=>{
-  const ms=MD.filter(m=>m.g===g&&(gotM(m)||(!m.hid&&!m.p&&!m.off)));
+  const ms=MD.filter(m=>m.g===g&&(gotM(m)||(!m.hid&&!m.p&&!m.off&&(!m.vis||m.vis()))));
   if(!ms.length)return;
   c.append(h('p','sgl',g));const grid=h('div','sgrid');
   ms.forEach(m=>{const hi=m.t===4?(()=>{const v=me[m.id]||{};for(let i=3;i>=0;i--)if(v[TIERS[i]])return i;return -1})():(gotM(m)?0:-1);
@@ -1440,7 +1453,7 @@ function unitShelf(){const me=S.me||{},c=h('div','card shelf');let n=0;UM.forEac
  UM.forEach(u=>{const ms=MDB['unit_'+u[0]+'_master'],bt=MDB['unit_'+u[0]+'_batchiri'],gm=!!me[ms.id],gb=!!me[bt.id],m=gm?ms:bt;
   const b=h('button','sl'+(gm||gb?'':' em'));b.setAttribute('aria-label',u[1]+(gm?' マスター':gb?' バッチリ':'（まだ）'));b.append(gm||gb?medalImg(m,0,56):emptySlot(56),h('span',0,u[1]));b.onclick=()=>medalSheet(m,0,false,null);g.append(b)});
  c.append(g);return c}
-const VER='20261208131612';
+const VER='20261208133634';
 {try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j&&j.v&&j.v!==VER&&sessionStorage.getItem('eg1v')!==j.v){sessionStorage.setItem('eg1v',j.v);location.replace(location.pathname+'?v='+j.v)}}).catch(()=>{})}catch(e){}}
 home();flush();
 {const sp=document.getElementById('splash');let to;const go=()=>{clearTimeout(to);sp.classList.add('out');setTimeout(()=>sp.remove(),600)};sp.onclick=go;to=setTimeout(go,3200)}
