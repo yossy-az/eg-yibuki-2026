@@ -52,6 +52,8 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--ac);outline-off
 @keyframes pl{0%,100%{opacity:.25;transform:translate(-50%,-50%) scale(.85)}50%{opacity:.9;transform:translate(-50%,-50%) scale(1.1)}}
 @keyframes bk{0%,100%{opacity:.35}50%{opacity:1}}
 @media (prefers-reduced-motion:reduce){#splash *{animation:none!important}}
+.tin{min-height:56px;padding:10px 14px;border-radius:12px;border:1.5px solid var(--ac);background:var(--card);font-size:20px;margin-bottom:10px;word-break:break-all;line-height:1.35}.tin .ph{color:var(--sub);font-size:16px}.tin .cr{display:inline-block;width:2px;height:1.1em;background:var(--ac);vertical-align:-3px;animation:bl 1s steps(1) infinite}@keyframes bl{50%{opacity:0}}
+.kb{display:flex;flex-direction:column;gap:6px;margin:6px -4px 8px;user-select:none;-webkit-user-select:none;touch-action:manipulation}.kr{display:flex;gap:5px;justify-content:center}.kr.r2{padding:0 17px}.key{flex:1;min-width:0;width:auto;height:42px;min-height:0;border-radius:8px;border:0;background:var(--chip);box-shadow:0 1px 0 var(--line);font-size:18px;font-weight:600;color:var(--ink);padding:0;margin:0}.key:active{background:var(--line)}.key.w15{flex:1.5}.key.sp{flex:4}.key.on{background:var(--ac);color:#fff}.key.hint{animation:pl 1s ease-in-out infinite}@keyframes pl{50%{box-shadow:0 0 0 3px #f6a04d}}.key:disabled{opacity:.5}
 .tmap{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:8px 0}.tc{border:0;border-radius:10px;height:44px;font-size:10px;font-weight:700;padding:0;line-height:1.15;letter-spacing:-.2px;overflow:hidden;white-space:pre-line}
 .tc.s0{background:var(--chip);color:var(--sub)}.tc.s1{background:#f6a04d;color:#3a1d00}.tc.s2{background:var(--ok);color:#fff}.tc.s2.sp{background:#8fc7a6;color:#0b3a1f}.tc.s3{background:#1f3a8a;color:#ffe29a;box-shadow:inset 0 0 0 2px #e0b04a}
 .lg{font-size:12px;color:var(--sub);margin:4px 0}.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}.dot.s0{background:var(--chip);border:1px solid var(--line)}.dot.s1{background:#f6a04d}.dot.s2{background:var(--ok)}.dot.s2.sp{background:#8fc7a6}.dot.s3{background:#1f3a8a;box-shadow:inset 0 0 0 2px #e0b04a}
@@ -1185,10 +1187,26 @@ function show(){
   const rw=h('div');rw.style.cssText='display:flex;gap:8px';okb.style.flex='1';rw.append(un,rs,okb);
   c.append(bt,pl,rw);
  }else{
-  const i=h('input');i.setAttribute('autocapitalize','none');i.setAttribute('lang','en');i.setAttribute('inputmode','text');i.setAttribute('enterkeyhint','done');i.setAttribute('autocomplete','off');i.setAttribute('autocorrect','off');i.setAttribute('spellcheck','false');i.setAttribute('aria-label','答えを入力');i.placeholder='ここに英語で書く';
-  const b=h('button','main','答え合わせ');
-  const go=()=>{if(done||!i.value.trim())return;i.disabled=true;fin(okAns(q,i.value)?'ok':'ng',i.value.trim())};
-  b.onclick=go;i.onkeydown=e=>{if(e.key==='Enter')go()};c.append(i,b);
+  const b=h('button','main','答え合わせ');let v='',sf=0,i,kbd=null;
+  const touch=matchMedia('(pointer:coarse)').matches||('ontouchstart' in window)||/[?&]kb=1/.test(location.search);
+  const go=()=>{if(done||!v.trim())return;if(i.disabled!==undefined)i.disabled=true;fin(okAns(q,v)?'ok':'ng',v.trim())};
+  if(touch){
+   i=h('div','tin');i.setAttribute('role','textbox');i.setAttribute('aria-label','答え');
+   const ex=q[3].replace(/[’‘]/g,"'");
+   const draw2=()=>{i.innerHTML='';if(!v){i.append(h('span','ph','ここに英語で書く'))}else i.append(document.createTextNode(v));i.append(h('span','cr'));
+    if(kbd){const need=!sf&&v.toLowerCase()===ex.slice(0,v.length).toLowerCase()&&/[A-Z]/.test(ex[v.length]||'');kbd.sh.classList.toggle('hint',need);kbd.sh.classList.toggle('on',!!sf)}};
+   const press=c=>{if(done)return;v+=sf&&/[a-z]/.test(c)?c.toUpperCase():c;sf=0;draw2()};
+   kbd={};const kb=h('div','kb');
+   const row=(cls,keys)=>{const r=h('div','kr '+cls);keys.forEach(k=>{if(k.el)r.append(k.el);else{const e=h('button','key',k);e.type='button';e.setAttribute('aria-label',k);e.onclick=()=>press(k);r.append(e)}});kb.append(r)};
+   const mk=(t,cls,fn,al)=>{const e=h('button','key '+cls,t);e.type='button';e.setAttribute('aria-label',al||t);e.onclick=()=>{if(!done)fn()};return e};
+   kbd.sh=mk('⇧','w15',()=>{sf=sf?0:1;draw2()},'シフト');
+   const bs=mk('⌫','w15',()=>{v=v.slice(0,-1);draw2()},'1文字消す'),sp=mk('スペース','sp',()=>{if(v&&!/ $/.test(v)){v+=' ';draw2()}},'スペース');
+   row('',[...'qwertyuiop']);row('r2',[...'asdfghjkl']);row('',[{el:kbd.sh},...'zxcvbnm',{el:bs}]);row('',[',',"'",{el:sp},'.','?']);
+   b.onclick=go;draw2();c.append(i,kb,b);
+  }else{
+   i=h('input');i.setAttribute('autocapitalize','none');i.setAttribute('lang','en');i.setAttribute('inputmode','text');i.setAttribute('enterkeyhint','done');i.setAttribute('autocomplete','off');i.setAttribute('autocorrect','off');i.setAttribute('spellcheck','false');i.setAttribute('aria-label','答えを入力');i.placeholder='ここに英語で書く';
+   i.oninput=()=>{v=i.value};b.onclick=go;i.onkeydown=e=>{if(e.key==='Enter')go()};c.append(i,b);
+  }
  }
  const dkBtn=h('button','ghost dkb','わからない（答えを見る）');
  dkBtn.onclick=()=>{if(!done)fin('dk')};c.append(dkBtn);
@@ -1216,11 +1234,15 @@ function fin(kind,mine){
  else{if(kind==='dk'&&!sess.tr)sess.earn+=add(3,'q');t.rev=1;t.s=0;t.l=''}
  if(sess.mbonus){sess.mbonus=0;sess.earn+=add(200,'m')}
  sess.res.push(kind);save();
- document.querySelectorAll('.opt,.main,.ghost,.tok,input').forEach(e=>e.disabled=true);document.querySelectorAll('.dkb,.hbtn').forEach(e=>e.style.display='none');
+ document.querySelectorAll('.opt,.main,.ghost,.tok,.key,input').forEach(e=>e.disabled=true);document.querySelectorAll('.dkb,.hbtn').forEach(e=>e.style.display='none');
  const fb=document.getElementById('fb');fb.className='fb '+kind;
  {const h2=h('h2',0,kind==='ok'?'○ 正解':kind==='dk'?'「わからない」と言えました':'× 不正解');h2.append(h('span','tg s'+tstate(q[0])[0],tname(q[0])+'｜'+tlbl(q[0])));fb.append(h2)}
  if(kind==='ng'&&mine)fb.append(h('p',0,'あなたの答え：'+mine));
  if(kind!=='ok')fb.append(h('p',0,'正解：'+q[3]));
+ if(kind==='ok'&&q[1]==='t'&&mine){const al=[q[3]].concat(q[5]||[]).find(a=>norm(a)===norm(mine));if(al){const aw=al.replace(/[’‘]/g,"'").split(/\s+/),mw=mine.replace(/[’‘]/g,"'").split(/\s+/),miss=[];let tot=0;
+  if(aw.length===mw.length)aw.forEach((w,k)=>{if(/^[A-Z]/.test(w)){tot++;if(mw[k][0]!==w[0])miss.push(w.replace(/[.?!,]$/,''))}});
+  const c2=mcx();c2.ct=(c2.ct||0)+tot;c2.cm=(c2.cm||0)+miss.length;
+  if(miss.length)fb.append(h('p','note','大文字にしよう：'+miss.join('、')+'（文のはじめ・I・国名や人名は大文字）'))}}
  {const w=h('div','why');w.append(h('b',0,'考え方　'),document.createTextNode(why(q)));if(why(q))fb.append(w)}
  {const x=TX[q[0]],rc=h('div','rule');if(x){rc.append(h('h3',0,'ルール'),h('p',0,x.r),h('h3',0,'例文'));x.e.forEach(e=>rc.append(h('p',0,'・'+e)));rc.append(h('h3',0,'まちがえやすい点'),h('p',0,x.m),h('h3',0,'覚え方'),h('p',0,x.k));
   if(kind==='ok'){rc.style.display='none';const rb=h('button','ghost rb','ルールと例文を見る');rb.onclick=()=>{const o=rc.style.display==='none';rc.style.display=o?'block':'none';rb.textContent=o?'とじる':'ルールと例文を見る'};fb.append(rb)}
@@ -1353,7 +1375,7 @@ function unitShelf(){const me=S.me||{},c=h('div','card shelf');let n=0;UM.forEac
  UM.forEach(u=>{const ms=MDB['unit_'+u[0]+'_master'],bt=MDB['unit_'+u[0]+'_batchiri'],gm=!!me[ms.id],gb=!!me[bt.id],m=gm?ms:bt;
   const b=h('button','sl'+(gm||gb?'':' em'));b.setAttribute('aria-label',u[1]+(gm?' マスター':gb?' バッチリ':'（まだ）'));b.append(gm||gb?medalImg(m,0,56):emptySlot(56),h('span',0,u[1]));b.onclick=()=>medalSheet(m,0,false,null);g.append(b)});
  c.append(g);return c}
-const VER='20261208092024';
+const VER='20261208110716';
 {try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j&&j.v&&j.v!==VER&&sessionStorage.getItem('eg1v')!==j.v){sessionStorage.setItem('eg1v',j.v);location.replace(location.pathname+'?v='+j.v)}}).catch(()=>{})}catch(e){}}
 home();flush();
 {const sp=document.getElementById('splash');let to;const go=()=>{clearTimeout(to);sp.classList.add('out');setTimeout(()=>sp.remove(),600)};sp.onclick=go;to=setTimeout(go,3200)}
