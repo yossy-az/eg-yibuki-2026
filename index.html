@@ -916,6 +916,18 @@ const Q=[
 ];
 const PN=new Set(['Japan','Japanese','English','Hokkaido','Sapporo','Kyoto','Tokyo','Ken','Tom','Mika','TV','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday','January','February','March','April','May','June','July','August','September','October','November','December']);
 Q.forEach(q=>{if(q[1]==='w'||q[1]==='t'||q[1]==='c'){String(q[3]).replace(/[.?!,]/g,'').split(' ').forEach((x,i)=>{if(i>0&&/^[A-Z][A-Za-z]*$/.test(x)&&x!=='I')PN.add(x)})}});
+/* 追加の別解・選択肢（実行時に補う） */
+{const n2=x=>x.toLowerCase().replace(/[.?!,]/g,'').replace(/\s+/g,' ').trim(),TA=/ (every day|every [A-Za-z]+|yesterday|today|tomorrow|now|last [a-z]+|next [a-z]+|this (morning|afternoon|evening)|on [A-Z][a-z]+s?|in the (morning|afternoon|evening)|at night|after school)[.]$/,CL=/\b(because|but|and|when|if|that|so|or|which|who|while)\b/i;
+ Q.forEach((q,i)=>{
+  if(q[1]==='w'&&!/\?$/.test(q[3])&&!CL.test(q[3])&&!/^(Study|Please)\b/.test(q[3])&&!/^It is important/.test(q[3])){const m=q[3].match(TA);
+   if(m){const ph=m[0].slice(1,-1),rest=q[3].slice(0,q[3].length-m[0].length),w1=rest.split(' ')[0].replace(/[.,]/,''),r2=(w1==='I'||PN.has(w1)||/^I'/.test(w1))?rest:rest[0].toLowerCase()+rest.slice(1);
+    const alt=ph[0].toUpperCase()+ph.slice(1)+' '+r2+'.';q[5]=q[5]||[];if(!q[5].some(x=>n2(x)===n2(alt)))q[5].push(alt)}}
+  if(q[1]==='t'){const X={'I always eat breakfast.':['I always have breakfast.'],'She sometimes plays tennis.':['Sometimes she plays tennis.','She plays tennis sometimes.'],'I never watch TV.':['I never watch television.']}[q[3]];if(X){q[5]=q[5]||[];X.forEach(x=>{if(!q[5].includes(x))q[5].push(x)})}}
+  if(q[1]==='c'&&q[4].length===2){const o=q[4].map(x=>x.toLowerCase()).sort().join('|'),cap=/^[A-Z]/.test(q[4][0]),ap=(q[4][0].match(/don(.)t|doesn(.)t/)||[])[1]||(q[4][0].match(/doesn(.)t/)||[])[1]||'’',ques=/^\(|^What \(/.test(q[2]);
+   const M={'are|is':/^There/.test(q[2])?'be':'am','play|plays':'playing','like|likes':'liking','cook|cooks':'cooking','do|does':cap?'Are':'is','was|were':ques?(/^What/.test(q[2])?'did':'Did'):'been','play|played':'playing','go|went':'going','visit|visited':'visiting','play|playing':'played','playing|to play':'plays','swim|swimming':'to swim','study|to study':'studying','us|we':cap?'Our':'our','her|she':'hers','them|they':'Their','i|me':'my','has|have':'having','book|books':'a book','dog|dogs':'a dog','ball|balls':'a ball','pen|pens':'two pens','tree|trees':'a tree','goes usually|usually goes':'usually go','always is|is always':'always','am sometimes|sometimes am':'sometimes','does often|often does':'often do','plays usually|usually plays':'usually play'};
+   if(q[4].every(x=>/n.t$/.test(x)))M[o]='isn'+ap+'t';
+   const e=M[o];if(e&&!q[4].includes(e))q[4].push(e)}
+ })}
 const SK='eg1';let S;
 try{S=JSON.parse(localStorage.getItem(SK))}catch(e){}
 S=S||{};S.d=S.d||{};S.t=S.t||{};S.m=S.m||{};S.w=S.w||{};S.sel=S.sel||Object.keys(T);if(S.auto===undefined)S.auto=true;Object.keys(S.t).forEach(k=>{if(!T[k])delete S.t[k]});if(S.v!==3){S.sel=Object.keys(T);S.v=3}Object.keys(S.t).forEach(k=>{const x=S.t[k];if(x.ms===undefined&&x.mc>0){x.ms=1;x.mx=1}});S.sel=S.sel.filter(k=>T[k]);if(!S.sel.length)S.sel=Object.keys(T);
@@ -1380,7 +1392,7 @@ function unitShelf(){const me=S.me||{},c=h('div','card shelf');let n=0;UM.forEac
  UM.forEach(u=>{const ms=MDB['unit_'+u[0]+'_master'],bt=MDB['unit_'+u[0]+'_batchiri'],gm=!!me[ms.id],gb=!!me[bt.id],m=gm?ms:bt;
   const b=h('button','sl'+(gm||gb?'':' em'));b.setAttribute('aria-label',u[1]+(gm?' マスター':gb?' バッチリ':'（まだ）'));b.append(gm||gb?medalImg(m,0,56):emptySlot(56),h('span',0,u[1]));b.onclick=()=>medalSheet(m,0,false,null);g.append(b)});
  c.append(g);return c}
-const VER='20261208124736';
+const VER='20261208130142';
 {try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j&&j.v&&j.v!==VER&&sessionStorage.getItem('eg1v')!==j.v){sessionStorage.setItem('eg1v',j.v);location.replace(location.pathname+'?v='+j.v)}}).catch(()=>{})}catch(e){}}
 home();flush();
 {const sp=document.getElementById('splash');let to;const go=()=>{clearTimeout(to);sp.classList.add('out');setTimeout(()=>sp.remove(),600)};sp.onclick=go;to=setTimeout(go,3200)}
