@@ -131,6 +131,8 @@ ul{padding-left:20px;margin:6px 0}
 .shelf .sgl2{font-size:13px;color:#c9d2e8;margin:0 0 10px;font-weight:600}
 .shelf .rcn{gap:14px;margin:0 0 14px;padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,.12)}
 .shelf .rc{width:86px}.shelf .rc .rn{display:block;font-size:11px;font-weight:700;color:#e8ecf6;margin-top:6px;line-height:1.25}.shelf .rc .rd{display:block;font-size:10px;color:#9aa6bd;margin-top:2px;letter-spacing:.04em}
+.nx{padding-top:12px}.nxh{display:flex;gap:14px;align-items:center}.nxt{flex:1;min-width:0}.nxe{font-size:10px;letter-spacing:.26em;color:var(--ac);font-weight:700;margin:0}.nxn{font-size:15px;font-weight:700;margin:3px 0 0}.nxr{font-size:26px;font-weight:800;margin:2px 0 0;letter-spacing:.02em}.nxb{height:8px;border-radius:4px;background:var(--line);margin:12px 0 6px;overflow:hidden}.nxb i{display:block;height:100%;background:var(--ac);border-radius:4px}.nxc{font-size:12px;color:var(--sub);margin:0}.st2{display:flex;gap:10px;margin:0 0 10px}.st2>div{flex:1;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}.st2>div.dn{border-color:var(--ok);background:var(--okb)}.sl2{font-size:11px;color:var(--sub);margin:0}.sv2{font-size:20px;font-weight:800;margin:2px 0 0}.sn2{font-size:11px;color:var(--sub);margin:0}
+.cml2{color:var(--ac);letter-spacing:.1em}.cmm{text-align:center;margin:10px 0 4px}.sheet p.cml{font-size:21px;font-weight:800;color:var(--ac);letter-spacing:.12em;margin:8px 0 0}.sheet p.sgl{margin:12px 0 2px;color:var(--ac);font-weight:700;letter-spacing:.08em}
 </style>
 </head>
 <body>
@@ -1037,6 +1039,7 @@ function setTabbar(on){let t=document.getElementById('tb');if(!on){if(t)t.remove
   const b=h('button',curTab===k?'on':'');b.setAttribute('aria-label',l);if(curTab===k)b.setAttribute('aria-current','page');
   b.innerHTML='<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ic+'</svg><span>'+l+'</span>';
   b.onclick=()=>{curTab=k;home();scrollTo(0,0)};t.append(b)})}
+function nextMedal(){let b=null;MD.forEach(m=>{if(m.t!==4||m.off||m.id==='comeback')return;const v=mval(m.id),i=m.thr.findIndex(t=>v<t);if(i<0||(v===0&&(m.u==='か月'||m.u==='週')))return;const pv=i?m.thr[i-1]:0,nx=m.thr[i],pr=(v-pv)/(nx-pv),rem=nx-v;if(!b||pr>b.pr||(pr===b.pr&&rem<b.rem))b={m,i,v,nx,pr,rem}});return b}
 function home(){
  atHome=1;app.innerHTML='';const P={home:[],log:[],med:[],set:[]};setTabbar(true);app.className='tabs';app.append(h('h1',0,{home:'Tip-off',log:'記録',med:'メダル',set:'設定'}[curTab]));
  const m=mon(),wd=Object.keys(S.d).filter(k=>k>=wk()&&S.d[k].done).length;
@@ -1046,21 +1049,21 @@ function home(){
   const ok=h('button','main','わかった');ok.onclick=()=>{S.seen=1;save();ov.remove()};sh.append(ok);ov.append(sh);document.body.append(ov)},0)}
  if(curTab==='home')setTimeout(campPop,400);
  const dr0=S.d[today()]||{},n0=(dr0.ok||0)+(dr0.dk||0)+(dr0.ng||0),goal=10,pc=Math.min(1,n0/goal);
- const rc=h('div','card ring');
- const NS='http://www.w3.org/2000/svg',sv=document.createElementNS(NS,'svg');
- sv.setAttribute('width','96');sv.setAttribute('height','96');sv.setAttribute('viewBox','0 0 100 100');sv.setAttribute('role','img');sv.setAttribute('aria-label','今日 '+Math.min(n0,goal)+'問 / '+goal+'問');
- const C=2*Math.PI*42;
- [['var(--line)',0],['var(--ok)',1]].forEach(([col,f])=>{const ci=document.createElementNS(NS,'circle');
-  ci.setAttribute('cx','50');ci.setAttribute('cy','50');ci.setAttribute('r','42');ci.setAttribute('fill','none');ci.setAttribute('stroke',col);ci.setAttribute('stroke-width','10');
-  if(f){ci.setAttribute('stroke-linecap','round');ci.setAttribute('stroke-dasharray',(C*pc)+' '+C);ci.setAttribute('transform','rotate(-90 50 50)')}
-  sv.append(ci)});
- const tx=document.createElementNS(NS,'text');tx.setAttribute('x','50');tx.setAttribute('y','58');tx.setAttribute('text-anchor','middle');tx.setAttribute('font-size','22');tx.setAttribute('font-weight','700');tx.setAttribute('fill','currentColor');tx.textContent=Math.min(n0,goal)+'/'+goal;
- sv.append(tx);
- const [stk,bst]=streakInfo();
- const rt=h('div');rt.append(h('p','sub','今日のリング'),h('p',0,pc>=1?'リングが閉じました。今日の分は完了です':'あと '+(goal-n0)+' 問でリングが閉じます'));
- const sp=h('p','stk');sp.append(h('b',0,'連続 '+stk+' 日'),h('span','note','　最高 '+bst+' 日'));rt.append(sp);
+ const NS='http://www.w3.org/2000/svg';const [stk,bst]=streakInfo();
  {const cb=campBanner();if(cb)P.home.push(cb)}
- rc.append(sv,rt);P.home.push(rc);
+ const nm=nextMedal(),nc=h('div','card nx');
+ if(nm){const hd=h('div','nxh'),im=medalImg(nm.m,nm.i,60),tx=h('div','nxt');
+  tx.append(h('p','nxe','NEXT MEDAL'),h('p','nxn',nm.m.n+'　'+TL[nm.i]),h('p','nxr','あと '+nm.rem+' '+nm.m.u));hd.append(im,tx);
+  const bar=h('div','nxb'),fl=h('i');fl.style.width=Math.max(4,Math.round(nm.pr*100))+'%';bar.append(fl);
+  nc.append(hd,bar,h('p','nxc',nm.m.c+'：'+nm.v+' / '+nm.nx))}
+ else nc.append(h('p','nxe','NEXT MEDAL'),h('p','nxn','すべての段階を、達成しました'));
+ P.home.push(nc);
+ const st=h('div','st2'),nA=h('div'),nB=h('div');
+ const tk=Object.keys(T),nb=tk.filter(k=>{const t=tstate(k);return t[0]>=2&&!t[2]}).length,nmx=tk.filter(k=>tstate(k)[0]===3).length;
+ nA.append(h('p','sl2','バッチリのテーマ'),h('p','sv2',nb+' / '+tk.length),h('p','sn2','マスター '+nmx+' 個'));
+ nB.append(h('p','sl2','連続'),h('p','sv2',stk+' 日'),h('p','sn2','最高 '+bst+' 日'));
+ st.append(nA,nB);P.home.push(st);
+
  const ds=Object.keys(S.d),acc=(a,b)=>{let o=0,t=0;ds.forEach(k=>{if(k>=a&&k<b){const r=S.d[k];o+=r.ok||0;t+=(r.ok||0)+(r.dk||0)+(r.ng||0)}});return[o,t]};
  const pm=new Date(wk()+'T00:00:00');pm.setDate(pm.getDate()-7);
  const [o1,t1]=acc(wk(),'9999'),[o2,t2]=acc(dk(pm),wk());
@@ -1370,24 +1373,24 @@ function result(){
 }
 /* ---- メダル ---- */
 const WINTER=['2026-12-25','2027-01-07'],IRR=/の過去(形|分詞)：___$/,IRR_IDS=Q.map((q,i)=>IRR.test(q[2])?i:-1).filter(i=>i>=0);
-const CP=[{id:'winter-cup',n:'WINTER CUP 2026',a:WINTER[0],b:WINTER[1],goal:10,medal:'winter-cup',pre:3,sub:'冬休みの14日のうち、10日取り組め。',rw:'達成者には、限定メダル。'}];
+const CP=[{id:'winter-cup',n:'WINTER CUP 2026',a:WINTER[0],b:WINTER[1],goal:10,medal:'winter-cup',pre:3,sub:'冬休みの14日のうち、10日以上取り組もう。'}];
 const cpDone=c=>Object.keys(S.d).filter(k=>k>=c.a&&k<=c.b&&S.d[k].done).length;
 const cpLeft=c=>Math.round((new Date(c.b+'T00:00:00')-new Date(today()+'T00:00:00'))/864e5)+1;
 const cpDays=(a,b)=>Math.round((new Date(b+'T00:00:00')-new Date(a+'T00:00:00'))/864e5);
 function cpNow(){const t=today();return CP.find(c=>t>=addDays(c.a,-c.pre)&&t<=c.b)||null}
 function campBanner(){const c=cpNow();if(!c)return null;const t=today(),el=h('div','cmp');
  const hd=h('div','cmh');hd.append(h('span','cmt',c.n));
- if(t<c.a){hd.append(h('span','cms','あと '+cpDays(t,c.a)+' 日'));el.append(hd,h('p','cmx','COMING '+c.a.slice(5).replace('-','/')+'　'+c.sub))}
+ if(t<c.a){hd.append(h('span','cms','あと '+cpDays(t,c.a)+' 日'));const lm=h('p','cmx');lm.append(h('b','cml2','限定メダル'),'　COMING '+c.a.slice(5).replace('-','/'));el.append(hd,lm,h('p','cmx',c.sub))}
  else{const d=Math.min(cpDone(c),c.goal),got=!!(S.me&&S.me[c.medal]);hd.append(h('span','cms',got?'COMPLETE':'残り '+cpLeft(c)+' 日'));
   const bar=h('div','cmb');for(let i=0;i<c.goal;i++)bar.append(h('i',i<d?'on':''));
-  el.append(hd,bar,h('p','cmx',got?'達成。':d+' / '+c.goal+' 日'))}
+  const lm=h('p','cmx');if(got)lm.textContent='達成。';else lm.append(h('b','cml2','限定メダル'),'　'+d+' / '+c.goal+' 日');el.append(hd,bar,lm)}
  return el}
 function campPop(){if(!S.seen||document.querySelector('.ov'))return;const c=cpNow();if(!c)return;const t=today();S.cp=S.cp||{};const st=S.cp[c.id]=S.cp[c.id]||{};
- let ttl,l1,l2;const got=!!(S.me&&S.me[c.medal]);
- if(!st.pre){st.pre=1;ttl=c.n;l1=t<c.a?c.a.slice(5).replace('-','/')+' 開幕。':'開幕。';l2=c.sub+c.rw}
- else if(!st.end&&!got&&t>=addDays(c.b,-2)&&c.goal-cpDone(c)>0&&c.goal-cpDone(c)<=cpLeft(c)){st.end=1;ttl=c.n;l1='残り '+cpLeft(c)+' 日。';l2='あと '+(c.goal-cpDone(c))+' 日で、限定メダル。'}
+ let ttl,l1,em;const got=!!(S.me&&S.me[c.medal]);
+ if(!st.pre){st.pre=1;ttl=c.n;l1=t<c.a?c.a.slice(5).replace('-','/')+' 開幕。':'開幕。';em='限定メダル'}
+ else if(!st.end&&!got&&t>=addDays(c.b,-2)&&c.goal-cpDone(c)>0&&c.goal-cpDone(c)<=cpLeft(c)){st.end=1;ttl=c.n;l1='残り '+cpLeft(c)+' 日。';em='限定メダルまで、あと '+(c.goal-cpDone(c))+' 日'}
  else return;
- save();const ov=h('div','ov'),sh=h('div','sheet');const tt=h('h2','cmt',ttl);sh.append(tt,h('p',0,l1),h('p',0,l2));const ok=h('button','main','OK');ok.onclick=()=>ov.remove();sh.append(ok);ov.append(sh);document.body.append(ov)}
+ save();const ov=h('div','ov'),sh=h('div','sheet');const tt=h('h2','cmt',ttl);const mb=h('div','cmm');mb.append(medalImg(MDB[c.medal],0,72),h('p','cml',em));sh.append(tt,h('p',0,l1),mb,h('p','sgl','達成方法'),h('p',0,c.sub));const ok=h('button','main','OK');ok.onclick=()=>ov.remove();sh.append(ok);ov.append(sh);document.body.append(ov)}
 
 const TIERS=['bronze','silver','gold','platinum'],TL=['ブロンズ','シルバー','ゴールド','プラチナ'];
 const mcx=()=>S.mc=S.mc||{};
@@ -1499,7 +1502,7 @@ function unitShelf(){const me=S.me||{},c=h('div','card shelf');let nb=0,nm=0;UM.
  c.append(h('p','eye','UNITS'),h('p','sub','単元メダル'),r);
  const tiles=UM.map(u=>{const ms=MDB['unit_'+u[0]+'_master'],bt=MDB['unit_'+u[0]+'_batchiri'],gm=!!me[ms.id],gb=!!me[bt.id],m=gm?ms:bt;return wallTile(m,gm||gb?0:-1,()=>medalSheet(m,0,false,null),44)});
  c.append(wallBox(tiles,7));return c}
-const VER='20261210201806';
+const VER='20261210214951';
 {try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j&&j.v&&j.v!==VER&&sessionStorage.getItem('eg1v')!==j.v){sessionStorage.setItem('eg1v',j.v);location.replace(location.pathname+'?v='+j.v)}}).catch(()=>{})}catch(e){}}
 home();flush();hDay=today();
 {let lastChk=0;document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible'||!atHome||document.querySelector('.ov'))return;
