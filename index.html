@@ -131,7 +131,7 @@ ul{padding-left:20px;margin:6px 0}
 .shelf .sgl2{font-size:13px;color:#c9d2e8;margin:0 0 10px;font-weight:600}
 .shelf .rcn{gap:14px;margin:0 0 14px;padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,.12)}
 .shelf .rc{width:86px}.shelf .rc .rn{display:block;font-size:11px;font-weight:700;color:#e8ecf6;margin-top:6px;line-height:1.25}.shelf .rc .rd{display:block;font-size:10px;color:#9aa6bd;margin-top:2px;letter-spacing:.04em}
-.nx{padding-top:12px}.nxh{display:flex;gap:14px;align-items:center}.nxt{flex:1;min-width:0}.nxe{font-size:10px;letter-spacing:.26em;color:var(--ac);font-weight:700;margin:0}.nxn{font-size:15px;font-weight:700;margin:3px 0 0}.nxr{font-size:26px;font-weight:800;margin:2px 0 0;letter-spacing:.02em}.nxb{height:8px;border-radius:4px;background:var(--line);margin:12px 0 6px;overflow:hidden}.nxb i{display:block;height:100%;background:var(--ac);border-radius:4px}.nxc{font-size:12px;color:var(--sub);margin:0}.st2{display:flex;gap:10px;margin:0 0 10px}.st2>div{flex:1;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}.st2>div.dn{border-color:var(--ok);background:var(--okb)}.sl2{font-size:11px;color:var(--sub);margin:0}.sv2{font-size:20px;font-weight:800;margin:2px 0 0}.sn2{font-size:11px;color:var(--sub);margin:0}
+.nx{padding-top:12px}.nxh{display:flex;gap:14px;align-items:center}.nxt{flex:1;min-width:0}.nxe{font-size:10px;letter-spacing:.26em;color:var(--ac);font-weight:700;margin:0}.nxn{font-size:15px;font-weight:700;margin:3px 0 0}.nxg{display:block;white-space:nowrap;color:var(--ac)}.nxr{font-size:16px;font-weight:800;margin:5px 0 0;line-height:1.4}.nxb{height:8px;border-radius:4px;background:var(--line);margin:12px 0 6px;overflow:hidden}.nxb i{display:block;height:100%;background:var(--ac);border-radius:4px}.nxc{font-size:12px;color:var(--sub);margin:0}.st2{display:flex;gap:10px;margin:0 0 10px}.st2>div{flex:1;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}.st2>div.dn{border-color:var(--ok);background:var(--okb)}.sl2{font-size:11px;color:var(--sub);margin:0}.sv2{font-size:20px;font-weight:800;margin:2px 0 0}.sn2{font-size:11px;color:var(--sub);margin:0}
 .cml2{color:var(--ac);letter-spacing:.1em}.cmm{text-align:center;margin:10px 0 4px}.sheet p.cml{font-size:21px;font-weight:800;color:var(--ac);letter-spacing:.12em;margin:8px 0 0}.sheet p.sgl{margin:12px 0 2px;color:var(--ac);font-weight:700;letter-spacing:.08em}
 </style>
 </head>
@@ -1039,6 +1039,8 @@ function setTabbar(on){let t=document.getElementById('tb');if(!on){if(t)t.remove
   const b=h('button',curTab===k?'on':'');b.setAttribute('aria-label',l);if(curTab===k)b.setAttribute('aria-current','page');
   b.innerHTML='<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ic+'</svg><span>'+l+'</span>';
   b.onclick=()=>{curTab=k;home();scrollTo(0,0)};t.append(b)})}
+const NA={streak:'連続あと{r}日',attendance:'月20日以上の月があと{r}か月',routine:'取り組む日があと{r}日',shoot:'正解があと{r}問',overtime:'延長戦にあと{r}回挑戦',workout:'特訓モードにあと{r}回挑戦',collector:'バッチリの単元があと{r}つ',master:'マスターの単元があと{r}つ',rebound:'伸びしろの単元をあと{r}つ引き上げる',revenge:'前に間違えた問題にあと{r}問正解',comeback:'マスターへの復帰があと{r}回',flawless:'連続正解の記録をあと{r}問のばす',honesty:'「わからない」をあと{r}回、正直に押す',review:'間違えた問題をあと{r}回見返す',reflection:'週末の振り返りをあと{r}回',capital:'大文字をあと{r}回、正しく入力',"long-pass":'再確認の問題にあと{r}問正解',irregular:'不規則動詞ドリルにあと{r}問正解',scouting:'「ルールと例文」をあと{r}回読む',weekly:'1週間の完走をあと{r}週'};
+function nmText(n){const t=(NA[n.m.id]||('あと{r}'+n.m.u)).replace('{r}',n.rem);return t+(/[るすむ]$/.test(t)?'と':'で')+TL[n.i]+'メダルGET!'}
 function nextMedal(){let b=null;MD.forEach(m=>{if(m.t!==4||m.off||m.id==='comeback')return;const v=mval(m.id),i=m.thr.findIndex(t=>v<t);if(i<0||(v===0&&(m.u==='か月'||m.u==='週')))return;const pv=i?m.thr[i-1]:0,nx=m.thr[i],pr=(v-pv)/(nx-pv),rem=nx-v;if(!b||pr>b.pr||(pr===b.pr&&rem<b.rem))b={m,i,v,nx,pr,rem}});return b}
 function home(){
  atHome=1;app.innerHTML='';const P={home:[],log:[],med:[],set:[]};setTabbar(true);app.className='tabs';app.append(h('h1',0,{home:'Tip-off',log:'記録',med:'メダル',set:'設定'}[curTab]));
@@ -1053,9 +1055,9 @@ function home(){
  {const cb=campBanner();if(cb)P.home.push(cb)}
  const nm=nextMedal(),nc=h('div','card nx');
  if(nm){const hd=h('div','nxh'),im=medalImg(nm.m,nm.i,60),tx=h('div','nxt');
-  tx.append(h('p','nxe','NEXT MEDAL'),h('p','nxn',nm.m.n+'　'+TL[nm.i]),h('p','nxr','あと '+nm.rem+' '+nm.m.u));hd.append(im,tx);
+  tx.append(h('p','nxe','NEXT MEDAL'),h('p','nxn',nm.m.n+'　'+TL[nm.i]),(()=>{const q=h('p','nxr'),t=nmText(nm),k=t.indexOf(TL[nm.i]+'メダル'),g=h('span','nxg',t.slice(k));q.append(t.slice(0,k),g);return q})());hd.append(im,tx);
   const bar=h('div','nxb'),fl=h('i');fl.style.width=Math.max(4,Math.round(nm.pr*100))+'%';bar.append(fl);
-  nc.append(hd,bar,h('p','nxc',nm.m.c+'：'+nm.v+' / '+nm.nx))}
+  nc.append(hd,bar)}
  else nc.append(h('p','nxe','NEXT MEDAL'),h('p','nxn','すべての段階を、達成しました'));
  P.home.push(nc);
  const st=h('div','st2'),nA=h('div'),nB=h('div');
@@ -1502,7 +1504,7 @@ function unitShelf(){const me=S.me||{},c=h('div','card shelf');let nb=0,nm=0;UM.
  c.append(h('p','eye','UNITS'),h('p','sub','単元メダル'),r);
  const tiles=UM.map(u=>{const ms=MDB['unit_'+u[0]+'_master'],bt=MDB['unit_'+u[0]+'_batchiri'],gm=!!me[ms.id],gb=!!me[bt.id],m=gm?ms:bt;return wallTile(m,gm||gb?0:-1,()=>medalSheet(m,0,false,null),44)});
  c.append(wallBox(tiles,7));return c}
-const VER='20261210220126';
+const VER='20261210232415';
 {try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j&&j.v&&j.v!==VER&&sessionStorage.getItem('eg1v')!==j.v){sessionStorage.setItem('eg1v',j.v);location.replace(location.pathname+'?v='+j.v)}}).catch(()=>{})}catch(e){}}
 home();flush();hDay=today();
 {let lastChk=0;document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible'||!atHome||document.querySelector('.ov'))return;
