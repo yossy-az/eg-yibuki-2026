@@ -133,6 +133,7 @@ ul{padding-left:20px;margin:6px 0}
 .shelf .rc{width:86px}.shelf .rc .rn{display:block;font-size:11px;font-weight:700;color:#e8ecf6;margin-top:6px;line-height:1.25}.shelf .rc .rd{display:block;font-size:10px;color:#9aa6bd;margin-top:2px;letter-spacing:.04em}
 .demo{position:fixed;top:6px;left:6px;right:6px;z-index:99999;display:flex;flex-wrap:wrap;gap:5px;align-items:center;font:11px sans-serif;background:#f59e2e;color:#1a1200;padding:6px;border-radius:8px}.demo button{border:0;border-radius:6px;padding:6px 7px;font:inherit;font-weight:700}.demo b{width:100%}
 body{padding-top:64px}
+.cml2{color:var(--ac);letter-spacing:.1em}.cmm{text-align:center;margin:10px 0 4px}.sheet p.cml{font-size:21px;font-weight:800;color:var(--ac);letter-spacing:.12em;margin:8px 0 0}.sheet p.sgl{margin:12px 0 2px;color:var(--ac);font-weight:700;letter-spacing:.08em}
 </style>
 </head>
 <body>
@@ -1374,24 +1375,24 @@ function result(){
 }
 /* ---- メダル ---- */
 const WINTER=['2026-12-25','2027-01-07'],IRR=/の過去(形|分詞)：___$/,IRR_IDS=Q.map((q,i)=>IRR.test(q[2])?i:-1).filter(i=>i>=0);
-const CP=[{id:'winter-cup',n:'WINTER CUP 2026',a:WINTER[0],b:WINTER[1],goal:10,medal:'winter-cup',pre:3,sub:'冬休みの14日のうち、10日取り組め。',rw:'達成者には、限定メダル。'}];
+const CP=[{id:'winter-cup',n:'WINTER CUP 2026',a:WINTER[0],b:WINTER[1],goal:10,medal:'winter-cup',pre:3,sub:'冬休みの14日のうち、10日以上取り組もう。'}];
 const cpDone=c=>Object.keys(S.d).filter(k=>k>=c.a&&k<=c.b&&S.d[k].done).length;
 const cpLeft=c=>Math.round((new Date(c.b+'T00:00:00')-new Date(today()+'T00:00:00'))/864e5)+1;
 const cpDays=(a,b)=>Math.round((new Date(b+'T00:00:00')-new Date(a+'T00:00:00'))/864e5);
 function cpNow(){const t=today();return CP.find(c=>t>=addDays(c.a,-c.pre)&&t<=c.b)||null}
 function campBanner(){const c=cpNow();if(!c)return null;const t=today(),el=h('div','cmp');
  const hd=h('div','cmh');hd.append(h('span','cmt',c.n));
- if(t<c.a){hd.append(h('span','cms','あと '+cpDays(t,c.a)+' 日'));el.append(hd,h('p','cmx','COMING '+c.a.slice(5).replace('-','/')+'　'+c.sub))}
+ if(t<c.a){hd.append(h('span','cms','あと '+cpDays(t,c.a)+' 日'));const lm=h('p','cmx');lm.append(h('b','cml2','限定メダル'),'　COMING '+c.a.slice(5).replace('-','/'));el.append(hd,lm,h('p','cmx',c.sub))}
  else{const d=Math.min(cpDone(c),c.goal),got=!!(S.me&&S.me[c.medal]);hd.append(h('span','cms',got?'COMPLETE':'残り '+cpLeft(c)+' 日'));
   const bar=h('div','cmb');for(let i=0;i<c.goal;i++)bar.append(h('i',i<d?'on':''));
-  el.append(hd,bar,h('p','cmx',got?'達成。':d+' / '+c.goal+' 日'))}
+  const lm=h('p','cmx');if(got)lm.textContent='達成。';else lm.append(h('b','cml2','限定メダル'),'　'+d+' / '+c.goal+' 日');el.append(hd,bar,lm)}
  return el}
 function campPop(){if(!S.seen||document.querySelector('.ov'))return;const c=cpNow();if(!c)return;const t=today();S.cp=S.cp||{};const st=S.cp[c.id]=S.cp[c.id]||{};
- let ttl,l1,l2;const got=!!(S.me&&S.me[c.medal]);
- if(!st.pre){st.pre=1;ttl=c.n;l1=t<c.a?c.a.slice(5).replace('-','/')+' 開幕。':'開幕。';l2=c.sub+c.rw}
- else if(!st.end&&!got&&t>=addDays(c.b,-2)&&c.goal-cpDone(c)>0&&c.goal-cpDone(c)<=cpLeft(c)){st.end=1;ttl=c.n;l1='残り '+cpLeft(c)+' 日。';l2='あと '+(c.goal-cpDone(c))+' 日で、限定メダル。'}
+ let ttl,l1,em;const got=!!(S.me&&S.me[c.medal]);
+ if(!st.pre){st.pre=1;ttl=c.n;l1=t<c.a?c.a.slice(5).replace('-','/')+' 開幕。':'開幕。';em='限定メダル'}
+ else if(!st.end&&!got&&t>=addDays(c.b,-2)&&c.goal-cpDone(c)>0&&c.goal-cpDone(c)<=cpLeft(c)){st.end=1;ttl=c.n;l1='残り '+cpLeft(c)+' 日。';em='限定メダルまで、あと '+(c.goal-cpDone(c))+' 日'}
  else return;
- save();const ov=h('div','ov'),sh=h('div','sheet');const tt=h('h2','cmt',ttl);sh.append(tt,h('p',0,l1),h('p',0,l2));const ok=h('button','main','OK');ok.onclick=()=>ov.remove();sh.append(ok);ov.append(sh);document.body.append(ov)}
+ save();const ov=h('div','ov'),sh=h('div','sheet');const tt=h('h2','cmt',ttl);const mb=h('div','cmm');mb.append(medalImg(MDB[c.medal],0,72),h('p','cml',em));sh.append(tt,h('p',0,l1),mb,h('p','sgl','達成方法'),h('p',0,c.sub));const ok=h('button','main','OK');ok.onclick=()=>ov.remove();sh.append(ok);ov.append(sh);document.body.append(ov)}
 
 const TIERS=['bronze','silver','gold','platinum'],TL=['ブロンズ','シルバー','ゴールド','プラチナ'];
 const mcx=()=>S.mc=S.mc||{};
