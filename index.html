@@ -1060,7 +1060,7 @@ function home(){
  P.home.push(nc);
  const st=h('div','st2'),nA=h('div'),nB=h('div');
  const tk=Object.keys(T),nb=tk.filter(k=>{const t=tstate(k);return t[0]>=2&&!t[2]}).length,nmx=tk.filter(k=>tstate(k)[0]===3).length;
- nA.append(h('p','sl2','バッチリのテーマ'),h('p','sv2',nb+' / '+tk.length),h('p','sn2','マスター '+nmx+' 個'));
+ nA.append(h('p','sl2','バッチリの単元'),h('p','sv2',nb+' / '+tk.length),h('p','sn2','マスター '+nmx+' 個'));
  nB.append(h('p','sl2','連続'),h('p','sv2',stk+' 日'),h('p','sn2','最高 '+bst+' 日'));
  st.append(nA,nB);P.home.push(st);
 
@@ -1069,7 +1069,7 @@ function home(){
  const [o1,t1]=acc(wk(),'9999'),[o2,t2]=acc(dk(pm),wk());
  const mastered=Object.keys(S.t).filter(k=>S.t[k].mc>0&&T[k]);
  const hls=[];
- if(mastered.length)hls.push('これまでに '+mastered.length+' 個のテーマを克服しました。');
+ if(mastered.length)hls.push('これまでに '+mastered.length+' 個の単元を克服しました。');
  if(wd)hls.push('今週は '+wd+' 日、取り組めました。');
  if(t1>=8&&t2>=8){const d=Math.round(100*o1/t1)-Math.round(100*o2/t2);hls.push(d>0?'正解率が先週より +'+d+'% 上がりました。':'今週の正解率は '+Math.round(100*o1/t1)+'%。')}
  else if(t1>=8)hls.push('今週の正解率は '+Math.round(100*o1/t1)+'%。');
@@ -1079,8 +1079,8 @@ function home(){
  const hc=h('div','card');hc.append(h('p','sub','ハイライト'));hls.forEach(x=>hc.append(h('p','hl',x)));P.log.push(hc);P.home.push(h('p','hl',hls[0]));
 
  {const ids=Object.keys(T).sort((a,b)=>(U[a]||0)-(U[b]||0)),nm=k=>T[k][0].split(/[（(]/)[0],LB=0;
-  const mc2=h('div','card');mc2.append(h('p','sub','テーママップ（教科書の順）'));
-  const grid=h('div','tmap'),info=h('p','note','マスをタップすると、そのテーマの特訓ができます。'),tb=h('button','ghost','');tb.style.cssText='width:100%;margin-top:8px;display:none';
+  const mc2=h('div','card');mc2.append(h('p','sub','単元マップ（教科書の順）'));
+  const grid=h('div','tmap'),info=h('p','note','マスをタップすると、その単元の特訓ができます。'),tb=h('button','ghost','');tb.style.cssText='width:100%;margin-top:8px;display:none';
   ids.forEach(k=>{const c=h('button','tc '+tcl(k),SH[k]||nm(k));c.setAttribute('aria-label',nm(k)+'：'+tlbl(k));c.onclick=()=>{info.textContent=T[k][0]+'（'+T[k][1]+'）：'+tlbl(k);tb.textContent='「'+nm(k)+'」を特訓する（10問）';tb.style.display='block';tb.onclick=()=>start(false,k)};grid.append(c)});
   const lg=h('p','lg');[['s3','マスター'],['s2','バッチリ'],['s2 sp','仮'],['s1','伸びしろ'],['s0','これから']].forEach(([c,t])=>{const d=h('i','dot '+c);lg.append(d,document.createTextNode(t+'　'))});
   const g2=ids.filter(k=>tstate(k)[0]===1).sort((a,b)=>tstate(a)[1]-tstate(b)[1]).slice(0,2);
@@ -1109,10 +1109,10 @@ function home(){
  cm.append(cap);P.home.push(cm);
  const wkd2=isWE()&&!dnToday;const go=h('button','main',dnToday?'延長戦に挑む  ★':wkd2?'週末の振り返りをはじめる':'今日の10問をはじめる');go.onclick=()=>wkd2?start(false,null,true):start(!!dnToday);
  P.home.push(go);
- if(dnToday){const tb=h('button','ghost','テーマを選んで特訓する');tb.style.cssText='width:100%;margin-top:10px';tb.onclick=()=>choose(true);P.home.push(tb)}
+ if(dnToday){const tb=h('button','ghost','単元を選んで特訓する');tb.style.cssText='width:100%;margin-top:10px';tb.onclick=()=>choose(true);P.home.push(tb)}
  const rv=Object.keys(S.t).filter(k=>S.t[k].rev);
  const r=h('div','card');
- const rl=h('button','ghost','もういちど '+rv.length+' テーマ  ›');rl.style.cssText='width:100%;margin-top:10px';rl.onclick=()=>{curTab='log';home();scrollTo(0,0)};
+ const rl=h('button','ghost','もういちど '+rv.length+' 単元  ›');rl.style.cssText='width:100%;margin-top:10px';rl.onclick=()=>{curTab='log';home();scrollTo(0,0)};
  r.append(h('p','sub','もういちどリスト'));
  if(rv.length){const u=h('ul');rv.forEach(k=>u.append(h('li',0,T[k][0]+'（あと'+(3-S.t[k].s)+'回で克服）')));r.append(u)}
  else r.append(h('p',0,'今はありません。「わからない」や間違いがあると、ここに入ります。'));
@@ -1121,12 +1121,12 @@ function home(){
  const mk=Object.keys(S.t).filter(k=>S.t[k].mc>0&&T[k]),tot=Object.keys(T).length;
  const mc=h('div','card');mc.append(h('p','sub','できるようになったこと'));
  const bar=h('div','bar');const bi=h('i');bi.style.width=Math.round(100*mk.length/tot)+'%';bar.append(bi);
- mc.append(h('p',0,'克服したテーマ：'+mk.length+' / '+tot),bar);
+ mc.append(h('p',0,'克服した単元：'+mk.length+' / '+tot),bar);
  if(mk.length){const u=h('ul');mk.forEach(k=>u.append(h('li',0,'✓ '+T[k][0]+(S.t[k].mc>1?'（'+S.t[k].mc+'回）':''))));mc.append(u)}
  else mc.append(h('p','note','間違えた問題を、別の日に3回正解できると、ここに追加されます。'));
  P.log.push(mc);
 
- const gc=h('div','card');gc.append(h('p','sub','克服したテーマの推移'));
+ const gc=h('div','card');gc.append(h('p','sub','克服した単元の推移'));
  const mds=[];Object.keys(S.t).forEach(k=>(S.t[k].md||[]).forEach(d=>mds.push(d)));
  const W=8,cum=[];for(let i=0;i<W;i++){const e=addDays(addDays(wk(),-7*(W-1-i)),6);cum.push(mds.filter(d=>d<=e).length)}
  {const mx=Math.max(4,cum[W-1]),sv2=document.createElementNS(NS,'svg');sv2.setAttribute('viewBox','0 0 320 90');sv2.style.cssText='width:100%;display:block';
@@ -1148,7 +1148,7 @@ function home(){
     const c=h('span','cd'+(r&&r.done?' on':rs[k]?' rest':'')+(k===today()?' t':'')+(k>today()?' f':''),String(d));if(r&&r.star)c.append(h('sup',0,'★'));g.append(c)}
    body.append(hd,g,h('p','note',M+'月は '+nd+' 日、取り組みました。　緑＝取り組んだ日　点線＝お休み　★＝延長戦'))};
   draw();hmc.append(h('p','sub','取り組んだ日'),body);P.log.push(hmc)}
- const g=h('div','card');g.append(h('p','sub','出題テーマ'));
+ const g=h('div','card');g.append(h('p','sub','出題単元'));
  const seg=h('div','seg');
  [[true,'おまかせ'],[false,'自分で選ぶ']].forEach(([v,l])=>{const b=h('button',S.auto===v?'on':'',l);b.onclick=()=>{S.auto=v;save();home()};seg.append(b)});
  g.append(seg);
@@ -1166,7 +1166,7 @@ function home(){
     b.setAttribute('aria-pressed',on);
     b.onclick=()=>{const i=S.sel.indexOf(k);if(i>=0){if(S.sel.length>1)S.sel.splice(i,1)}else S.sel.push(k);save();home()};gr.append(b)});
    g.append(gr)});
-  g.append(h('p','note','選んだテーマを中心に出題します。間違えたところは自動で混ざります。'))}
+  g.append(h('p','note','選んだ単元を中心に出題します。間違えたところは自動で混ざります。'))}
  P.set.push(g);
  if(/[?&]dev=1/.test(location.search)){const dv=h('div','card');dv.append(h('p','sub','テスト用（保護者向け）'));const db=h('button','ghost','状態を作る：マスター／バッチリ／仮／伸びしろ／降格');
   db.onclick=()=>{const K=Object.keys(T),t=today();S.d[t]=S.d[t]||{q:0,done:0};const mk=(i,o)=>{S.t[K[i]]=Object.assign({h:'oooooooo',n:12,c:11,dd:4,ls:addDays(t,-8)},o)};
@@ -1183,10 +1183,10 @@ function home(){
 function choose(direct){
  const ov=h('div','ov'),sh=h('div','sheet');document.body.append(ov);ov.append(sh);
  const close=()=>ov.remove();ov.onclick=e=>{if(e.target===ov)close()};
- const menu=()=>{sh.innerHTML='';sh.append(h('h2',0,'続けて、どうする？'),h('p',0,'延長戦は、いろいろなテーマから10問。特訓は、選んだテーマだけ10問です。'));
-  const a=h('button','main','延長戦に挑む  ★'),b=h('button','ghost','テーマを選んで特訓する');b.style.cssText='width:100%;margin-top:8px';
+ const menu=()=>{sh.innerHTML='';sh.append(h('h2',0,'続けて、どうする？'),h('p',0,'延長戦は、いろいろな単元から10問。特訓は、選んだ単元だけ10問です。'));
+  const a=h('button','main','延長戦に挑む  ★'),b=h('button','ghost','単元を選んで特訓する');b.style.cssText='width:100%;margin-top:8px';
   a.onclick=()=>{close();start(true)};b.onclick=pickTheme;sh.append(a,b)};
- const pickTheme=()=>{sh.innerHTML='';sh.append(h('h2',0,'どのテーマを特訓する？'));
+ const pickTheme=()=>{sh.innerHTML='';sh.append(h('h2',0,'どの単元を特訓する？'));
   const ids=Object.keys(T).sort((x,y)=>(U[x]||0)-(U[y]||0)),LB=0;
   const grid=h('div','tmap'),info=h('p','note','マスをタップして選びます。'),go=h('button','main','特訓をはじめる（10問）');go.disabled=true;let sel=null;
   ids.forEach(k=>{const c=h('button','tc '+tcl(k),SH[k]||T[k][0]);c.onclick=()=>{sel=k;go.disabled=false;grid.querySelectorAll('.tc').forEach(x=>x.classList.remove('pk'));c.classList.add('pk');info.textContent=T[k][0]+'（'+T[k][1]+'）：'+tlbl(k)};grid.append(c)});
@@ -1357,11 +1357,11 @@ function result(){
  const c=h('div','card');
  c.append(h('p','sub','正解'),h('p','big',ok+' / '+sess.qs.length));
  if(dkn)c.append(h('p',0,'「わからない」と言えた問題：'+dkn+'問'));
- if(sess.newB&&sess.newB.length)c.append(h('p',0,'新しくバッチリになったテーマ：'+sess.newB.join('、')));
- if(sess.nm&&sess.nm.length)c.append(h('p',0,'マスターになったテーマ：'+sess.nm.join('、')));
+ if(sess.newB&&sess.newB.length)c.append(h('p',0,'新しくバッチリになった単元：'+sess.newB.join('、')));
+ if(sess.nm&&sess.nm.length)c.append(h('p',0,'マスターになった単元：'+sess.nm.join('、')));
  if(sess.dem&&sess.dem.length)c.append(h('p','note','もう一度たしかめよう：'+sess.dem.join('、')));
- if(sess.mast.length){c.append(h('p',0,'克服したテーマ：'));const u=h('ul');sess.mast.forEach(x=>u.append(h('li',0,x)));c.append(u)}
- if(sess.tr)c.append(h('p',0,'テーマ：'+T[sess.tr][0]),h('p','note','特訓では、ポイントは入りません。克服ボーナスは入ります。'));
+ if(sess.mast.length){c.append(h('p',0,'克服した単元：'));const u=h('ul');sess.mast.forEach(x=>u.append(h('li',0,x)));c.append(u)}
+ if(sess.tr)c.append(h('p',0,'単元：'+T[sess.tr][0]),h('p','note','特訓では、ポイントは入りません。克服ボーナスは入ります。'));
  else if(sess.ext)c.append(h('p',0,sess.sb?'★が5個そろいました！ +100 pt':sess.newStar?'★ を獲得：'+((S.stars%5)||5)+' / 5':'今日の★は獲得済みです'));
  else{const wn=Object.keys(S.d).filter(k=>k>=wk()&&k<addDays(wk(),7)&&S.d[k].done).length;c.append(h('p',0,sess.comp?'今週のスタンプがコンプしました！':'今週のスタンプ：'+Math.min(wn,5)+' / 5'))}
  c.append(h('p','sub','今日のポイント：+'+sess.earn+' pt（今月の合計 '+mon().t.toLocaleString()+' pt）'));
@@ -1401,11 +1401,11 @@ const MD=[
 {id:'shoot',n:'シュート',g:'量',t:4,thr:[100,300,1000,3000],u:'問',c:'正解数の合計',d:'正解した問題の合計。',w:['100問正解。シュート練習の成果！','300問。決定力がついてきた','1000問。エースの数字','3000問。伝説級の積み重ね']},
 {id:'overtime',n:'OT',g:'量',t:4,thr:[5,20,50,100],u:'回',c:'延長戦に挑んだ回数',d:'延長戦に挑んだ回数。',w:['延長戦に挑戦、いい根性！','20回。粘り強さが武器だね','50回。延長戦の常連','100回。勝負強さはチーム一']},
 {id:'workout',n:'特訓',g:'量',t:4,thr:[5,20,50,100],u:'回',c:'特訓モードの回数',d:'特訓モードで練習した回数。',w:['特訓スタート。伸びしろに向かおう','20回。努力が形になってきた','50回。基礎が身についてきた','100回。練習量は誰にも負けない']},
-{id:'collector',n:'コレクター',g:'質',t:4,thr:[5,15,30,39],u:'テーマ',c:'バッチリにしたテーマ数（全39）',d:'バッチリにしたテーマの数。',w:['5テーマ。もう形になってきた','15テーマ。コレクション順調','30テーマ。あとひといき','39テーマ。全部そろった！']},
-{id:'master',n:'マスター',g:'質',t:4,thr:[3,10,20,39],u:'テーマ',c:'マスターにしたテーマ数（全39）',d:'マスターにしたテーマの数。',w:['最初のマスター。自信にしよう','10テーマ。もう頼れる存在','20テーマ。半分以上がマスター','全テーマ、マスター。完全制覇！']},
-{id:'rebound',n:'リバウンド',g:'質',t:4,thr:[3,10,20,30],u:'テーマ',c:'伸びしろのテーマを、バッチリ以上に引き上げた数',d:'伸びしろだったテーマを、バッチリ以上に引き上げた数。',w:['苦手が得意に変わりはじめた','10テーマ。ねばり勝ち','20テーマ。リバウンド王','30テーマ。苦手がほとんどなくなったね']},
+{id:'collector',n:'コレクター',g:'質',t:4,thr:[5,15,30,39],u:'単元',c:'バッチリにした単元数（全39）',d:'バッチリにした単元の数。',w:['5単元。もう形になってきた','15単元。コレクション順調','30単元。あとひといき','39単元。全部そろった！']},
+{id:'master',n:'マスター',g:'質',t:4,thr:[3,10,20,39],u:'単元',c:'マスターにした単元数（全39）',d:'マスターにした単元の数。',w:['最初のマスター。自信にしよう','10単元。もう頼れる存在','20単元。半分以上がマスター','全単元、マスター。完全制覇！']},
+{id:'rebound',n:'リバウンド',g:'質',t:4,thr:[3,10,20,30],u:'単元',c:'伸びしろの単元を、バッチリ以上に引き上げた数',d:'伸びしろだった単元を、バッチリ以上に引き上げた数。',w:['苦手が得意に変わりはじめた','10単元。ねばり勝ち','20単元。リバウンド王','30単元。苦手がほとんどなくなったね']},
 {id:'revenge',n:'リベンジ',g:'質',t:4,thr:[10,50,150,300],u:'問',c:'以前に間違えた問題を、あとで正解した数',d:'以前に間違えた問題を、あとで正解した数。',w:['リベンジ成功。10問！','50問。間違いが力になった','150問。もう同じミスはしない','300問。リベンジの達人']},
-{id:'comeback',n:'カムバック',g:'質',t:4,thr:[1,3,5,10],u:'回',c:'降格したテーマを、またマスターに戻した回数',d:'降格したテーマを、またマスターに戻した回数。',w:['もう一度、マスターに戻れた','3回。立ち直りが早い','5回。何度でも戻ってくる','10回。不屈のカムバック']},
+{id:'comeback',n:'カムバック',g:'質',t:4,thr:[1,3,5,10],u:'回',c:'降格した単元を、またマスターに戻した回数',d:'降格した単元を、またマスターに戻した回数。',w:['もう一度、マスターに戻れた','3回。立ち直りが早い','5回。何度でも戻ってくる','10回。不屈のカムバック']},
 {id:'flawless',n:'ノーミス',g:'質',t:4,thr:[10,20,30,50],u:'問',c:'連続正解の最高記録',d:'ミスなしで正解を続けた最高記録。',w:['10問連続正解。ノーミス！','20問連続。集中力がすごい','30問連続。ほぼ完ぺき','50問連続。伝説の記録']},
 {id:'honesty',n:'正直',g:'姿勢',t:4,thr:[10,30,100,300],u:'回',c:'「わからない」を正直に押した回数',d:'「わからない」を正直に押した回数。わからないと言えるのは、力がつく一歩。',w:['わからないと言えた。それが成長','30回。自分をよく知っているね','100回。正直さが力になる','300回。本物の学び上手']},
 {id:'review',n:'見直し',g:'姿勢',t:4,thr:[10,30,100,300],u:'回',c:'間違えた問題を見返した回数',d:'間違えた問題を見返した回数。',w:['見直しの習慣がついてきた','30回。見直しが得意になった','100回。復習の達人','300回。見直しのプロ']},
@@ -1418,8 +1418,8 @@ const MD=[
 {id:'steal',n:'スティール',g:'特別',t:1,c:'前の日に間違えた問題を、翌日に正解したとき',d:'前の日に間違えた問題を、翌日に正解した。',w:'昨日のミスを、きょう取り返した！',hid:1,chk:()=>mcx().sl},
 {id:'bench_return',n:'ベンチ復帰',g:'特別',t:1,c:'お休み宣言のあと、また戻ってきたとき',d:'お休みのあと、また戻ってきた。',w:'おかえり。またコートに立とう',hid:1,chk:()=>{const d=S.d[today()];return d&&d.done&&Object.keys(S.rest||{}).some(k=>k<today())}},
 {id:'new_year',n:'元日',g:'特別',t:1,c:'1月1日に取り組んだとき',d:'1月1日に取り組んだ。',w:'元日から1本目。いいスタート！',hid:1,chk:()=>{const d=S.d[today()];return today().slice(5)==='01-01'&&d&&(d.done||d.x||d.tr)}},
-{id:'all_themes',n:'全テーマ初挑戦',g:'特別',t:1,c:'39テーマすべてに、一度は挑戦したとき',d:'39テーマすべてに、一度は挑戦した。',w:'全テーマ初挑戦。ここからが本番',chk:()=>Object.keys(T).every(k=>S.t[k]&&S.t[k].n>0)},
-{id:'complete',n:'コンプリート',g:'特別',t:1,c:'39テーマすべてをマスターにしたとき',d:'39テーマすべてをマスターにした。',w:'全テーマ、マスター。やりきった！',chk:()=>Object.keys(T).every(k=>S.t[k]&&S.t[k].mx)},
+{id:'all_themes',n:'全単元初挑戦',g:'特別',t:1,c:'39単元すべてに、一度は挑戦したとき',d:'39単元すべてに、一度は挑戦した。',w:'全単元初挑戦。ここからが本番',chk:()=>Object.keys(T).every(k=>S.t[k]&&S.t[k].n>0)},
+{id:'complete',n:'コンプリート',g:'特別',t:1,c:'39単元すべてをマスターにしたとき',d:'39単元すべてをマスターにした。',w:'全単元、マスター。やりきった！',chk:()=>Object.keys(T).every(k=>S.t[k]&&S.t[k].mx)},
 
 {id:'capital',n:'キャピタル',g:'質',t:4,thr:[10,50,150,400],u:'回',c:'大文字が必要な語を、正しく大文字で打った回数',d:'大文字が必要な語（文頭・I・固有名詞）を、正しく大文字で打った回数。',w:['シフトを押す習慣が、身についてきた', 'シフトを押す習慣が、身についてきた', 'シフトを押す習慣が、身についてきた', 'シフトを押す習慣が、身についてきた']},
 {id:'long-pass',n:'ロングパス',g:'質',t:4,thr:[5,20,50,100],u:'問',c:'1週間以上あいた問題（再確認）に正解した回数',d:'1週間以上あいた「再確認」の問題に、正解した回数。',w:['時間をおいても、ちゃんと覚えていた', '時間をおいても、ちゃんと覚えていた', '時間をおいても、ちゃんと覚えていた', '時間をおいても、ちゃんと覚えていた']},
@@ -1502,7 +1502,7 @@ function unitShelf(){const me=S.me||{},c=h('div','card shelf');let nb=0,nm=0;UM.
  c.append(h('p','eye','UNITS'),h('p','sub','単元メダル'),r);
  const tiles=UM.map(u=>{const ms=MDB['unit_'+u[0]+'_master'],bt=MDB['unit_'+u[0]+'_batchiri'],gm=!!me[ms.id],gb=!!me[bt.id],m=gm?ms:bt;return wallTile(m,gm||gb?0:-1,()=>medalSheet(m,0,false,null),44)});
  c.append(wallBox(tiles,7));return c}
-const VER='20261210214951';
+const VER='20261210220126';
 {try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j&&j.v&&j.v!==VER&&sessionStorage.getItem('eg1v')!==j.v){sessionStorage.setItem('eg1v',j.v);location.replace(location.pathname+'?v='+j.v)}}).catch(()=>{})}catch(e){}}
 home();flush();hDay=today();
 {let lastChk=0;document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible'||!atHome||document.querySelector('.ov'))return;
