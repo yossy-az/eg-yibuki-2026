@@ -1388,7 +1388,7 @@ const MD=[
 {id:'weekly',n:'ウィークリー',g:'続ける',t:4,thr:[1,4,12,26],u:'週',c:'平日の学習と週末の振り返りを、1週間で完走した週の数',d:'平日5日の学習と、週末の振り返りを、1週間で完走した週の数。お休み宣言の日も数えます。',w:['1週間、フルコートで戦い抜いた', '1週間、フルコートで戦い抜いた', '1週間、フルコートで戦い抜いた', '1週間、フルコートで戦い抜いた']},
 {id:'verb-forms-complete',n:'三段活用コンプリート',g:'特別',t:1,c:'24動詞の過去形・過去分詞を、すべて一度は正解',d:'不規則動詞ドリルの24動詞（過去形・過去分詞）を、すべて一度は正解した。',w:'三段活用、完全制覇',chk:()=>{const v=mcx().vf||{};return IRR_IDS.length>0&&IRR_IDS.every(i=>v[i])}},
 {id:'winter-cup',n:'ウィンターカップ',g:'特別',t:1,xh:1,c:'冬休み期間（'+WINTER[0].slice(5).replace('-','/')+'〜'+WINTER[1].slice(5).replace('-','/')+'）に、10日以上取り組む',d:'冬休み期間に、10日以上取り組んだ。',w:'冬の大会、最後まで走りきった',vis:()=>today()>=WINTER[0]&&today()<=addDays(WINTER[1],14),chk:()=>Object.keys(S.d).filter(k=>k>=WINTER[0]&&k<=WINTER[1]&&S.d[k].done).length>=10},
-{id:'morning-practice',n:'朝練',g:'特別',t:1,hid:1,c:'朝（5〜8時）に取り組む',d:'朝の時間に、取り組んだ。',w:'朝から1本、いいスタート',chk:x=>{if(!x.sess||!x.sess.t0)return false;const hh=new Date(x.sess.t0).getHours();return hh>=5&&hh<8}},
+{id:'morning-practice',n:'朝練',g:'特別',t:1,hid:1,c:'朝（5〜9時）に取り組む',d:'朝の時間に、取り組んだ。',w:'朝から1本、いいスタート',chk:x=>{if(!x.sess||!x.sess.t0)return false;const hh=new Date(x.sess.t0).getHours();return hh>=5&&hh<9}},
 {id:'hall_of_fame',n:'殿堂入り',g:'特別',t:1,c:'すべてのメダルを集めたとき',d:'すべてのメダルを集めた。',w:'殿堂入り。きみが、いちばんの選手だ',hof:1},
 {id:'above_average',n:'平均点超え',g:'保護者が授与',t:1,p:1,off:1,c:'定期テストで平均点を超えたとき',d:'定期テストで平均点を超えた。',w:'平均点超え。努力が数字になった'},
 {id:'personal_best',n:'自己ベスト',g:'保護者が授与',t:1,p:1,off:1,c:'定期テストで自己ベストを更新したとき',d:'定期テストで自己ベストを更新した。',w:'自己ベスト更新。伸びてるよ'},
@@ -1463,7 +1463,7 @@ function unitShelf(){const me=S.me||{},c=h('div','card shelf');let n=0;UM.forEac
  c.append(h('p','sub','単元メダル'),h('p','big',n+' / '+UM.length*2));
  const tiles=UM.map(u=>{const ms=MDB['unit_'+u[0]+'_master'],bt=MDB['unit_'+u[0]+'_batchiri'],gm=!!me[ms.id],gb=!!me[bt.id],m=gm?ms:bt;return wallTile(m,gm||gb?0:-1,()=>medalSheet(m,0,false,null),44)});
  c.append(wallBox(tiles,7));return c}
-const VER='20261209231827';
+const VER='20261210114929';
 {try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j&&j.v&&j.v!==VER&&sessionStorage.getItem('eg1v')!==j.v){sessionStorage.setItem('eg1v',j.v);location.replace(location.pathname+'?v='+j.v)}}).catch(()=>{})}catch(e){}}
 home();flush();
 {const sp=document.getElementById('splash');let to;const go=()=>{clearTimeout(to);sp.classList.add('out');setTimeout(()=>sp.remove(),600)};sp.onclick=go;to=setTimeout(go,3200)}
