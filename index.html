@@ -133,7 +133,7 @@ ul{padding-left:20px;margin:6px 0}
 .shelf .rc{width:86px}.shelf .rc .rn{display:block;font-size:11px;font-weight:700;color:#e8ecf6;margin-top:6px;line-height:1.25}.shelf .rc .rd{display:block;font-size:10px;color:#9aa6bd;margin-top:2px;letter-spacing:.04em}
 .nx{padding-top:12px}.nxh{display:flex;gap:14px;align-items:center}.nxt{flex:1;min-width:0}.nxe{font-size:10px;letter-spacing:.26em;color:var(--ac);font-weight:700;margin:0}.nxn{font-size:15px;font-weight:700;margin:3px 0 0}.nxg{display:block;white-space:nowrap;color:var(--ac)}.nxr{font-size:16px;font-weight:800;margin:5px 0 0;line-height:1.4}.nxb{height:8px;border-radius:4px;background:var(--line);margin:12px 0 6px;overflow:hidden}.nxb i{display:block;height:100%;background:var(--ac);border-radius:4px}.nxc{font-size:12px;color:var(--sub);margin:0}.st2{display:flex;gap:10px;margin:0 0 10px}.st2>div{flex:1;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}.st2>div.dn{border-color:var(--ok);background:var(--okb)}.sl2{font-size:11px;color:var(--sub);margin:0}.sv2{font-size:20px;font-weight:800;margin:2px 0 0}.sn2{font-size:11px;color:var(--sub);margin:0}
 .cml2{color:var(--ac);letter-spacing:.1em}.cmm{text-align:center;margin:10px 0 4px}.sheet p.cml{font-size:21px;font-weight:800;color:var(--ac);letter-spacing:.12em;margin:8px 0 0}.sheet p.sgl{margin:12px 0 2px;color:var(--ac);font-weight:700;letter-spacing:.08em}
-.wrow{display:flex;gap:8px;margin-top:10px}.wrow .ghost{flex:1;margin:0;width:auto;padding-left:6px;padding-right:6px}</style>
+.wrow{display:flex;gap:8px;margin-top:10px}.wrow .ghost{flex:1;margin:0;width:auto;padding-left:6px;padding-right:6px}.uchips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}.uch{min-width:68px;padding:9px 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);font-size:14px;font-weight:600}.uch.on{background:var(--ac);color:#fff;border-color:var(--ac)}</style>
 </head>
 <body>
 <div id="splash" role="img" aria-label="Tip-off"><img src="tipoff-title-v4.jpg" alt=""><div class="sg"></div><p class="tp">TAP TO START</p></div>
@@ -995,7 +995,7 @@ Q.forEach(q=>{if(q[1]==='w'||q[1]==='t'||q[1]==='c'){String(q[3]).replace(/[.?!,
  })}
 const SK='eg1';let S;
 try{S=JSON.parse(localStorage.getItem(SK))}catch(e){}
-S=S||{};S.d=S.d||{};S.t=S.t||{};S.m=S.m||{};S.w=S.w||{};S.sel=S.sel||Object.keys(T);if(S.auto===undefined)S.auto=true;Object.keys(S.t).forEach(k=>{if(!T[k])delete S.t[k]});if(S.v!==3){S.sel=Object.keys(T);S.v=3}Object.keys(S.t).forEach(k=>{const x=S.t[k];if(x.ms===undefined&&x.mc>0){x.ms=1;x.mx=1}});S.sel=S.sel.filter(k=>T[k]);if(!S.sel.length)S.sel=Object.keys(T);
+S=S||{};S.d=S.d||{};S.t=S.t||{};S.m=S.m||{};S.w=S.w||{};S.sel=S.sel||Object.keys(T);if(S.auto===undefined)S.auto=true;if(S.auto===false&&!S.su){S.auto=true;S.sel=Object.keys(T)}Object.keys(S.t).forEach(k=>{if(!T[k])delete S.t[k]});if(S.v!==3){S.sel=Object.keys(T);S.v=3}Object.keys(S.t).forEach(k=>{const x=S.t[k];if(x.ms===undefined&&x.mc>0){x.ms=1;x.mx=1}});S.sel=S.sel.filter(k=>T[k]);if(!S.sel.length)S.sel=Object.keys(T);
 const save=()=>{try{localStorage.setItem(SK,JSON.stringify(S))}catch(e){}};
 const SYNC={u:'https://script.google.com/macros/s/AKfycbz71KO8YyiHU-PNM9xgq-9F03hInR2mvk8r37MgJ6z5xq_LNRBlCSpWg3QPx-saCrbDwg/exec',k:'hVyixpYb-56H'};
 function ev(y,x){S.q=S.q||[];const n=new Date();x=x||{};
@@ -1305,6 +1305,8 @@ function wResult(){
   if(l.kind!=='ok'&&l.mine)p.append(h('p','note','あなた：'+l.mine));p.append(h('p','note','模範：'+wmod(q)));lc.append(p)});
  app.append(lc);
  const again=h('button','main','もう5問、挑戦する');again.onclick=()=>wStart(ws.lv);const hm=h('button','ghost','ホームへ');hm.style.cssText='width:100%;margin-top:8px';hm.onclick=()=>{curTab='home';home();scrollTo(0,0)};app.append(again,hm);if(nm.length)setTimeout(()=>medalPop(popList(nm)),400)}
+function unitsOf(k){let g='';const o=[];T[k][1].split('・').forEach(x=>{const m=x.match(/^(中[12]) U(\d+)$/);if(m){g=m[1];o.push(g.slice(1)+'-'+m[2])}else{const n=x.match(/^U(\d+)$/);if(n)o.push(g.slice(1)+'-'+n[1])}});if(!o.length){const m=T[k][1].match(/^中([12])$/);if(m)o.push(m[1]+'-0')}return o}
+function applySU(){const su=S.su||[];S.sel=su.length?Object.keys(T).filter(k=>unitsOf(k).some(u=>su.includes(u)||(/-0$/.test(u)&&su.some(x=>x[0]===u[0])))):Object.keys(T);if(!S.sel.length)S.sel=Object.keys(T)}
 function home(){
  atHome=1;app.innerHTML='';const P={home:[],log:[],med:[],set:[]};setTabbar(true);app.className='tabs';app.append(h('h1',0,{home:'Tip-off',log:'記録',med:'メダル',set:'設定'}[curTab]));
  const m=mon(),wd=Object.keys(S.d).filter(k=>k>=wk()&&S.d[k].done).length;
@@ -1414,25 +1416,22 @@ function home(){
     const c=h('span','cd'+(r&&r.done?' on':rs[k]?' rest':'')+(k===today()?' t':'')+(k>today()?' f':''),String(d));if(r&&r.star)c.append(h('sup',0,'★'));g.append(c)}
    body.append(hd,g,h('p','note',M+'月は '+nd+' 日、取り組みました。　緑＝取り組んだ日　点線＝お休み　★＝延長戦'))};
   draw();hmc.append(h('p','sub','取り組んだ日'),body);P.log.push(hmc)}
- const g=h('div','card');g.append(h('p','sub','出題単元'));
+ const g=h('div','card');g.append(h('p','sub','出題する範囲（教科書のUnit）'));
  const seg=h('div','seg');
- [[true,'おまかせ'],[false,'自分で選ぶ']].forEach(([v,l])=>{const b=h('button',S.auto===v?'on':'',l);b.onclick=()=>{S.auto=v;save();home()};seg.append(b)});
+ [[true,'ぜんぶ（おまかせ）'],[false,'Unitで選ぶ']].forEach(([v,l])=>{const b=h('button',S.auto===v?'on':'',l);b.onclick=()=>{S.auto=v;if(v)S.sel=Object.keys(T);else applySU();save();home()};seg.append(b)});
  g.append(seg);
- if(S.auto){g.append(h('p','note','苦手なところを多めに出します。'))}
+ if(S.auto){g.append(h('p','note','中1・中2の全部の単元から、苦手なところを多めに出します。'))}
  else{
-  const rg=h('div','rg');rg.append(h('span','note','テスト範囲：'));
-  const se=h('select');[[999,'ぜんぶ'],[199,'中1 ぜんぶ']].concat([1,2,3,4,5,6,7,8].map(n=>[200+n,'中2 Unit '+n+' まで'])).forEach(([v,l])=>{const o=h('option',0,l);o.value=v;se.append(o)});
-  const ap=h('button','ghost','この範囲にする');ap.onclick=()=>{const v=+se.value;S.sel=Object.keys(T).filter(k=>v===999||U[k]<=v||(v===199&&U[k]<200));if(!S.sel.length)S.sel=Object.keys(T);save();home()};
-  rg.append(se,ap);g.append(rg);
-  [['中1',k=>T[k][1].startsWith('中1')],['中2',k=>T[k][1].startsWith('中2')]].forEach(([lb,f])=>{
-   const ks=Object.keys(T).filter(f).sort((x,y)=>U[x]-U[y]);if(!ks.length)return;
-   g.append(h('p','grp',lb));const gr=h('div','tiles');
-   ks.forEach(k=>{const on=S.sel.includes(k),b=h('button','tile'+(on?' on':''));
-    const nm=h('span','nm');nm.append(h('span',0,T[k][0]),h('small',0,T[k][1]));b.append(h('span','ck',on?'✓':''),nm);
-    b.setAttribute('aria-pressed',on);
-    b.onclick=()=>{const i=S.sel.indexOf(k);if(i>=0){if(S.sel.length>1)S.sel.splice(i,1)}else S.sel.push(k);save();home()};gr.append(b)});
-   g.append(gr)});
-  g.append(h('p','note','選んだ単元を中心に出題します。間違えたところは自動で混ざります。'))}
+  const su=S.su=S.su||[];
+  const rg=h('div','rg');rg.append(h('span','note','ここまで：'));
+  const se=h('select');[['','えらぶ…'],['1-8','中1 ぜんぶ']].concat([1,2,3,4,5,6,7,8].map(n=>['2-'+n,'中2 Unit '+n+' まで'])).forEach(([v,l])=>{const o=h('option',0,l);o.value=v;se.append(o)});
+  se.onchange=()=>{if(!se.value)return;const [gr,n]=se.value.split('-').map(Number);S.su=[];for(let i=1;i<=8;i++)S.su.push('1-'+i);if(gr===2)for(let i=1;i<=n;i++)S.su.push('2-'+i);applySU();save();home()};
+  rg.append(se);g.append(rg);
+  [[1,'中1'],[2,'中2']].forEach(([gn,lb])=>{g.append(h('p','grp',lb));const row=h('div','uchips');
+   for(let i=1;i<=8;i++){const key=gn+'-'+i,on=su.includes(key),b=h('button','uch'+(on?' on':''),'Unit '+i);b.setAttribute('aria-pressed',on);
+    b.onclick=()=>{const j=S.su.indexOf(key);if(j>=0)S.su.splice(j,1);else S.su.push(key);applySU();save();home()};row.append(b)}
+   g.append(row)});
+  g.append(h('p','note',(su.length?'選んだUnitに出てくる '+S.sel.length+' 単元を、中心に出題します。':'Unitを選ぶと、その範囲だけ出題します。（いまは全部）')+'　間違えたところは自動で混ざります。'))}
  P.set.push(g);
  if(/[?&]dev=1/.test(location.search)){const dv=h('div','card');dv.append(h('p','sub','テスト用（保護者向け）'));const db=h('button','ghost','状態を作る：マスター／バッチリ／仮／伸びしろ／降格');
   db.onclick=()=>{const K=Object.keys(T),t=today();S.d[t]=S.d[t]||{q:0,done:0};const mk=(i,o)=>{S.t[K[i]]=Object.assign({h:'oooooooo',n:12,c:11,dd:4,ls:addDays(t,-8)},o)};
@@ -1776,7 +1775,7 @@ function unitShelf(){const me=S.me||{},c=h('div','card shelf');let nb=0,nm=0;UM.
  c.append(h('p','eye','UNITS'),h('p','sub','単元メダル'),r);
  const tiles=UM.map(u=>{const ms=MDB['unit_'+u[0]+'_master'],bt=MDB['unit_'+u[0]+'_batchiri'],gm=!!me[ms.id],gb=!!me[bt.id],m=gm?ms:bt;return wallTile(m,gm||gb?0:-1,()=>medalSheet(m,0,false,null),44)});
  c.append(wallBox(tiles,7));return c}
-const VER='20261211002728';
+const VER='20261211003350';
 {try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j&&j.v&&j.v!==VER&&sessionStorage.getItem('eg1v')!==j.v){sessionStorage.setItem('eg1v',j.v);location.replace(location.pathname+'?v='+j.v)}}).catch(()=>{})}catch(e){}}
 home();flush();hDay=today();
 {let lastChk=0;document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible'||!atHome||document.querySelector('.ov'))return;
