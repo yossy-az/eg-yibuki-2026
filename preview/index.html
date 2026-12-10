@@ -1489,7 +1489,7 @@ function recentMedals(){const me=S.me||{},ls=[];MD.forEach(m=>{const v=me[m.id];
 function shelfCard(){
  const me=S.me||{},c=h('div','card shelf');c.append(h('p','eye','ACHIEVEMENTS'),h('p','sub','達成メダル'));
  const rc=recentMedals();
- if(rc.length){c.append(h('p','eye2','RECENT'),h('p','sgl2','さいきんのメダル'));const r=h('div','rcn');rc.forEach(x=>{const d=h('button','rc');d.type='button';d.setAttribute('aria-label',x[1].n);d.append(medalImg(x[1],x[2],64),h('span','rn',x[1].n),h('span','rd',x[0].slice(5).replace('-','/')));d.onclick=()=>medalSheet(x[1],x[2],false,null);r.append(d)});c.append(r)}
+ if(rc.length){c.append(h('p','eye2','RECENT'),h('p','sgl2','最近獲得したメダル'));const r=h('div','rcn');rc.forEach(x=>{const d=h('button','rc');d.type='button';d.setAttribute('aria-label',x[1].n);d.append(medalImg(x[1],x[2],64),h('span','rn',x[1].n),h('span','rd',x[0].slice(5).replace('-','/')));d.onclick=()=>medalSheet(x[1],x[2],false,null);r.append(d)});c.append(r)}
  const hs=id=>{let x=7;for(const ch of id)x=(x*31+ch.charCodeAt(0))%100003;return x};
  const items=MD.filter(m=>!m.unit&&wallVis(m)).map(m=>[hs(m.id),()=>{const hi=hiTier(m);return wallTile(m,hi,()=>medalSheet(m,hi<0?0:hi,false,null),44)}]);
  MD.filter(m=>m.hid&&!gotM(m)&&!m.off).forEach(m=>items.push([hs(m.id),()=>{const b=h('button','wt wq');b.type='button';b.setAttribute('aria-label','ひみつのメダル');b.textContent='？';b.onclick=secretSheet;return b}]));
