@@ -1018,7 +1018,7 @@ function streakInfo(){
  return [cur,best]}
 function restUsedThisWeek(){const r=S.rest||{};return Object.keys(r).filter(k=>k>=wk()&&k<addDays(wk(),7)).length}
 const isB=x=>/basketball|player|coach|court|three-point|team/i.test(x[2]+' '+x[3]);
-let curTab='home';
+let curTab='home',atHome=0,hDay=null;
 function setTabbar(on){let t=document.getElementById('tb');if(!on){if(t)t.remove();return}
  if(!t){t=h('nav');t.id='tb';document.body.append(t)}t.innerHTML='';
  [['home','ホーム','<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/><path d="M10 20v-6h4v6"/>'],['log','記録','<path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/>'],['med','メダル','<circle cx="12" cy="15" r="5.5"/><path d="M8.5 10.5 6 3h4l2 4 2-4h4l-2.5 7.5"/>'],['set','設定','<path d="M10.08 4.85 L10.28 2.25 L13.72 2.25 L13.92 4.85 L15.70 5.59 L17.68 3.89 L20.11 6.32 L18.41 8.30 L19.15 10.08 L21.75 10.28 L21.75 13.72 L19.15 13.92 L18.41 15.70 L20.11 17.68 L17.68 20.11 L15.70 18.41 L13.92 19.15 L13.72 21.75 L10.28 21.75 L10.08 19.15 L8.30 18.41 L6.32 20.11 L3.89 17.68 L5.59 15.70 L4.85 13.92 L2.25 13.72 L2.25 10.28 L4.85 10.08 L5.59 8.30 L3.89 6.32 L6.32 3.89 L8.30 5.59Z"/><circle cx="12" cy="12" r="3"/>']].forEach(([k,l,ic])=>{
@@ -1026,7 +1026,7 @@ function setTabbar(on){let t=document.getElementById('tb');if(!on){if(t)t.remove
   b.innerHTML='<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ic+'</svg><span>'+l+'</span>';
   b.onclick=()=>{curTab=k;home();scrollTo(0,0)};t.append(b)})}
 function home(){
- app.innerHTML='';const P={home:[],log:[],med:[],set:[]};setTabbar(true);app.className='tabs';app.append(h('h1',0,{home:'Tip-off',log:'記録',med:'メダル',set:'設定'}[curTab]));
+ atHome=1;app.innerHTML='';const P={home:[],log:[],med:[],set:[]};setTabbar(true);app.className='tabs';app.append(h('h1',0,{home:'Tip-off',log:'記録',med:'メダル',set:'設定'}[curTab]));
  const m=mon(),wd=Object.keys(S.d).filter(k=>k>=wk()&&S.d[k].done).length;
 
  if(!S.seen&&curTab==='home'){setTimeout(()=>{if(document.querySelector('.ov'))return;const ov=h('div','ov'),sh=h('div','sheet');
@@ -1181,7 +1181,7 @@ function choose(direct){
  direct?pickTheme():menu()}
 const mix=a=>{a=shuf(a);const g={};a.forEach(x=>(g[x[1]]=g[x[1]]||[]).push(x));const o=[];while(o.length<a.length){const ks=Object.keys(g).filter(k=>g[k].length&&!(o.length>1&&o[o.length-1][1]===k&&o[o.length-2][1]===k)).sort((x,y)=>g[y].length-g[x].length||Math.random()-.5);const k=ks[0]||Object.keys(g).find(k=>g[k].length);o.push(g[k].pop())}return o};
 function start(ext,theme,ref){
- curTab='home';const N=10,pool=Q.filter(x=>S.auto||S.sel.includes(x[0])),sq=S.sq||{};
+ atHome=0;curTab='home';const N=10,pool=Q.filter(x=>S.auto||S.sel.includes(x[0])),sq=S.sq||{};
  const sid=x=>sq[Q.indexOf(x)]||0;let out=[];
  const ak=x=>x[3].toLowerCase().replace(/[^a-z' ]/g,''),kk=x=>(x[1]==='c'?x[2].replace(/\(\s*___\s*\)|___/g,'_'):x[3]).toLowerCase().replace(/[^a-z_' ]/g,'').split(' ').slice(0,2).join(' '),okA=x=>out.filter(y=>ak(y)===ak(x)).length<2&&!out.some(y=>kk(y)===kk(x));
  const pick=c=>{c=c.filter(x=>!out.includes(x)&&okA(x));if(!c.length)return null;const m=Math.min(...c.map(sid));return shuf(c.filter(x=>sid(x)===m))[0]};
@@ -1323,7 +1323,7 @@ function fin(kind,mine){
  n.onclick=()=>{sess.i++;show();scrollTo(0,0)};fb.append(n);n.focus();
 }
 function result(){
- const dd=day(),ok=sess.res.filter(x=>x==='ok').length,dkn=sess.res.filter(x=>x==='dk').length;
+ atHome=0;const dd=day(),ok=sess.res.filter(x=>x==='ok').length,dkn=sess.res.filter(x=>x==='dk').length;
  const bn=Math.round(30*ok/sess.qs.length);
  if(sess.tr){mcx().tr=(mcx().tr||0)+1;dd.tr=(dd.tr||0)+1}
  else if(sess.ext){dd.x=(dd.x||0)+1;if(!dd.star){dd.star=1;S.stars=(S.stars||0)+1;sess.newStar=1;if(S.stars%5===0){sess.earn+=add(100);sess.sb=1}}}
@@ -1485,9 +1485,13 @@ function unitShelf(){const me=S.me||{},c=h('div','card shelf');let n=0;UM.forEac
  c.append(h('p','sub','単元メダル'),h('p','big',n+' / '+UM.length*2));
  const tiles=UM.map(u=>{const ms=MDB['unit_'+u[0]+'_master'],bt=MDB['unit_'+u[0]+'_batchiri'],gm=!!me[ms.id],gb=!!me[bt.id],m=gm?ms:bt;return wallTile(m,gm||gb?0:-1,()=>medalSheet(m,0,false,null),44)});
  c.append(wallBox(tiles,7));return c}
-const VER='20261210171123';
+const VER='20261210172518';
 {try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j&&j.v&&j.v!==VER&&sessionStorage.getItem('eg1v')!==j.v){sessionStorage.setItem('eg1v',j.v);location.replace(location.pathname+'?v='+j.v)}}).catch(()=>{})}catch(e){}}
-home();flush();
+home();flush();hDay=today();
+{let lastChk=0;document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible'||!atHome||document.querySelector('.ov'))return;
+ try{if(hDay&&hDay!==today()){hDay=today();curTab='home';home();scrollTo(0,0)}}catch(e){}
+ const n=Date.now();if(n-lastChk<60000)return;lastChk=n;
+ try{fetch('version.json?t='+n,{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j&&j.v&&j.v!==VER&&atHome&&!document.querySelector('.ov')&&sessionStorage.getItem('eg1v')!==j.v){sessionStorage.setItem('eg1v',j.v);location.replace(location.pathname+'?v='+j.v)}}).catch(()=>{})}catch(e){}})}
 {const sp=document.getElementById('splash');let to;const go=()=>{clearTimeout(to);sp.classList.add('out');setTimeout(()=>sp.remove(),600)};sp.onclick=go;to=setTimeout(go,3200)}
 </script>
 </body>
