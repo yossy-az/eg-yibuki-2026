@@ -1017,7 +1017,6 @@ function streakInfo(){
  if(cur>best)best=cur;
  return [cur,best]}
 function restUsedThisWeek(){const r=S.rest||{};return Object.keys(r).filter(k=>k>=wk()&&k<addDays(wk(),7)).length}
-const isB=x=>/basketball|player|coach|court|three-point|team/i.test(x[2]+' '+x[3]);
 let curTab='home',atHome=0,hDay=null;
 function setTabbar(on){let t=document.getElementById('tb');if(!on){if(t)t.remove();return}
  if(!t){t=h('nav');t.id='tb';document.body.append(t)}t.innerHTML='';
@@ -1196,7 +1195,6 @@ function start(ext,theme,ref){
  if(!ext){shuf(Object.keys(S.t).filter(k=>S.t[k].rev)).slice(0,3).forEach(t=>add1(pick(Q.filter(x=>x[0]===t))));
   const stl=shuf(Object.keys(S.t).filter(k=>tstate(k)[0]>=2&&(S.t[k].ls||'')<addDays(today(),-6)))[0];
   if(stl){const q=pick(Q.filter(x=>x[0]===stl));if(q&&!out.includes(q)){add1(q);rcq.push(q)}}}
- for(let i=0;i<(ext?5:1);i++)add1(pick(pool.filter(isB)));
  const cnt=t=>((S.t[t]&&S.t[t].n)||0)+Math.random()*3;
  const th=[...new Set(pool.map(x=>x[0]))].map(t=>[t,cnt(t)]).sort((a,b)=>a[1]-b[1]).map(x=>x[0]);
  if(pool.length&&th.every(t=>((S.t[t]&&S.t[t].n)||0)>=10)){
@@ -1484,7 +1482,7 @@ function unitShelf(){const me=S.me||{},c=h('div','card shelf');let nb=0,nm=0;UM.
  c.append(h('p','sub','単元メダル'),r);
  const tiles=UM.map(u=>{const ms=MDB['unit_'+u[0]+'_master'],bt=MDB['unit_'+u[0]+'_batchiri'],gm=!!me[ms.id],gb=!!me[bt.id],m=gm?ms:bt;return wallTile(m,gm||gb?0:-1,()=>medalSheet(m,0,false,null),44)});
  c.append(wallBox(tiles,7));return c}
-const VER='20261210175802';
+const VER='20261210200005';
 {try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j&&j.v&&j.v!==VER&&sessionStorage.getItem('eg1v')!==j.v){sessionStorage.setItem('eg1v',j.v);location.replace(location.pathname+'?v='+j.v)}}).catch(()=>{})}catch(e){}}
 home();flush();hDay=today();
 {let lastChk=0;document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible'||!atHome||document.querySelector('.ov'))return;
