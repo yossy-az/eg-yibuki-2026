@@ -1063,9 +1063,10 @@ function home(){
  else nc.append(h('p','nxe','NEXT MEDAL'),h('p','nxn','すべての段階を、達成しました'));
  P.home.push(nc);
  const st=h('div','st2'),nA=h('div'),nB=h('div');
- nA.append(h('p','sl2','今日の10問'),h('p','sv2',pc>=1?'完了 ✓':n0>0?Math.min(n0,goal)+' / '+goal:'まだ'));
+ const tk=Object.keys(T),nb=tk.filter(k=>{const t=tstate(k);return t[0]>=2&&!t[2]}).length,nmx=tk.filter(k=>tstate(k)[0]===3).length;
+ nA.append(h('p','sl2','バッチリのテーマ'),h('p','sv2',nb+' / '+tk.length),h('p','sn2','マスター '+nmx+' 個'));
  nB.append(h('p','sl2','連続'),h('p','sv2',stk+' 日'),h('p','sn2','最高 '+bst+' 日'));
- if(pc>=1)nA.classList.add('dn');st.append(nA,nB);P.home.push(st);
+ st.append(nA,nB);P.home.push(st);
 
  const ds=Object.keys(S.d),acc=(a,b)=>{let o=0,t=0;ds.forEach(k=>{if(k>=a&&k<b){const r=S.d[k];o+=r.ok||0;t+=(r.ok||0)+(r.dk||0)+(r.ng||0)}});return[o,t]};
  const pm=new Date(wk()+'T00:00:00');pm.setDate(pm.getDate()-7);
@@ -1518,9 +1519,9 @@ sc('12/20 まだ',2026,12,20,0,0);sc('12/22 告知(3日前)',2026,12,22,0,0);sc(
 const hs=(label,f)=>{const b=document.createElement('button');b.textContent=label;b.style.background='#cfe';b.onclick=()=>{document.querySelectorAll('.ov').forEach(e=>e.remove());FOFF=0;S.seen=1;S.cp={};S.d={};S.me={};S.mc={};S.sq={};f();save();curTab='home';home();scrollTo(0,0)};d.append(b)};
 const dd=n=>dk(new RD(RD.now()-n*864e5));
 hs('ホーム:初日',()=>{});
-hs('ホーム:5日目',()=>{for(let i=1;i<=5;i++)S.d[dd(i)]={q:10,ok:8,dk:1,ng:1,done:1}});
-hs('ホーム:途中',()=>{for(let i=1;i<=5;i++)S.d[dd(i)]={q:10,ok:8,dk:1,ng:1,done:1};S.d[dd(0)]={q:4,ok:3,dk:0,ng:1,done:0}});
-hs('ホーム:今日完了',()=>{for(let i=0;i<=8;i++)S.d[dd(i)]={q:10,ok:8,dk:1,ng:1,done:1};S.mc={cur:0,best:6}});
+hs('ホーム:5日目',()=>{for(let i=1;i<=5;i++)S.d[dd(i)]={q:10,ok:8,dk:1,ng:1,done:1};Object.keys(T).slice(0,4).forEach(k=>S.t[k]={h:'ooxooooo',n:8,c:7,dd:3})});
+hs('ホーム:途中',()=>{for(let i=1;i<=5;i++)S.d[dd(i)]={q:10,ok:8,dk:1,ng:1,done:1};S.d[dd(0)]={q:4,ok:3,dk:0,ng:1,done:0};Object.keys(T).slice(0,4).forEach(k=>S.t[k]={h:'ooxooooo',n:8,c:7,dd:3})});
+hs('ホーム:今日完了',()=>{for(let i=0;i<=8;i++)S.d[dd(i)]={q:10,ok:8,dk:1,ng:1,done:1};S.mc={cur:0,best:6};Object.keys(T).slice(0,12).forEach((k,i)=>S.t[k]={h:'oooooooo',n:10,c:10,dd:4,ms:i<3?1:0})});
 const x=document.createElement('button');x.textContent='×';x.onclick=()=>d.remove();d.append(x);document.body.append(d)}
 home();flush();hDay=today();
 {let lastChk=0;document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible'||!atHome||document.querySelector('.ov'))return;
