@@ -131,11 +131,9 @@ ul{padding-left:20px;margin:6px 0}
 .shelf .sgl2{font-size:13px;color:#c9d2e8;margin:0 0 10px;font-weight:600}
 .shelf .rcn{gap:14px;margin:0 0 14px;padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,.12)}
 .shelf .rc{width:86px}.shelf .rc .rn{display:block;font-size:11px;font-weight:700;color:#e8ecf6;margin-top:6px;line-height:1.25}.shelf .rc .rd{display:block;font-size:10px;color:#9aa6bd;margin-top:2px;letter-spacing:.04em}
-.nx{padding-top:12px}.nxh{display:flex;gap:14px;align-items:center}.nxt{flex:1;min-width:0}.nxe{font-size:10px;letter-spacing:.26em;color:var(--ac);font-weight:700;margin:0}.nxn{font-size:15px;font-weight:700;margin:3px 0 0}.nxr{font-size:26px;font-weight:800;margin:2px 0 0;letter-spacing:.02em}.nxb{height:8px;border-radius:4px;background:var(--line);margin:12px 0 6px;overflow:hidden}.nxb i{display:block;height:100%;background:var(--ac);border-radius:4px}.nxc{font-size:12px;color:var(--sub);margin:0}.st2{display:flex;gap:10px;margin:0 0 10px}.st2>div{flex:1;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}.st2>div.dn{border-color:var(--ok);background:var(--okb)}.sl2{font-size:11px;color:var(--sub);margin:0}.sv2{font-size:20px;font-weight:800;margin:2px 0 0}.sn2{font-size:11px;color:var(--sub);margin:0}
+.nx{padding-top:12px}.nxh{display:flex;gap:14px;align-items:center}.nxt{flex:1;min-width:0}.nxe{font-size:10px;letter-spacing:.26em;color:var(--ac);font-weight:700;margin:0}.nxn{font-size:15px;font-weight:700;margin:3px 0 0}.nxg{display:block;white-space:nowrap;color:var(--ac)}.nxr{font-size:16px;font-weight:800;margin:5px 0 0;line-height:1.4}.nxb{height:8px;border-radius:4px;background:var(--line);margin:12px 0 6px;overflow:hidden}.nxb i{display:block;height:100%;background:var(--ac);border-radius:4px}.nxc{font-size:12px;color:var(--sub);margin:0}.st2{display:flex;gap:10px;margin:0 0 10px}.st2>div{flex:1;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}.st2>div.dn{border-color:var(--ok);background:var(--okb)}.sl2{font-size:11px;color:var(--sub);margin:0}.sv2{font-size:20px;font-weight:800;margin:2px 0 0}.sn2{font-size:11px;color:var(--sub);margin:0}
 .cml2{color:var(--ac);letter-spacing:.1em}.cmm{text-align:center;margin:10px 0 4px}.sheet p.cml{font-size:21px;font-weight:800;color:var(--ac);letter-spacing:.12em;margin:8px 0 0}.sheet p.sgl{margin:12px 0 2px;color:var(--ac);font-weight:700;letter-spacing:.08em}
-.rdy{padding-top:12px}.rdh{display:flex;gap:16px;align-items:center}.rdt{flex:1;min-width:0}.rdl{font-size:22px;font-weight:800;margin:2px 0 0}.rdn{font-size:12px;color:var(--sub);margin:3px 0 0}.rdr{margin:10px 0 2px;border-top:1px solid var(--line)}.rdw{display:grid;grid-template-columns:1fr auto;column-gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}.rdk{font-size:12px;color:var(--sub);margin:0}.rdv{font-size:17px;font-weight:800;margin:0;text-align:right}.rde{grid-column:1/3;font-size:11px;color:var(--sub);margin:1px 0 0}.rdp{font-size:13px;margin:10px 0 2px;color:var(--ink)}.rdb{display:flex;justify-content:space-between}.rdq{border:0;background:none;color:var(--ac);font:inherit;font-size:12px;text-decoration:underline;padding:4px 0}
-.demo{position:fixed;top:6px;left:6px;right:6px;z-index:99999;display:flex;flex-wrap:wrap;gap:5px;align-items:center;font:11px sans-serif;background:#f59e2e;color:#1a1200;padding:6px;border-radius:8px}.demo button{border:0;border-radius:6px;padding:6px 7px;font:inherit;font-weight:700;background:#cfe}.demo b{width:100%}body{padding-top:84px}
-</style>
+.wrow{display:flex;gap:8px;margin-top:10px}.wrow .ghost{flex:1;margin:0;width:auto;padding-left:6px;padding-right:6px}</style>
 </head>
 <body>
 <div id="splash" role="img" aria-label="Tip-off"><img src="../tipoff-title-v4.jpg" alt=""><div class="sg"></div><p class="tp">TAP TO START</p></div>
@@ -1041,40 +1039,272 @@ function setTabbar(on){let t=document.getElementById('tb');if(!on){if(t)t.remove
   const b=h('button',curTab===k?'on':'');b.setAttribute('aria-label',l);if(curTab===k)b.setAttribute('aria-current','page');
   b.innerHTML='<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ic+'</svg><span>'+l+'</span>';
   b.onclick=()=>{curTab=k;home();scrollTo(0,0)};t.append(b)})}
+const NA={streak:'連続あと{r}日',attendance:'月20日以上の月があと{r}か月',routine:'取り組む日があと{r}日',shoot:'正解があと{r}問',overtime:'延長戦にあと{r}回挑戦',workout:'特訓モードにあと{r}回挑戦',collector:'バッチリの単元があと{r}つ',master:'マスターの単元があと{r}つ',rebound:'伸びしろの単元をあと{r}つ引き上げる',revenge:'前に間違えた問題にあと{r}問正解',comeback:'マスターへの復帰があと{r}回',flawless:'連続正解の記録をあと{r}問のばす',honesty:'「わからない」をあと{r}回、正直に押す',review:'間違えた問題をあと{r}回見返す',reflection:'週末の振り返りをあと{r}回',capital:'大文字をあと{r}回、正しく入力',"long-pass":'再確認の問題にあと{r}問正解',irregular:'不規則動詞ドリルにあと{r}問正解',scouting:'「ルールと例文」をあと{r}回読む',weekly:'1週間の完走をあと{r}週'};
+function nmText(n){const t=(NA[n.m.id]||('あと{r}'+n.m.u)).replace('{r}',n.rem);return t+(/[るすむ]$/.test(t)?'と':'で')+TL[n.i]+'メダルGET!'}
 function nextMedal(){let b=null;MD.forEach(m=>{if(m.t!==4||m.off||m.id==='comeback')return;const v=mval(m.id),i=m.thr.findIndex(t=>v<t);if(i<0||(v===0&&(m.u==='か月'||m.u==='週')))return;const pv=i?m.thr[i-1]:0,nx=m.thr[i],pr=(v-pv)/(nx-pv),rem=nx-v;if(!b||pr>b.pr||(pr===b.pr&&rem<b.rem))b={m,i,v,nx,pr,rem}});return b}
-function readiness(){
- const ks=Object.keys(T),N=ks.length;let sc=0,nb=0,nmx=0;const weak=[],fresh=[];
- ks.forEach(k=>{const t=tstate(k);
-  if(t[0]===3){sc+=1;nb++;nmx++}else if(t[0]===2){sc+=t[2]?.7:.85;if(!t[2])nb++}else if(t[0]===1){sc+=.3;weak.push([t[1],k])}else fresh.push(k)});
- const def=sc/N,td=today(),ds=Object.keys(S.d);
- const acc=(a,b)=>{let o=0,n=0;ds.forEach(k=>{if(k>=a&&k<=b){const r=S.d[k];o+=r.ok||0;n+=(r.ok||0)+(r.ng||0)}});return[o,n]};
- const [o1,n1]=acc(addDays(td,-6),td),[o2,n2]=acc(addDays(td,-13),addDays(td,-7));
- const ac=n1>=10?o1/n1:def,days=ds.filter(k=>k>=addDays(td,-6)&&k<=td&&S.d[k].done).length,con=Math.min(1,days/5);
- const pct=Math.round(100*(.6*def+.3*ac+.1*con));
- const L=[[0,'ルーキー'],[20,'ベンチ入り'],[40,'ローテーション'],[60,'スターター'],[80,'エース']];
- let li=0;L.forEach((x,i)=>{if(pct>=x[0])li=i});
- weak.sort((x,y)=>y[0]-x[0]);
- return{pct,def,nb,nmx,N,n1,acc7:n1>=10?Math.round(100*o1/n1):null,diff:(n1>=10&&n2>=10)?Math.round(100*o1/n1)-Math.round(100*o2/n2):null,days,lv:L[li][1],nx:L[li+1]?L[li+1]:null,weak:weak.length?weak[0][1]:null,fresh:fresh.length?fresh[0]:null}}
-function readinessCard(stk){
- const r=readiness(),c=h('div','card rdy'),NS='http://www.w3.org/2000/svg',hd=h('div','rdh');
- const sv=document.createElementNS(NS,'svg');sv.setAttribute('width','92');sv.setAttribute('height','92');sv.setAttribute('viewBox','0 0 100 100');sv.setAttribute('role','img');sv.setAttribute('aria-label','テスト準備度 '+r.pct+'%');
- const C=2*Math.PI*42;[['var(--line)',0],['var(--ac)',1]].forEach(([col,f])=>{const ci=document.createElementNS(NS,'circle');ci.setAttribute('cx','50');ci.setAttribute('cy','50');ci.setAttribute('r','42');ci.setAttribute('fill','none');ci.setAttribute('stroke',col);ci.setAttribute('stroke-width','10');
-  if(f){ci.setAttribute('stroke-linecap','round');ci.setAttribute('stroke-dasharray',(C*r.pct/100)+' '+C);ci.setAttribute('transform','rotate(-90 50 50)')}sv.append(ci)});
- const tx=document.createElementNS(NS,'text');tx.setAttribute('x','50');tx.setAttribute('y','60');tx.setAttribute('text-anchor','middle');tx.setAttribute('font-size','28');tx.setAttribute('font-weight','800');tx.setAttribute('fill','currentColor');tx.textContent=r.pct+'%';sv.append(tx);
- const rt=h('div','rdt');rt.append(h('p','nxe','TEST READINESS'),h('p','rdl',r.lv),h('p','rdn',r.nx?'次の「'+r.nx[1]+'」まで、あと '+(r.nx[0]-r.pct)+'%':'いちばん上のレベルです'));
- hd.append(sv,rt);c.append(hd);
- const rows=h('div','rdr');
- const row=(lb,v,ex)=>{const d=h('div','rdw');d.append(h('p','rdk',lb),h('p','rdv',v),h('p','rde',ex));rows.append(d)};
- row('身についた単元',r.nb+' / '+r.N,'「バッチリ」になった単元の数。マスター '+r.nmx+' 個。')
- row('この7日の正答率',r.acc7===null?'—':r.acc7+'%',r.acc7===null?'10問ほど解くと、出ます。':(r.diff===null?'「わからない」は、数えません。':'先週より '+(r.diff>=0?'+':'')+r.diff+'%。「わからない」は、数えません。'));
- row('続けた日',r.days+' / 5 日','この7日のうち、取り組んだ日。連続は '+stk+' 日。');
- rows.style.display='none';
- const tip=r.weak?'次の一歩：「'+T[r.weak][0]+'」をバッチリにすると、準備度が上がります。':r.fresh?'次の一歩：まだ解いていない「'+T[r.fresh][0]+'」に、挑戦してみよう。':'この調子で、続けよう。';
- c.append(h('p','rdp',tip),rows);
- const bt=h('div','rdb'),tg=h('button','rdq','内訳を見る ▾');tg.type='button';tg.onclick=()=>{const o=rows.style.display==='none';rows.style.display=o?'block':'none';tg.textContent=o?'内訳をとじる ▴':'内訳を見る ▾'};
- const q=h('button','rdq','準備度って？');q.type='button';q.onclick=()=>{const ov=h('div','ov'),sh=h('div','sheet');sh.append(h('h2',0,'テスト準備度って？'),h('p',0,'テストに向けて、どのくらい力がついているかの目安です。100%を目指すものではなく、日ごとの成長を見るためのものです。'),h('p',0,'身についた単元（6割）、この7日の正答率（3割）、続けた日（1割）で決まります。'),h('p',0,'間違えても、ヒントを使っても、「わからない」を押しても、下がりません。続けるほど、上がります。'));const ok=h('button','main','わかった');ok.onclick=()=>ov.remove();sh.append(ok);ov.append(sh);ov.onclick=e=>{if(e.target===ov)ov.remove()};document.body.append(ov)};
- bt.append(tg,q);c.append(bt);
- return c}
+const WQ=[
+['a','j','「ケンは私の友達です。」','Ken is my friend.'],
+['a','j','「私は中学生です。」','I am a junior high school student.',['I am a junior high student.']],
+['a','j','「あなたは今日、忙しいですか。」','Are you busy today?'],
+['a','r','否定文に書きかえよう。','She is a teacher.','She is not a teacher.'],
+['b','j','「彼女は毎朝6時に起きます。」','She gets up at six every morning.',['Every morning she gets up at six.','She gets up at six o\'clock every morning.']],
+['b','j','「ミカは英語を勉強します。」','Mika studies English.'],
+['b','j','「トムは毎日、犬を散歩させます。」','Tom walks his dog every day.',['Tom walks the dog every day.']],
+['b','r','主語を He にして書きかえよう。','I play basketball every day.','He plays basketball every day.'],
+['c','j','「彼は野菜を食べません。」','He does not eat vegetables.'],
+['c','j','「私は朝ごはんを食べません。」','I do not eat breakfast.'],
+['c','j','「ケンはギターをひきますか。」','Does Ken play the guitar?'],
+['c','r','疑問文に書きかえよう。','You like music.','Do you like music?'],
+['d','j','「私たちは昨日、サッカーをしました。」','We played soccer yesterday.',['Yesterday we played soccer.']],
+['d','j','「私は先週、図書館を訪れました。」','I visited the library last week.',['Last week I visited the library.']],
+['d','j','「ミカは昨日、数学を勉強しました。」','Mika studied math yesterday.',['Yesterday Mika studied math.']],
+['d','r','過去の文に書きかえよう。','I walk to school.','I walked to school.'],
+['d2','j','「私は昨日、友達に会いました。」','I met my friend yesterday.',['I saw my friend yesterday.','I met my friends yesterday.']],
+['d2','j','「私は昨日、とても疲れていました。」','I was very tired yesterday.',['Yesterday I was very tired.']],
+['d2','j','「私たちは昨夜、カレーを食べました。」','We ate curry last night.',['We had curry last night.']],
+['d2','r','過去の文に書きかえよう。','She goes to the park.','She went to the park.'],
+['e','j','「トムは上手に泳げます。」','Tom can swim well.'],
+['e','j','「私はギターをひくことができます。」','I can play the guitar.'],
+['e','j','「ミカは英語を話せません。」','Mika cannot speak English.'],
+['e','r','「～できる」の文に書きかえよう。','Ken plays the piano.','Ken can play the piano.'],
+['f','j','「私は医者になりたいです。」','I want to be a doctor.'],
+['f','j','「私は新しいかばんを買いたいです。」','I want to buy a new bag.'],
+['f','j','「ケンは京都を訪れたがっています。」','Ken wants to visit Kyoto.',['Ken wants to go to Kyoto.']],
+['f','r','「～したい」の文に書きかえよう。','I play tennis.','I want to play tennis.'],
+['f2','j','「私は本を読むことが好きです。」','I like reading books.',['I like to read books.']],
+['f2','j','「ミカは泳ぐことが得意です。」','Mika is good at swimming.'],
+['f2','j','「私たちは歌うことを楽しみました。」','We enjoyed singing.'],
+['f2','r','I like を使って書きかえよう。','I play soccer.','I like playing soccer.',['I like to play soccer.']],
+['g','j','「私は今、宿題をしています。」','I am doing my homework now.',['Now I am doing my homework.']],
+['g','j','「ケンは今、テレビを見ています。」','Ken is watching TV now.'],
+['g','j','「彼女たちは体育館で走っています。」','They are running in the gym.'],
+['g','r','「今していること」の文に書きかえよう。','He plays soccer.','He is playing soccer.'],
+['h','j','「あなたはどこに住んでいますか。」','Where do you live?'],
+['h','j','「あなたの誕生日はいつですか。」','When is your birthday?'],
+['h','j','「あなたは何が好きですか。」','What do you like?'],
+['h','r','「どこで」をたずねる文に書きかえよう。','You play basketball in the park.','Where do you play basketball?'],
+['i','j','「私は彼を知っています。」','I know him.'],
+['i','j','「彼女は私たちを手伝います。」','She helps us.'],
+['i','j','「私は彼らをよく知っています。」','I know them well.'],
+['i','r','Ken を代名詞（1語）にして書きかえよう。','I like Ken.','I like him.'],
+['j','j','「テーブルの上にりんごが3つあります。」','There are three apples on the table.',['There are 3 apples on the table.']],
+['j','j','「この近くに公園があります。」','There is a park near here.'],
+['j','j','「部屋に生徒が2人います。」','There are two students in the room.',['There are 2 students in the room.']],
+['j','r','「～があります」の文に書きかえよう。','A cat is under the chair.','There is a cat under the chair.'],
+['k','j','「私は明日、京都を訪れる予定です。」','I am going to visit Kyoto tomorrow.',['I will visit Kyoto tomorrow.','Tomorrow I am going to visit Kyoto.','Tomorrow I will visit Kyoto.']],
+['k','j','「ミカは明日、買い物に行く予定です。」','Mika is going to go shopping tomorrow.',['Mika will go shopping tomorrow.']],
+['k','j','「私は来週、おじいさんに会うつもりです。」','I will see my grandfather next week.',['I am going to see my grandfather next week.','I will meet my grandfather next week.','I am going to meet my grandfather next week.']],
+['k','r','tomorrow を入れて、will を使った文に書きかえよう。','I study English.','I will study English tomorrow.',['Tomorrow I will study English.']],
+['l','j','「私は今日、宿題をしなければなりません。」','I must do my homework today.',['I have to do my homework today.','Today I must do my homework.','Today I have to do my homework.']],
+['l','j','「あなたは早く寝たほうがいいです。」','You should go to bed early.'],
+['l','j','「ケンは今日、学校に行かなければなりません。」','Ken has to go to school today.',['Ken must go to school today.']],
+['l','r','must を使って書きかえよう。','You study hard.','You must study hard.',['You have to study hard.']],
+['n','j','「この本は、あの本より新しいです。」','This book is newer than that book.'],
+['n','j','「私の犬は、あなたの犬より大きいです。」','My dog is bigger than your dog.'],
+['n','j','「英語は数学よりおもしろいです。」','English is more interesting than math.'],
+['n','r','「ミカより」の文に書きかえよう。','Ken is tall.','Ken is taller than Mika.'],
+['n2','j','「これは、いちばん古い本です。」','This is the oldest book.',['This book is the oldest.']],
+['n2','j','「富士山は、日本でいちばん高い山です。」','Mt. Fuji is the highest mountain in Japan.',['Mt. Fuji is the tallest mountain in Japan.','Mount Fuji is the highest mountain in Japan.','Mount Fuji is the tallest mountain in Japan.']],
+['n2','j','「ミカは、クラスでいちばん速く走ります。」','Mika runs the fastest in her class.',['Mika runs fastest in her class.','Mika runs the fastest in our class.','Mika runs the fastest in the class.']],
+['n2','r','「クラスで」の文に書きかえよう。','Ken is tall.','Ken is the tallest in my class.',['Ken is the tallest in the class.','Ken is the tallest in our class.']],
+['n3','j','「私は、あなたと同じくらいの背の高さです。」','I am as tall as you.'],
+['n3','j','「この箱は、あの箱と同じくらい重いです。」','This box is as heavy as that box.'],
+['n3','j','「私の弟は、私と同じくらい速く走ります。」','My brother runs as fast as I.',['My brother runs as fast as me.']],
+['n3','r','「同じくらい」の文に書きかえよう。','Mika is tall. Ken is tall.','Mika is as tall as Ken.',['Ken is as tall as Mika.']],
+['o','j','「この歌は、多くの人に歌われています。」','This song is sung by many people.',['This song is sung by a lot of people.']],
+['o','j','「英語は世界中で話されています。」','English is spoken all over the world.',['English is spoken around the world.']],
+['o','j','「この本は日本語で書かれています。」','This book is written in Japanese.'],
+['o','r','受け身の文に書きかえよう。','Many people use this room.','This room is used by many people.',['This room is used by a lot of people.']],
+['r','j','「いっしょに歌いましょう。」','Let\'s sing together.'],
+['r','j','「静かにしなさい。」','Be quiet.',['Please be quiet.']],
+['r','j','「いっしょにバスケットボールをしましょう。」','Let\'s play basketball together.'],
+['r','r','命令文に書きかえよう。','You open the door.','Open the door.',['Please open the door.']],
+['s','j','「私はそのとき、本を読んでいました。」','I was reading a book at that time.',['I was reading a book then.','At that time I was reading a book.']],
+['s','j','「ケンはそのとき、走っていました。」','Ken was running then.',['Ken was running at that time.','Then Ken was running.']],
+['s','j','「あなたは昨日の夜9時に、何をしていましたか。」','What were you doing at nine last night?',['What were you doing at nine yesterday evening?','What were you doing at 9 last night?']],
+['s','r','「そのとき」の文に書きかえよう（過去進行形）。','She is cooking now.','She was cooking then.',['She was cooking at that time.']],
+['t','j','「英語を話すことは楽しいです。」','It is fun to speak English.'],
+['t','j','「毎日練習することは大切です。」','It is important to practice every day.'],
+['t','j','「ピアノをひくことは、私にとって難しいです。」','It is difficult for me to play the piano.',['It is hard for me to play the piano.']],
+['t','r','It で始まる文に書きかえよう。','To read books is important.','It is important to read books.'],
+['u','j','「私はあなたに来てほしいです。」','I want you to come.'],
+['u','j','「その知らせは、私を幸せにします。」','The news makes me happy.'],
+['u','j','「私は母に手伝ってほしいです。」','I want my mother to help me.'],
+['u','r','「あなたに」を使って書きかえよう。','I want to read this book.','I want you to read this book.'],
+['v','j','「あなたは昨日、宿題をしましたか。」','Did you do your homework yesterday?'],
+['v','j','「私は昨日、サッカーをしませんでした。」','I did not play soccer yesterday.'],
+['v','j','「ケンは昨日、学校に来ましたか。」','Did Ken come to school yesterday?'],
+['v','r','否定文に書きかえよう。','I watched TV last night.','I did not watch TV last night.'],
+['w','j','「あなたは英語を話せますか。」','Can you speak English?'],
+['w','j','「あなたは泳げますか。」','Can you swim?'],
+['w','j','「あなたはバスケットボールが好きですか。」','Do you like basketball?'],
+['w','r','Yes で答えよう。（Do you like cats?）','Do you like cats?','Yes, I do.'],
+['x','j','「こちらは私の姉です。」','This is my sister.'],
+['x','j','「あの男の人はだれですか。」','Who is that man?'],
+['x','j','「これはあなたのペンですか。」','Is this your pen?'],
+['x','r','疑問文に書きかえよう。','That is your bag.','Is that your bag?'],
+['m1','j','「私は、彼は親切だと思います。」','I think that he is kind.',['I think he is kind.']],
+['m1','j','「私は、ミカは上手に歌うと思います。」','I think that Mika sings well.',['I think Mika sings well.']],
+['m1','j','「私が家に帰ったとき、母は料理をしていました。」','My mother was cooking when I got home.',['When I got home, my mother was cooking.','My mother was cooking when I came home.','When I came home, my mother was cooking.']],
+['m1','r','2つの文を when でつなごう。','I was a child. I lived in Tokyo.','I lived in Tokyo when I was a child.',['When I was a child, I lived in Tokyo.']],
+['m2','j','「もし明日雨なら、私は家にいます。」','If it rains tomorrow, I will stay home.',['I will stay home if it rains tomorrow.','If it rains tomorrow, I will stay at home.','I will stay at home if it rains tomorrow.']],
+['m2','j','「もし時間があれば、私はあなたを手伝います。」','If I have time, I will help you.',['I will help you if I have time.']],
+['m2','j','「もしあなたが毎日練習すれば、上手になります。」','If you practice every day, you will get better.',['You will get better if you practice every day.','If you practice every day, you will be good.']],
+['m2','r','If を使って1文にしよう。','It will be sunny. We will play tennis.','If it is sunny, we will play tennis.',['We will play tennis if it is sunny.']],
+['m3','j','「私は疲れていたので、早く寝ました。」','I went to bed early because I was tired.',['Because I was tired, I went to bed early.']],
+['m3','j','「私は英語が好きなので、毎日勉強します。」','I study every day because I like English.',['Because I like English, I study every day.','I study English every day because I like it.']],
+['m3','j','「雨が降っていたので、私たちは家にいました。」','We stayed home because it was raining.',['Because it was raining, we stayed home.','We stayed at home because it was raining.']],
+['m3','r','because でつなごう。','I am happy. I won the game.','I am happy because I won the game.',['Because I won the game, I am happy.']],
+['p1','j','「私は何か飲むものがほしいです。」','I want something to drink.'],
+['p1','j','「ケンには、読むべき本がたくさんあります。」','Ken has a lot of books to read.'],
+['p1','j','「私は今日、するべき宿題がたくさんあります。」','I have a lot of homework to do today.',['Today I have a lot of homework to do.']],
+['p2','j','「私は英語を勉強するために、図書館へ行きました。」','I went to the library to study English.'],
+['p2','j','「私はあなたに会えてうれしいです。」','I am happy to see you.',['I am glad to see you.','I am happy to meet you.','I am glad to meet you.']],
+['p2','j','「ミカは新しい本を買うために、店に行きました。」','Mika went to the store to buy a new book.',['Mika went to the shop to buy a new book.']],
+['p2','r','to を使って、目的をつけ足そう。','I went to the park. I played tennis.','I went to the park to play tennis.'],
+['q1','j','「あなたは疲れているように見えます。」','You look tired.'],
+['q1','j','「それはおもしろそうですね。」','That sounds interesting.',['It sounds interesting.']],
+['q1','j','「このケーキはおいしそうです。」','This cake looks delicious.',['This cake looks good.']],
+['q1','r','look を使って書きかえよう。','She is happy.','She looks happy.'],
+['q2','j','「私は友達にプレゼントをあげました。」','I gave my friend a present.',['I gave a present to my friend.']],
+['q2','j','「ミカは私に写真を見せてくれました。」','Mika showed me a picture.',['Mika showed me a photo.','Mika showed a picture to me.','Mika showed a photo to me.']],
+['q2','j','「私はケンにかさをあげます。」','I will give Ken an umbrella.',['I will give an umbrella to Ken.','I am going to give Ken an umbrella.','I am going to give an umbrella to Ken.']],
+['q2','r','「人」を後ろにまわして書きかえよう。','I gave Ken a book.','I gave a book to Ken.'],
+['y1','j','「私は本を3さつ持っています。」','I have three books.',['I have 3 books.']],
+['y1','j','「私は犬を2ひき飼っています。」','I have two dogs.',['I have 2 dogs.']],
+['y1','j','「私の兄は、シャツを5まい持っています。」','My brother has five shirts.',['My brother has 5 shirts.']],
+['y1','r','「2つ」の文に書きかえよう。','I have a box.','I have two boxes.',['I have 2 boxes.']],
+['y2','j','「私はりんごを1つ食べました。」','I ate an apple.',['I had an apple.']],
+['y2','j','「太陽は東からのぼります。」','The sun rises in the east.'],
+['y2','j','「私はネコを飼っています。そのネコはかわいいです。」','I have a cat. The cat is cute.'],
+['y2','r','「1つ」の文に書きかえよう。','I have two umbrellas.','I have an umbrella.',['I have one umbrella.']],
+['y3','j','「これは私のかばんです。」','This is my bag.'],
+['y3','j','「あなたの先生はやさしいです。」','Your teacher is kind.'],
+['y3','j','「彼女の兄は、サッカー選手です。」','Her brother is a soccer player.'],
+['y3','r','Ken を代名詞にして書きかえよう。','This is Ken’s bag.','This is his bag.'],
+['y4','j','「私は7時に起きます。」','I get up at seven.',['I get up at 7.','I get up at seven o\'clock.']],
+['y4','j','「私は日曜日に、テニスをします。」','I play tennis on Sunday.',['I play tennis on Sundays.']],
+['y4','j','「ねこが机の下にいます。」','The cat is under the desk.',['A cat is under the desk.']],
+['y4','r','「7時に」をつけ足して書きかえよう。','I get up.','I get up at seven.',['I get up at 7.','I get up at seven o\'clock.']],
+['y5','j','「今日は何曜日ですか。」','What day is it today?',['What day is today?']],
+['y5','j','「私の誕生日は5月3日です。」','My birthday is May 3.',['My birthday is May third.','My birthday is on May 3.','My birthday is on May third.']],
+['y5','j','「今、10時です。」','It is ten o\'clock now.',['It is 10 o\'clock now.','It is ten now.','Now it is ten o\'clock.']],
+['y5','r','「What time is it?」に、7時30分として答えよう。','What time is it?','It is seven thirty.',['It is 7:30.','It is 7 30.']],
+['y6','j','「あなたは何さいですか。」','How old are you?'],
+['y6','j','「これはいくらですか。」','How much is this?',['How much is it?']],
+['y6','j','「あなたの学校には、生徒が何人いますか。」','How many students are there in your school?',['How many students does your school have?','How many students are in your school?']],
+['y6','r','「数」をたずねる文に書きかえよう。','You have two cats.','How many cats do you have?'],
+['y7','j','「私はときどき、学校へ歩いて行きます。」','I sometimes walk to school.',['Sometimes I walk to school.','I sometimes go to school on foot.']],
+['y7','j','「ミカは、たいてい7時に家を出ます。」','Mika usually leaves home at seven.',['Mika usually leaves home at 7.']],
+['y7','j','「ケンは、ぜったいに学校におくれません。」','Ken is never late for school.',['Ken never comes to school late.']],
+['y7','r','always を入れて書きかえよう。','I get up early.','I always get up early.']
+];
+const WLB=['並べかえ','書きかえ','和文英訳'],WSUB=['日本語の文を、単語カードを並べて作ります。','文のひとところを、自分で書きかえます。','日本語の文を、英語で書きます。'];
+const WNP=new Set(['Ken','Mika','Tom','Kyoto','Japan','Japanese','English','Sunday','May','TV']);
+const wxn=s=>s.normalize('NFKC').toLowerCase().replace(/[’‘]/g,"'").replace(/\bcan't\b/g,'can not').replace(/\bcannot\b/g,'can not').replace(/\bwon't\b/g,'will not').replace(/\blet's\b/g,'let us').replace(/\b(he|she|it|that|there|what|who|here|where)'s\b/g,'$1 is').replace(/n't\b/g,' not').replace(/'m\b/g,' am').replace(/'re\b/g,' are').replace(/'ve\b/g,' have').replace(/'ll\b/g,' will').replace(/[.?!,;:]/g,'').replace(/\s+/g,' ').trim();
+const wmod=q=>q[1]==='r'?q[4]:q[3],walt=q=>q[1]==='r'?(q[5]||[]):(q[4]||[]),wprm=q=>q[1]==='r'?q[2]:q[2],wsrc=q=>q[1]==='r'?q[3]:'';
+const wall=q=>[wmod(q)].concat(walt(q));
+const wok=(q,s)=>{const n=wxn(s);return wall(q).some(a=>wxn(a)===n)};
+const wtokOK=q=>{const t=wmod(q).split(' ');return t.length>=3&&t.length<=9&&t.every((x,i)=>i===t.length-1||!/\./.test(x))};
+function WR(){const w=S.wr=S.wr||{};w.d=w.d||{};w.h=w.h||{};w.sn=w.sn||{};w.st=w.st||0;w.lg=w.lg||[];return w}
+function wRec(){const w=WR(),r=k=>{const x=(w.h[k]||'').slice(-10);return x.length>=5&&(x.split('').filter(c=>c==='o').length/x.length)>=.8};return r(2)?3:r(1)?2:1}
+function wPick(lv){const w=WR(),idx=WQ.map((q,i)=>i).filter(i=>{const q=WQ[i];return lv===2?q[1]==='r':q[1]==='j'&&(lv!==1||wtokOK(q))});
+ const sc=i=>(w.sn[lv+':'+i]||0)*10+(tstate(WQ[i][0])[0]===1?-5:0)+Math.random()*6;
+ const out=[],us=new Set();idx.sort((a,b)=>sc(a)-sc(b));
+ idx.forEach(i=>{if(out.length<5&&!us.has(WQ[i][0])){out.push(i);us.add(WQ[i][0])}});
+ idx.forEach(i=>{if(out.length<5&&!out.includes(i))out.push(i)});return shuf(out)}
+let ws=null,wdone=false;
+function wChoose(){
+ const ov=h('div','ov'),sh=h('div','sheet');document.body.append(ov);ov.append(sh);ov.onclick=e=>{if(e.target===ov)ov.remove()};
+ const rec=wRec(),w=WR(),td=w.d[today()]||{};
+ sh.append(h('h2',0,'作文チャレンジ'),h('p',0,'やる気のある日に、ぜひ。5問で★が1つ。やらなくても大丈夫です。'));
+ if(td.done)sh.append(h('p','note','今日は ★ を獲得済み。もう1セット、挑戦できます。'));
+ WLB.forEach((n,i)=>{const b=h('button',i+1===rec?'main':'ghost','');b.style.cssText='width:100%;margin-top:8px;text-align:left;padding:12px 16px';
+  b.append(h('span',0,'Lv'+(i+1)+'　'+n+(i+1===rec?'　おすすめ':'')),h('br'),h('small',0,WSUB[i]));b.querySelector('small').style.cssText='font-weight:400;opacity:.8';
+  b.onclick=()=>{ov.remove();wStart(i+1)};sh.append(b)});
+ const c=h('button','ghost','やめておく');c.style.cssText='width:100%;margin-top:8px';c.onclick=()=>ov.remove();sh.append(c)}
+function wStart(lv){atHome=0;curTab='home';ws={lv:lv,qs:wPick(lv),i:0,res:[],log:[],t0:Date.now()};wShow()}
+function wType(c,go){
+ let v='',sf=0,i,kbd={};
+ const touch=matchMedia('(pointer:coarse)').matches||('ontouchstart' in window)||/[?&]kb=1/.test(location.search);
+ const b=h('button','main','答え合わせ');
+ if(touch){
+  i=h('div','tin');i.setAttribute('role','textbox');i.setAttribute('aria-label','答え');
+  const draw2=()=>{i.innerHTML='';if(!v){i.append(h('span','cr'),h('span','ph','ここに英語で書く'))}else{i.append(document.createTextNode(v),h('span','cr'))}kbd.sh.classList.toggle('on',!!sf)};
+  const press=k=>{if(wdone)return;v+=sf&&/[a-z]/.test(k)?k.toUpperCase():k;sf=0;draw2()};
+  const kb=h('div','kb');
+  const row=(cls,keys)=>{const r=h('div','kr '+cls);keys.forEach(k=>{if(k.el)r.append(k.el);else{const e=h('button','key',k);e.type='button';e.setAttribute('aria-label',k);e.onclick=()=>press(k);r.append(e)}});kb.append(r)};
+  const mk=(t,cls,fn,al)=>{const e=h('button','key '+cls,t);e.type='button';e.setAttribute('aria-label',al||t);e.onclick=()=>{if(!wdone)fn()};return e};
+  kbd.sh=mk('⇧','w15',()=>{sf=sf?0:1;draw2()},'シフト');
+  const bs=mk('⌫','w15',()=>{v=v.slice(0,-1);draw2()},'1文字消す'),sp=mk('スペース','sp',()=>{if(v&&!/ $/.test(v)){v+=' ';draw2()}},'スペース');
+  row('',[...'qwertyuiop']);row('r2',[...'asdfghjkl']);row('',[{el:kbd.sh},...'zxcvbnm',{el:bs}]);row('',[',',"'",{el:sp},'.','?']);
+  b.onclick=()=>{if(!wdone&&/ $/.test(v)){v=v.replace(/ +$/,'');draw2();return}if(!wdone&&v.trim())go(v.trim())};draw2();c.append(i,kb,b);
+ }else{
+  i=h('input');['autocapitalize:none','lang:en','inputmode:text','enterkeyhint:done','autocomplete:off','autocorrect:off','spellcheck:false','aria-label:答え'].forEach(x=>{const [k,val]=x.split(':');i.setAttribute(k,val)});
+  const g=()=>{if(!wdone&&i.value.trim())go(i.value.trim())};b.onclick=g;i.onkeydown=e=>{if(e.key==='Enter')g()};c.append(i,b);setTimeout(()=>i.focus(),50)}}
+function wShow(){
+ setTabbar(false);app.className='';app.innerHTML='';wdone=false;
+ if(ws.i>=ws.qs.length)return wResult();
+ const q=WQ[ws.qs[ws.i]],lv=ws.lv;
+ const d=h('div','dots');ws.qs.forEach((_,k)=>d.append(h('i',k<ws.res.length?(ws.res[k]==='ok'?'ok':ws.res[k]==='near'?'dk':'ng'):k===ws.i?'cur':'')));
+ const top=h('div','top'),xb=h('button','x','×');xb.setAttribute('aria-label','ここでやめる');
+ xb.onclick=()=>{curTab='home';home()};top.append(d,xb);app.append(top);
+ const c=h('div','card');c.append(h('p','sub','作文チャレンジ　Lv'+lv+'　'+WLB[lv-1]));
+ if(q[1]==='r'){c.append(h('p','note',q[2]),h('p','q',q[3]))}else c.append(h('p','q',q[2].replace(/^「|」$/g,'')));
+ if(lv===1){
+  const bt=h('div','built'),pl=h('div','pool'),pk=[],toks=wmod(q).split(' '),EP=wmod(q).slice(-1),dp=k=>{const t=toks[k].replace(/[.?!]$/,'');return /^I($|')/.test(t)||WNP.has(t)?t:t.toLowerCase()},cap1=t=>t[0].toUpperCase()+t.slice(1);
+  const draw=()=>{bt.innerHTML='';pk.forEach((k,n)=>{const b=h('button','tok',n?dp(k):cap1(dp(k)));b.onclick=()=>{if(wdone)return;pk.splice(pk.indexOf(k),1);draw()};bt.append(b)});if(pk.length&&/[.?!]/.test(EP))bt.append(h('span','ep',EP));
+   [...pl.children].forEach(b=>b.disabled=pk.includes(+b.dataset.k))};
+  shuf(toks.map((_,k)=>k)).forEach(k=>{const b=h('button','tok',dp(k));b.dataset.k=k;b.onclick=()=>{if(wdone)return;pk.push(k);draw()};pl.append(b)});
+  const okb=h('button','main','答え合わせ');
+  okb.onclick=()=>{if(wdone||!pk.length)return;const m=cap1(pk.map(dp).join(' '))+(/[.?!]/.test(EP)?EP:'');wCheck(m)};
+  const rs=h('button','ghost','やりなおし');rs.onclick=()=>{if(wdone)return;pk.length=0;draw()};
+  const un=h('button','ghost','↩ 1語');un.onclick=()=>{if(wdone)return;pk.pop();draw()};
+  const rw=h('div');rw.style.cssText='display:flex;gap:8px';okb.style.flex='1';rw.append(un,rs,okb);c.append(bt,pl,rw);
+ }else wType(c,wCheck);
+ const dkb=h('button','ghost dkb','わからない（模範を見る）');dkb.onclick=()=>{if(!wdone)wFin('dk','')};c.append(dkb);
+ const fb=h('div');fb.id='fb';c.append(fb);app.append(c)}
+function wCheck(m){const q=WQ[ws.qs[ws.i]];if(wok(q,m))return wFin('ok',m);if(ws.lv===1)return wFin('ng',m);wSelf(m)}
+function wSelf(m){wdone=true;const q=WQ[ws.qs[ws.i]],fb=document.getElementById('fb');
+ document.querySelectorAll('.main,.ghost,.key,.tok,input').forEach(e=>e.disabled=true);document.querySelectorAll('.dkb').forEach(e=>e.style.display='none');
+ fb.className='fb';fb.innerHTML='';fb.append(h('h2',0,'見くらべてみよう'),h('p',0,'あなたの答え：'+m),h('p',0,'模範解答：'+wmod(q)));
+ const al=walt(q);if(al.length)fb.append(h('p','note','ほかの書き方：'+al.join(' ／ ')));
+ fb.append(h('p',0,'意味が同じで、文法もあっていれば「できた」。ちがうところがあれば「おしい」。'));
+ [['ok','同じ意味で、書けた'],['near','おしい（少しちがう）'],['ng','ちがった']].forEach(([k,t])=>{const b=h('button',k==='ok'?'main':'ghost',t);b.style.cssText='width:100%;margin-top:8px';b.onclick=()=>{wdone=false;wFin(k,m,1)};fb.append(b)})}
+function wFin(kind,mine,self){
+ wdone=true;const q=WQ[ws.qs[ws.i]],lv=ws.lv,w=WR(),ix=ws.qs[ws.i];
+ const dr=w.d[today()]=w.d[today()]||{n:0,ok:0,nr:0,ng:0,dk:0};dr.n++;if(kind==='ok')dr.ok++;else if(kind==='near')dr.nr++;else if(kind==='dk')dr.dk++;else dr.ng++;
+ w.h[lv]=((w.h[lv]||'')+(kind==='ok'?'o':kind==='near'?'n':'x')).slice(-10);w.sn[lv+':'+ix]=(w.sn[lv+':'+ix]||0)+1;
+ w.lg.push({d:today(),u:q[0],lv:lv,p:wprm(q)+(q[1]==='r'?' '+q[3]:''),a:mine||'',m:wmod(q),k:kind,s:self?1:0});if(w.lg.length>80)w.lg=w.lg.slice(-80);
+ ws.res.push(kind);ws.log.push({q:q,kind:kind,mine:mine});save();
+ document.querySelectorAll('.main,.ghost,.key,.tok,input').forEach(e=>e.disabled=true);document.querySelectorAll('.dkb').forEach(e=>e.style.display='none');
+ const fb=document.getElementById('fb');fb.className='fb '+(kind==='ok'?'ok':kind==='dk'?'dk':'ng');fb.innerHTML='';
+ {const h2=h('h2',0,kind==='ok'?'○ できた':kind==='near'?'△ おしい':kind==='dk'?'「わからない」と言えました':'× ちがった');h2.append(h('span','tg s'+tstate(q[0])[0],tname(q[0])+'｜'+tlbl(q[0])));fb.append(h2)}
+ if(kind!=='dk'&&mine)fb.append(h('p',0,'あなたの答え：'+mine));
+ if(kind!=='ok')fb.append(h('p',0,'模範解答：'+wmod(q)));
+ if(kind==='ok'){const a=wall(q).find(x=>wxn(x)===wxn(mine))||wmod(q),aw=a.replace(/[’‘]/g,"'").split(/\s+/),mw=mine.replace(/[’‘]/g,"'").split(/\s+/),notes=[];
+  if(!/^[A-Z]/.test(mine))notes.push('文のはじめは大文字');
+  if(/[.?!]$/.test(a)&&!/[.?!]$/.test(mine))notes.push('文の終わりに '+a.slice(-1));
+  if(aw.length===mw.length){const miss=[];aw.forEach((x,k)=>{if(k&&/^[A-Z]/.test(x)&&mw[k][0]!==x[0])miss.push(x.replace(/[.?!,]$/,''))});if(miss.length)notes.push('大文字にしよう：'+miss.join('、'))}
+  if(notes.length)fb.append(h('p','note','気をつけよう：'+notes.join('　／　')));
+  const al=wall(q).filter(x=>wxn(x)!==wxn(mine));if(al.length)fb.append(h('p','note','ほかの書き方：'+al.slice(0,2).join(' ／ ')))}
+ if(kind!=='ok'){const x=TX[q[0]];if(x){const wy=h('div','why');wy.append(h('b',0,'考え方　'),document.createTextNode(x.r));fb.append(wy)}}
+ if(kind==='dk')fb.append(h('p',0,'正直に言えるのは、力がつく一歩です。'));
+ const n=h('button','main',ws.i===ws.qs.length-1?'結果を見る':'次へ');n.style.marginTop='8px';n.onclick=()=>{ws.i++;wShow();scrollTo(0,0)};fb.append(n);n.focus()}
+function wResult(){
+ setTabbar(false);app.className='';app.innerHTML='';const w=WR(),dr=w.d[today()]||{},cnt=k=>ws.res.filter(x=>x===k).length;
+ let star=0;if(!dr.done){dr.done=1;w.st++;star=1;w.d[today()]=dr}
+ ev('wr',{n:ws.res.length,ok:cnt('ok'),ng:cnt('ng')+cnt('near'),dk:cnt('dk'),s:star});save();
+ app.append(h('h1',0,'作文チャレンジ'));
+ const c=h('div','card');c.append(h('p','sub','Lv'+ws.lv+'　'+WLB[ws.lv-1]),h('p','big',cnt('ok')+' / '+ws.res.length+' できた'));
+ c.append(h('p','sub',star?'★ 作文★をひとつ獲得！（これまで '+w.st+' 個）':'おつかれさま。今日の作文★は獲得済みです。'));
+ const mn=cnt('near'),mg=cnt('ng'),md=cnt('dk');if(mn||mg||md)c.append(h('p','note',[mn?'おしい '+mn:'',mg?'ちがった '+mg:'',md?'わからない '+md:''].filter(Boolean).join('　')));
+ app.append(c);
+ const lc=h('div','card');lc.append(h('p','sub','今日の文'));
+ ws.log.forEach(l=>{const q=l.q,p=h('div');p.style.cssText='margin:0 0 12px';p.append(h('p','hl',(l.kind==='ok'?'○ ':l.kind==='near'?'△ ':l.kind==='dk'?'？ ':'× ')+(q[1]==='r'?q[2]+' '+q[3]:q[2])));
+  if(l.kind!=='ok'&&l.mine)p.append(h('p','note','あなた：'+l.mine));p.append(h('p','note','模範：'+wmod(q)));lc.append(p)});
+ app.append(lc);
+ const again=h('button','main','もう5問、挑戦する');again.onclick=()=>wStart(ws.lv);const hm=h('button','ghost','ホームへ');hm.style.cssText='width:100%;margin-top:8px';hm.onclick=()=>{curTab='home';home();scrollTo(0,0)};app.append(again,hm)}
 function home(){
  atHome=1;app.innerHTML='';const P={home:[],log:[],med:[],set:[]};setTabbar(true);app.className='tabs';app.append(h('h1',0,{home:'Tip-off',log:'記録',med:'メダル',set:'設定'}[curTab]));
  const m=mon(),wd=Object.keys(S.d).filter(k=>k>=wk()&&S.d[k].done).length;
@@ -1086,15 +1316,18 @@ function home(){
  const dr0=S.d[today()]||{},n0=(dr0.ok||0)+(dr0.dk||0)+(dr0.ng||0),goal=10,pc=Math.min(1,n0/goal);
  const NS='http://www.w3.org/2000/svg';const [stk,bst]=streakInfo();
  {const cb=campBanner();if(cb)P.home.push(cb)}
- P.home.push(readinessCard(stk));
  const nm=nextMedal(),nc=h('div','card nx');
  if(nm){const hd=h('div','nxh'),im=medalImg(nm.m,nm.i,60),tx=h('div','nxt');
-  tx.append(h('p','nxe','NEXT MEDAL'),h('p','nxn',nm.m.n+'　'+TL[nm.i]),h('p','nxr','あと '+nm.rem+' '+nm.m.u));hd.append(im,tx);
+  tx.append(h('p','nxe','NEXT MEDAL'),h('p','nxn',nm.m.n+'　'+TL[nm.i]),(()=>{const q=h('p','nxr'),t=nmText(nm),k=t.indexOf(TL[nm.i]+'メダル'),g=h('span','nxg',t.slice(k));q.append(t.slice(0,k),g);return q})());hd.append(im,tx);
   const bar=h('div','nxb'),fl=h('i');fl.style.width=Math.max(4,Math.round(nm.pr*100))+'%';bar.append(fl);
-  nc.append(hd,bar,h('p','nxc',nm.m.c+'：'+nm.v+' / '+nm.nx))}
+  nc.append(hd,bar)}
  else nc.append(h('p','nxe','NEXT MEDAL'),h('p','nxn','すべての段階を、達成しました'));
  P.home.push(nc);
-
+ const st=h('div','st2'),nA=h('div'),nB=h('div');
+ const tk=Object.keys(T),nb=tk.filter(k=>{const t=tstate(k);return t[0]>=2&&!t[2]}).length,nmx=tk.filter(k=>tstate(k)[0]===3).length;
+ nA.append(h('p','sl2','バッチリの単元'),h('p','sv2',nb+' / '+tk.length),h('p','sn2','マスター '+nmx+' 個'));
+ nB.append(h('p','sl2','連続'),h('p','sv2',stk+' 日'),h('p','sn2','最高 '+bst+' 日'));
+ st.append(nA,nB);P.home.push(st);
 
  const ds=Object.keys(S.d),acc=(a,b)=>{let o=0,t=0;ds.forEach(k=>{if(k>=a&&k<b){const r=S.d[k];o+=r.ok||0;t+=(r.ok||0)+(r.dk||0)+(r.ng||0)}});return[o,t]};
  const pm=new Date(wk()+'T00:00:00');pm.setDate(pm.getDate()-7);
@@ -1128,7 +1361,7 @@ function home(){
   const w=h('div','sw');const c1=h('div','st'+(dn?' on':rst[k]?' rest':'')+(k===today()?' today':''),dn?'✓':rst[k]?'休':'');
   w.append(c1,h('small',0,l));stRow.append(w)});
  cm.append(h('p','sub',wkd>=5?'今週のスタンプ：コンプ！':'今週のスタンプ：あと '+(5-wkd)+' 日でコンプ'),stRow);
- const cap=h('div','cap');cap.append(h('span','note','今月 '+m.t.toLocaleString()+' pt'+((S.stars||0)?'　★ '+((S.stars%5)||5)+' / 5':'')));
+ const cap=h('div','cap');cap.append(h('span','note','今月 '+m.t.toLocaleString()+' pt'+((S.stars||0)?'　★ '+((S.stars%5)||5)+' / 5':'')+(((S.wr&&S.wr.st)||0)?'　作文★ '+S.wr.st:'')));
  const dnToday=S.d[today()]&&S.d[today()].done,restToday=rst[today()];
  if(restToday&&!dnToday)cap.append(h('span','note','今日はお休み'));
  else if(!dnToday&&restUsedThisWeek()<1){const rb=h('button','link','今日はお休みにする');
@@ -1141,7 +1374,8 @@ function home(){
  cm.append(cap);P.home.push(cm);
  const wkd2=isWE()&&!dnToday;const go=h('button','main',dnToday?'延長戦に挑む  ★':wkd2?'週末の振り返りをはじめる':'今日の10問をはじめる');go.onclick=()=>wkd2?start(false,null,true):start(!!dnToday);
  P.home.push(go);
- if(dnToday){const tb=h('button','ghost','単元を選んで特訓する');tb.style.cssText='width:100%;margin-top:10px';tb.onclick=()=>choose(true);P.home.push(tb)}
+ {const row=h('div','wrow');if(dnToday){const tb=h('button','ghost','単元を選んで特訓');tb.onclick=()=>choose(true);row.append(tb)}
+  const wb=h('button','ghost','作文チャレンジ ✍');wb.onclick=wChoose;row.append(wb);P.home.push(row)}
  const rv=Object.keys(S.t).filter(k=>S.t[k].rev);
  const r=h('div','card');
  const rl=h('button','ghost','もういちど '+rv.length+' 単元  ›');rl.style.cssText='width:100%;margin-top:10px';rl.onclick=()=>{curTab='log';home();scrollTo(0,0)};
@@ -1534,19 +1768,21 @@ function unitShelf(){const me=S.me||{},c=h('div','card shelf');let nb=0,nm=0;UM.
  c.append(h('p','eye','UNITS'),h('p','sub','単元メダル'),r);
  const tiles=UM.map(u=>{const ms=MDB['unit_'+u[0]+'_master'],bt=MDB['unit_'+u[0]+'_batchiri'],gm=!!me[ms.id],gb=!!me[bt.id],m=gm?ms:bt;return wallTile(m,gm||gb?0:-1,()=>medalSheet(m,0,false,null),44)});
  c.append(wallBox(tiles,7));return c}
-const VER='20261210220126';
+const VER='20261210232415';
 {try{fetch('about:blank?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j&&j.v&&j.v!==VER&&sessionStorage.getItem('eg1v')!==j.v){sessionStorage.setItem('eg1v',j.v);location.replace(location.pathname+'?v='+j.v)}}).catch(()=>{})}catch(e){}}
 
-{const d=document.createElement('div');d.className='demo';d.innerHTML='<b>確認用：状態を切り替えて見る</b>';
-const dd=n=>dk(new Date(Date.now()-n*864e5));
-const hs=(label,f)=>{const b=document.createElement('button');b.textContent=label;b.onclick=()=>{document.querySelectorAll('.ov').forEach(e=>e.remove());S.seen=1;S.cp={};S.d={};S.me={};S.mc={};S.sq={};S.t={};f();save();curTab='home';home();scrollTo(0,0)};d.append(b)};
-const days=(n,ok,ng,from)=>{for(let i=from||1;i<from+n;i++)S.d[dd(i)]={q:10,ok:ok,dk:1,ng:ng,done:1}};
-const th=(n,ms,wk)=>Object.keys(T).forEach((k,i)=>{if(i<n)S.t[k]={h:'oooooooo',n:10,c:10,dd:4,ms:i<ms?1:0};else if(i<n+wk)S.t[k]={h:'xxoxxoxo',n:8,c:3,dd:3}});
-hs('初日',()=>{});
-hs('5日目',()=>{days(5,8,1,1);th(4,0,4)});
-hs('中盤',()=>{days(5,8,1,1);days(5,7,2,8);th(12,3,6)});
-hs('進んだ',()=>{days(5,9,0,1);days(5,7,2,8);th(28,10,6)});
-const x=document.createElement('button');x.textContent='×';x.onclick=()=>d.remove();d.append(x);document.body.append(d)}
+(function(){const css=document.createElement('style');css.textContent='.demo{position:fixed;top:0;left:0;right:0;z-index:99999;background:#f60;color:#fff;font:12px/1.4 sans-serif;padding:6px 8px;text-align:center}.demo button{margin:2px;padding:4px 8px;border-radius:6px;border:0;background:#fff;color:#000;font-size:12px}body{padding-top:96px}';document.head.append(css);
+const d=document.createElement('div');d.className='demo';d.append('確認用ページ（本番とは別のデータです）　');
+const dd=n=>{const x=new Date(Date.now()-n*864e5);return dk(x)};
+const hs=(label,f)=>{const b=document.createElement('button');b.textContent=label;b.onclick=()=>{document.querySelectorAll('.ov').forEach(e=>e.remove());S.seen=1;S.d={};S.me={};S.mc={};S.sq={};S.wr=null;f();save();curTab='home';home();scrollTo(0,0)};d.append(b)};
+const base=()=>{for(let i=1;i<=5;i++)S.d[dd(i)]={q:10,ok:8,dk:1,ng:1,done:1};Object.keys(T).slice(0,6).forEach(k=>S.t[k]={h:'ooxooooo',n:8,c:7,dd:3})};
+hs('ホーム:初日',()=>{});
+hs('ホーム:今日10問済み',()=>{base();S.d[dd(0)]={q:10,ok:8,dk:1,ng:1,done:1}});
+hs('作文★あり',()=>{base();S.d[dd(0)]={q:10,ok:8,dk:1,ng:1,done:1};WR().st=3;WR().h[1]='oooooooox';});
+const go=(lv)=>{const b=document.createElement('button');b.textContent='Lv'+lv+'をすぐ試す';b.onclick=()=>{document.querySelectorAll('.ov').forEach(e=>e.remove());S.seen=1;wStart(lv)};d.append(b)};
+go(1);go(2);go(3);
+const x=document.createElement('button');x.textContent='×';x.onclick=()=>{d.remove();document.body.style.paddingTop=0};d.append(x);document.body.append(d)})();
+
 home();flush();hDay=today();
 {let lastChk=0;document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible'||!atHome||document.querySelector('.ov'))return;
  try{if(hDay&&hDay!==today()){hDay=today();curTab='home';home();scrollTo(0,0)}}catch(e){}
