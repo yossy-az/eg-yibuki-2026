@@ -1367,7 +1367,7 @@ function home(){
  c.append(h('p','sub','今月の合計'),h('p','big',m.t.toLocaleString()+' pt'));
  c.append(h('p','sub','今週のスタンプ：'+wd+' 日（5日でコンプ）'));
  c.append(h('p','sub','セットのボーナスは、正解数に応じて増えます。月に20日取り組むと、特別ボーナスもあります。'));
- P.log.push(c);P.med.push(shelfCard());P.med.push(unitShelf());P.med.push(ucShelf());
+ P.log.push(c);P.med.push(shelfCard());P.med.push(unitShelf());
  const cm=h('div','card');cm.style.padding='10px 14px';
  const stRow=h('div','stamps'),wkd=Object.keys(S.d).filter(k=>k>=wk()&&k<addDays(wk(),7)&&S.d[k].done).length,rst=S.rest||{};
  ['月','火','水','木','金','土','日'].forEach((l,i)=>{const k=addDays(wk(),i),dn=S.d[k]&&S.d[k].done;
@@ -1783,9 +1783,9 @@ function medalPop(list,i){i=i||0;if(i>=list.length)return;const [id,t]=list[i];m
 const wallVis=m=>gotM(m)||(!m.hid&&!m.p&&!m.off&&(!m.vis||m.vis()));
 function hiTier(m){const me=S.me||{};if(m.t!==4)return gotM(m)?0:-1;const v=me[m.id]||{};for(let i=3;i>=0;i--)if(v[TIERS[i]])return i;return -1}
 function wallTile(m,hi,onTap,w){const b=h('button','wt'+(hi<0?' em':''));b.type='button';b.setAttribute('aria-label',m.n+(hi<0?'（まだ）':''));const im=medalImg(m,hi<0?0:hi,w);im.loading='lazy';im.decoding='async';b.append(im);b.onclick=onTap;return b}
-function wallBox(tiles,per){const w=h('div','wall');let seed=tiles.length*7919+13;const rnd=()=>{seed=(seed*1103515245+12345)%2147483648;return seed/2147483648};
+function wallBox(tiles,per,ctr){const w=h('div','wall');let seed=tiles.length*7919+13;const rnd=()=>{seed=(seed*1103515245+12345)%2147483648;return seed/2147483648};
  for(let i=0,r=0;i<tiles.length;r++){const n=r%2?per-1:per,part=tiles.slice(i,i+n),row=h('div','wr'+(r%2?' od':''));
-  let pos=part.map((_,k)=>k);if(part.length<n){const sl=[...Array(n).keys()];for(let k=n-1;k>0;k--){const q=Math.floor(rnd()*(k+1));[sl[k],sl[q]]=[sl[q],sl[k]]}pos=sl.slice(0,part.length).sort((a,b)=>a-b)}
+  let pos=part.map((_,k)=>k);if(part.length<n&&ctr){const st=Math.floor((n-part.length)/2);pos=part.map((_,k)=>st+k)}else if(part.length<n){const sl=[...Array(n).keys()];for(let k=n-1;k>0;k--){const q=Math.floor(rnd()*(k+1));[sl[k],sl[q]]=[sl[q],sl[k]]}pos=sl.slice(0,part.length).sort((a,b)=>a-b)}
   for(let k=0;k<n;k++){const x=pos.indexOf(k);row.append(x>=0?part[x]:h('div','wt wsp'))}
   w.append(row);i+=n}return w}
 function secretSheet(){const ov=h('div','ov'),sh=h('div','sheet mp');document.body.append(ov);ov.append(sh);ov.onclick=e=>{if(e.target===ov)ov.remove()};const q=h('div','wq','？');q.style.cssText='font-size:64px;opacity:.5';sh.append(q,h('h2',0,'ひみつのメダル'),h('p','note','どんな日に取れるかは、ひみつ。いつものがんばりの中で、ふと手に入るかも。'));const b=h('button','main','とじる');b.style.marginTop='12px';b.onclick=()=>ov.remove();sh.append(b)}
@@ -1801,17 +1801,14 @@ function shelfCard(){
  c.append(wallBox(items.map(x=>x[1]()),7));
  return c}
 
-function ucShelf(){const me=S.me||{},c=h('div','card shelf'),L=MD.filter(m=>m.uc);
- c.append(h('p','eye','UNIT CLEAR'),h('p','sub','教科書 Unitクリア'),h('p','ush',L.filter(m=>me[m.id]).length+' / '+L.length));
- ['1','2'].forEach(g=>{c.append(h('p','sgl','中'+g));const tl=L.filter(m=>m.f[1]===g).map(m=>wallTile(m,me[m.id]?0:-1,()=>medalSheet(m,0,false,null),44));[tl.slice(0,4),tl.slice(4)].forEach(p=>{const r=h('div');r.style.cssText='display:flex;justify-content:center;gap:10px;margin:4px 0';p.forEach(x=>r.append(x));c.append(r)})});return c}
 function unitShelf(){const me=S.me||{},c=h('div','card shelf');let nb=0,nm=0;UM.forEach(u=>{if(me['unit_'+u[0]+'_batchiri'])nb++;if(me['unit_'+u[0]+'_master'])nm++});
- const r=h('div');r.style.cssText='display:flex;gap:32px;justify-content:center';[['バッチリ',nb],['マスター',nm]].forEach(([l,v])=>{const d=h('div');d.append(h('p','sgl',l),h('p','ush',v+' / '+UM.length));r.append(d)});
+ const r=h('div');r.style.cssText='display:flex;gap:22px;justify-content:center';const UCL=MD.filter(m=>m.uc);[['バッチリ',nb,UM.length],['マスター',nm,UM.length],['Unitクリア',UCL.filter(m=>me[m.id]).length,UCL.length]].forEach(([l,v,t])=>{const d=h('div');d.append(h('p','sgl',l),h('p','ush',v+' / '+t));r.append(d)});
  c.append(h('p','eye','UNITS'),h('p','sub','単元メダル'),r);
  const tiles=UM.map(u=>{const ms=MDB['unit_'+u[0]+'_master'],bt=MDB['unit_'+u[0]+'_batchiri'],gm=!!me[ms.id],gb=!!me[bt.id],m=gm?ms:bt;return wallTile(m,gm||gb?0:-1,()=>medalSheet(m,0,false,null),44)});
- c.append(wallBox(tiles,7));return c}
+ UCL.forEach(m=>tiles.push(wallTile(m,me[m.id]?0:-1,()=>medalSheet(m,0,false,null),44)));
+ c.append(wallBox(tiles,7,1));return c}
 const VER='20261211153954';
 {try{fetch('about:blank?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j&&j.v&&j.v!==VER&&sessionStorage.getItem('eg1v')!==j.v){sessionStorage.setItem('eg1v',j.v);location.replace(location.pathname+'?v='+j.v)}}).catch(()=>{})}catch(e){}}
-
 (function(){const css=document.createElement('style');css.textContent='.demo{position:fixed;top:0;left:0;right:0;z-index:99999;background:#f60;color:#fff;font:12px/1.4 sans-serif;padding:6px 8px;text-align:center}.demo button{margin:2px;padding:4px 8px;border-radius:6px;border:0;background:#fff;color:#000;font-size:12px}body{padding-top:84px}';document.head.append(css);
 const d=document.createElement('div');d.className='demo';d.append('確認用ページ（本番とは別のデータ）　');
 const b=(l,f)=>{const x=document.createElement('button');x.textContent=l;x.onclick=()=>{document.querySelectorAll('.ov').forEach(e=>e.remove());S.seen=1;f();save();home();scrollTo(0,0)};d.append(x)};
