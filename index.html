@@ -1320,7 +1320,7 @@ function wResult(){
 function unitsOf(k){let g='';const o=[];T[k][1].split('・').forEach(x=>{const m=x.match(/^(中[12]) U(\d+)$/);if(m){g=m[1];o.push(g.slice(1)+'-'+m[2])}else{const n=x.match(/^U(\d+)$/);if(n)o.push(g.slice(1)+'-'+n[1])}});if(!o.length){const m=T[k][1].match(/^中([12])$/);if(m)o.push(m[1]+'-0')}return o}
 function applySU(){const su=S.su||[];S.sel=su.length?Object.keys(T).filter(k=>unitsOf(k).some(u=>su.includes(u)||(/-0$/.test(u)&&su.some(x=>x[0]===u[0])))):Object.keys(T);if(!S.sel.length)S.sel=Object.keys(T)}
 function home(){
- atHome=1;app.innerHTML='';const P={home:[],log:[],med:[],set:[]};setTabbar(true);app.className='tabs';const YN=(S.nm&&S.nm.a)?S.nm.a+'の':'';app.append(h('h1',0,{home:'Tip-off',log:YN+'記録',med:YN+'メダル',set:'設定'}[curTab]));
+ atHome=1;app.innerHTML='';const P={home:[],log:[],med:[],set:[]};setTabbar(true);app.className='tabs';
  const m=mon(),wd=Object.keys(S.d).filter(k=>k>=wk()&&S.d[k].done).length;
 
  if(!S.seen&&curTab==='home'){setTimeout(()=>{if(document.querySelector('.ov'))return;const ov=h('div','ov'),sh=h('div','sheet');
@@ -1456,13 +1456,12 @@ function home(){
   const cl=v=>{v=v.trim().replace(/\s+/g,' ');if(!/^[A-Za-z][A-Za-z \-]*$/.test(v))return '';return v.split(' ').map(w=>w[0].toUpperCase()+w.slice(1).toLowerCase()).join(' ')};
   const sb=h('button','ghost','保存する');sb.onclick=()=>{const a=cl(ia.value);if(ia.value.trim()&&!a){msg.textContent='ローマ字（a〜z）で入れてください。';return}const b=bm.value&&bd.value?bm.value+'-'+bd.value:'';if((bm.value||bd.value)&&!b){msg.textContent='月と日の両方を選んでください。';return}S.nm={};if(a)S.nm.a=a;if(b)S.nm.bd=b;save();location.reload()};
   nc.append(sb,msg);P.set.push(nc)}
- const bk=h('div','card');bk.append(h('p','sub','記録のバックアップ'));
+ const bk=h('div','card');bk.append(h('p','sub','HAND-OFF コード'));
  const ta=h('textarea');ta.rows=3;ta.setAttribute('aria-label','バックアップコード');ta.placeholder='ここにコードを貼ると、記録を復元できます';
  const b1=h('button','ghost','コードを作る'),b2=h('button','ghost','コードから復元');b2.style.marginLeft='8px';
  b1.onclick=()=>{try{ta.value=btoa(unescape(encodeURIComponent(JSON.stringify(S))));ta.select()}catch(e){ta.value='作れませんでした'}};
  b2.onclick=()=>{try{const o=JSON.parse(decodeURIComponent(escape(atob(ta.value.trim()))));if(o&&o.d&&o.t&&o.m){S=o;save();home()}else throw 0}catch(e){ta.value='';ta.placeholder='コードを読み取れませんでした'}};
  bk.append(ta,b1,b2);P.set.push(bk);
- P.set.push(h('p','note','記録はこのiPhoneの中に保存されます。機種変更や消去に備えて、ときどきコードを作って控えておくと安心です。間違えても、ヒントを使っても、ポイントは減りません。'));
  P[curTab].forEach(x=>app.append(x));
 }
 function choose(direct){
@@ -1808,7 +1807,7 @@ function unitShelf(){const me=S.me||{},c=h('div','card shelf');let nb=0,nm=0;UM.
  const tiles=UM.map(u=>{const ms=MDB['unit_'+u[0]+'_master'],bt=MDB['unit_'+u[0]+'_batchiri'],gm=!!me[ms.id],gb=!!me[bt.id],m=gm?ms:bt;return wallTile(m,gm||gb?0:-1,()=>medalSheet(m,0,false,null),44)});
  UCL.forEach(m=>tiles.push(wallTile(m,me[m.id]?0:-1,()=>medalSheet(m,0,false,null),44)));
  c.append(wallBox(tiles,7,1));return c}
-const VER='20261211223635';
+const VER='20261211224827';
 {try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j&&j.v&&j.v!==VER&&sessionStorage.getItem('eg1v')!==j.v){sessionStorage.setItem('eg1v',j.v);location.replace(location.pathname+'?v='+j.v)}}).catch(()=>{})}catch(e){}}
 home();flush();hDay=today();
 {let lastChk=0;document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible'||!atHome||document.querySelector('.ov'))return;
