@@ -134,7 +134,9 @@ ul{padding-left:20px;margin:6px 0}
 .shelf .rc{width:86px}.shelf .rc .rn{display:block;font-size:11px;font-weight:700;color:#e8ecf6;margin-top:6px;line-height:1.25}.shelf .rc .rd{display:block;font-size:10px;color:#9aa6bd;margin-top:2px;letter-spacing:.04em}
 .nx{padding-top:12px}.nxh{display:flex;gap:14px;align-items:center}.nxt{flex:1;min-width:0}.nxe{font-size:10px;letter-spacing:.26em;color:var(--ac);font-weight:700;margin:0}.nxn{font-size:15px;font-weight:700;margin:3px 0 0}.nxg{display:block;white-space:nowrap;color:var(--ac)}.nxr{font-size:16px;font-weight:800;margin:5px 0 0;line-height:1.4}.nxb{height:8px;border-radius:4px;background:var(--line);margin:12px 0 6px;overflow:hidden}.nxb i{display:block;height:100%;background:var(--ac);border-radius:4px}.nxc{font-size:12px;color:var(--sub);margin:0}.st2{display:flex;gap:10px;margin:0 0 10px}.st2>div{flex:1;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}.st2>div.dn{border-color:var(--ok);background:var(--okb)}.sl2{font-size:11px;color:var(--sub);margin:0}.sv2{font-size:20px;font-weight:800;margin:2px 0 0}.sn2{font-size:11px;color:var(--sub);margin:0}
 .cml2{color:var(--ac);letter-spacing:.1em}.cmm{text-align:center;margin:10px 0 4px}.sheet p.cml{font-size:21px;font-weight:800;color:var(--ac);letter-spacing:.12em;margin:8px 0 0}.sheet p.sgl{margin:12px 0 2px;color:var(--ac);font-weight:700;letter-spacing:.08em}
-.wrow{display:flex;gap:8px;margin-top:10px}.wrow .ghost{flex:1;margin:0;width:auto;padding-left:6px;padding-right:6px}.uchips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}.uch{min-width:68px;padding:9px 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);font-size:14px;font-weight:600}.uch.on{background:var(--ac);color:#fff;border-color:var(--ac)}.hl.mt{margin-top:16px}.tyq{background:#fff6e5;border:1px solid #f0c27a;border-radius:12px;padding:8px 10px;margin:8px 0 10px}.tyq p{margin:0 0 8px;font-weight:700;color:#8a4b00}</style>
+.wrow{display:flex;gap:8px;margin-top:10px}.wrow .ghost{flex:1;margin:0;width:auto;padding-left:6px;padding-right:6px}.uchips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}.uch{min-width:68px;padding:9px 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);font-size:14px;font-weight:600}.uch.on{background:var(--ac);color:#fff;border-color:var(--ac)}.hl.mt{margin-top:16px}.tyq{background:#fff6e5;border:1px solid #f0c27a;border-radius:12px;padding:8px 10px;margin:8px 0 10px}.tyq p{margin:0 0 8px;font-weight:700;color:#8a4b00}.key{height:46px}.kb{gap:6px;margin:6px -4px 16px}.kr{gap:4px}
+.tc{font-size:10.5px;letter-spacing:-.4px}.t4,.rc,.cal b,.sw small,.tile small,.sl2,.sn2{font-size:12px}.sl{font-size:11px}#tb button{font-size:12px}
+.shelf .eye,.nxe{font-size:11px}.shelf .eye2{font-size:11px}.shelf .rc .rn{font-size:12px}.shelf .rc .rd{font-size:11px}@media (max-height:700px){.key{height:40px}.kb{margin-bottom:30px}}</style>
 </head>
 <body>
 <div id="splash" role="img" aria-label="Tip-off"><div class="pv"><img src="tipoff-title-v6.jpg" alt=""></div><p class="tp">TAP TO START</p></div>
@@ -1625,7 +1627,7 @@ function fin(kind,mine){
  else{if(kind==='dk'&&!sess.tr)sess.earn+=add(3,'q');t.rev=1;t.s=0;t.l=''}
  if(sess.mbonus){sess.mbonus=0;sess.earn+=add(200,'m')}
  sess.res.push(kind);save();
- document.querySelectorAll('.opt,.main,.ghost,.tok,.key,input').forEach(e=>e.disabled=true);document.querySelectorAll('.dkb,.hbtn').forEach(e=>e.style.display='none');
+ document.querySelectorAll('.opt,.main,.ghost,.tok,.key,input').forEach(e=>e.disabled=true);document.querySelectorAll('.dkb,.hbtn,.kb,.pool').forEach(e=>e.style.display='none');[...document.querySelectorAll('button')].filter(b=>/^(答え合わせ|やりなおし|↩ 1語)$/.test(b.textContent.trim())&&!b.closest('#fb')).forEach(b=>b.style.display='none');
  const fb=document.getElementById('fb');fb.className='fb '+kind;
  {const h2=h('h2',0,kind==='ok'?'○ 正解':kind==='dk'?'「わからない」と言えました':'× 不正解');h2.append(h('span','tg s'+tstate(q[0])[0],tname(q[0])+'｜'+tlbl(q[0])));fb.append(h2)}
  if(kind==='ng'&&mine)fb.append(h('p',0,'あなたの答え：'+mine));
@@ -1636,7 +1638,8 @@ function fin(kind,mine){
   if(miss.length)fb.append(h('p','note','大文字にしよう：'+miss.join('、')+'（文のはじめ・I・国名や人名は大文字）'))}}
  {const w=h('div','why');w.append(h('b',0,'考え方　'),document.createTextNode(why(q)));if(why(q))fb.append(w)}
  {const x=TX[q[0]],rc=h('div','rule');if(x){rc.append(h('h3',0,'ルール'),h('p',0,x.r),h('h3',0,'例文'));x.e.forEach(e=>rc.append(h('p',0,'・'+e)));rc.append(h('h3',0,'まちがえやすい点'),h('p',0,x.m),h('h3',0,'覚え方'),h('p',0,x.k));
-  if(kind==='ok'){rc.style.display='none';const rb=h('button','ghost rb','ルールと例文を見る');rb.onclick=()=>{const o=rc.style.display==='none';rc.style.display=o?'block':'none';if(o){const sc=sess.scq=sess.scq||{},qi=Q.indexOf(q);if(!sc[qi]){sc[qi]=1;mcx().sc=(mcx().sc||0)+1;save()}}rb.textContent=o?'とじる':'ルールと例文を見る'};fb.append(rb)}
+  if(kind!=='ok'){const mw=h('div','why');mw.append(h('b',0,'まちがえやすい点　'),document.createTextNode(x.m));fb.append(mw)}
+  {rc.style.display='none';const rb=h('button','ghost rb','ルールと例文を見る');rb.onclick=()=>{const o=rc.style.display==='none';rc.style.display=o?'block':'none';if(o){const sc=sess.scq=sess.scq||{},qi=Q.indexOf(q);if(!sc[qi]){sc[qi]=1;mcx().sc=(mcx().sc||0)+1;save()}}rb.textContent=o?'とじる':'ルールと例文を見る'};fb.append(rb)}
   fb.append(rc)}else fb.append(h('p',0,ty[2]))}
  if(kind==='dk')fb.append(h('p',0,'正直に言えるのは、力がつく一歩です。'));
  if(kind!=='ok')fb.append(h('p','note','「'+tname(q[0])+'」は、あとでまた出てきます。'));
@@ -1826,7 +1829,7 @@ function unitShelf(){const me=S.me||{},c=h('div','card shelf');let nb=0,nm=0;UM.
  const tiles=UM.map(u=>{const ms=MDB['unit_'+u[0]+'_master'],bt=MDB['unit_'+u[0]+'_batchiri'],gm=!!me[ms.id],gb=!!me[bt.id],m=gm?ms:bt;return wallTile(m,gm||gb?0:-1,()=>medalSheet(m,0,false,null),44)});
  UCL.forEach(m=>tiles.push(wallTile(m,me[m.id]?0:-1,()=>medalSheet(m,0,false,null),44)));
  c.append(wallBox(tiles,7,1));return c}
-const VER='20261211232350';
+const VER='20261211233145';
 {try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j&&j.v&&j.v!==VER&&sessionStorage.getItem('eg1v')!==j.v){sessionStorage.setItem('eg1v',j.v);location.replace(location.pathname+'?v='+j.v)}}).catch(()=>{})}catch(e){}}
 home();flush();hDay=today();
 {let lastChk=0;document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible'||!atHome||document.querySelector('.ov'))return;
