@@ -50,7 +50,7 @@ ul{padding-left:20px;margin:6px 0}
 
 table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:right}th:first-child,td:first-child{text-align:left}
 .tag{display:inline-block;padding:1px 8px;border-radius:999px;background:var(--chip);font-size:12px}
-</style></head><body><main id="app"></main><script>
+.wrl p{margin:3px 0;line-height:1.45}</style></head><body><main id="app"></main><script>
 const TN={"a":"be動詞（am / is / are）（中1 U1・U4）","b":"三単現のs（中1 U6）","c":"do / does ＋ もとの形（中1 U2・U6）","d":"過去形（規則動詞）（中1 U7・中2 U1）","d2":"過去形（不規則動詞・was / were）（中1 U7・中2 U1）","e":"can・will・to のあと（中1 U1・中2 U3）","f":"不定詞（名詞的）want to ～（中2 U2）","f2":"動名詞（～ing）（中2 U2）","g":"現在進行形（中1 U8）","h":"疑問詞（中1 U3・U5）","i":"代名詞（I と me など）（中1）","j":"There is / are（中2 U4）","k":"未来（be going to / will）（中2 U3）","l":"must / have to / should（中2 U5）","n":"比較級（～er / more）（中2 U7）","n2":"最上級（the ～est / most）（中2 U7）","n3":"as ～ as（同じくらい）（中2 U7）","o":"受け身（中2 U8）","r":"命令文・Let's（中1 U5）","s":"過去進行形（中1 U8）","t":"It is ～ to …（中2 U5）","u":"want / make の使い方（中2 U8）","v":"過去の疑問文・否定文（中1 U7）","w":"Are you / Do you / Can you（中1 U2）","x":"3人称のbe動詞・Who・Is this（中1 U4）","m1":"when・that の文（中2 U1・U2）","m2":"if の文（中2 U3）","m3":"because の文（中2 U6）","p1":"不定詞（形容詞的用法）（中2 U4）","p2":"不定詞（目的・原因）（中2 U6）","q1":"look・sound ＋ 形容詞（中2 U1）","q2":"give・show ＋ 人 ＋ もの（中2 U4）","y1":"複数形（s / es）（中1 U3）","y2":"a / an / the（中1 U1）","y3":"my・your・his など（中1 U2）","y4":"前置詞（in / on / at）（中1 U6）","y5":"時刻・曜日・日付・数（中1 U5）","y6":"How ～?（数・値段・年れい）（中1 U6）","y7":"always・usually など（中1 U6）"};
 const RU='https://script.google.com/macros/s/AKfycbz71KO8YyiHU-PNM9xgq-9F03hInR2mvk8r37MgJ6z5xq_LNRBlCSpWg3QPx-saCrbDwg/exec';
 const app=document.getElementById('app');
@@ -113,6 +113,35 @@ const MN={"streak":"ストリーク","capital":"キャピタル","long-pass":"�
  for(let i=0;i<14;i++){const d=new Date(now);d.setDate(d.getDate()-i);const k=fmt(d),r=S.d[k]||{};
   const tr=h('tr');[k.slice(5),r.ok||0,r.dk||0,r.ng||0,r.done?'✓':'-'].forEach(x=>tr.append(h('td',0,x)));tb.append(tr)}
  c.append(tb);app.append(c);
+ {const w=S.wr||{},wd=w.d||{},lg=(w.lg||[]).slice().reverse();
+  c=h('div','card');c.append(h('p','sub','作文チャレンジ'));
+  const wds=Object.keys(wd).filter(k=>k.slice(0,7)===mo);
+  const tot=f=>Object.keys(wd).reduce((a,k)=>a+(wd[k][f]||0),0);
+  const N=tot('n');
+  if(!N){c.append(h('p','note','まだ記録がありません。作文チャレンジは任意です（1日5問）。'));app.append(c)}
+  else{
+   c.append(h('p',0,'今月 '+wds.length+' 日／作文★ 累計 '+(w.st||0)+' 個'));
+   c.append(h('p',0,'全期間 '+N+' 問：できた '+tot('ok')+'／おしい '+tot('nr')+'／ちがった '+tot('ng')+'／わからない '+tot('dk')));
+   const lv={1:[0,0],2:[0,0],3:[0,0]};(w.lg||[]).forEach(x=>{if(lv[x.lv]){lv[x.lv][1]++;if(x.k==='ok')lv[x.lv][0]++}});
+   const LN={1:'Lv1 並べかえ',2:'Lv2 書きかえ',3:'Lv3 和文英訳'};
+   c.append(h('p',0,'レベル別（直近の記録）：'+([1,2,3].filter(k=>lv[k][1]).map(k=>LN[k]+' '+lv[k][0]+'/'+lv[k][1]).join('　')||'—')));
+   const tb=h('table'),hd=h('tr');['日付','問','○','△','×','？'].forEach(x=>hd.append(h('th',0,x)));tb.append(hd);
+   let any=0;for(let i=0;i<14;i++){const d=new Date(now);d.setDate(d.getDate()-i);const k=fmt(d),r=wd[k];if(!r)continue;any=1;
+    const tr=h('tr');[k.slice(5),r.n||0,r.ok||0,r.nr||0,r.ng||0,r.dk||0].forEach(x=>tr.append(h('td',0,x)));tb.append(tr)}
+   if(any){c.append(h('p','sub','直近14日（取り組んだ日のみ）'),tb)}
+   c.append(h('p','note','○＝できた　△＝おしい　×＝ちがった　？＝わからない'));
+   app.append(c);
+   const c2=h('div','card');c2.append(h('p','sub','最近書いた文（新しい順・'+Math.min(15,lg.length)+' 件）'));
+   const KM={ok:'○ できた',near:'△ おしい',ng:'× ちがった',dk:'？ わからない'};
+   lg.slice(0,15).forEach(x=>{const b=h('div','wrl');b.style.cssText='border-top:1px solid #d3dae6;padding:8px 0';
+    b.append(h('p','note',x.d.slice(5).replace('-','/')+'　Lv'+x.lv+'　'+(KM[x.k]||x.k)+(x.s?'（自己評価）':'')));
+    b.append(h('p',0,'問題：'+x.p));
+    if(x.k!=='dk')b.append(h('p',0,'書いた文：'+(x.a||'（空欄）')));
+    if(x.k!=='ok'||x.s)b.append(h('p','note','模範：'+x.m));
+    c2.append(b)});
+   if(lg.length>15)c2.append(h('p','note','ほか '+(lg.length-15)+' 件（記録は直近80件まで）'));
+   c2.append(h('p','note','「自己評価」は、自動採点で一致しなかったとき、本人が模範と見くらべて選んだ結果です。'));
+   app.append(c2)}}
  c=h('div','card');c.append(h('p','sub','型ごとの状況（正解率の低い順）'));
  const tb2=h('table'),h2=h('tr');['型','回答','正解率','状態'].forEach(x=>h2.append(h('th',0,x)));tb2.append(h2);
  Object.keys(TN).filter(k=>S.t[k]&&S.t[k].n).sort((a,b)=>(S.t[a].c||0)/S.t[a].n-(S.t[b].c||0)/S.t[b].n).forEach(k=>{const t=S.t[k];
