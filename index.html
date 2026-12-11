@@ -45,9 +45,8 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--ac);outline-off
 
 #splash{position:fixed;inset:0;z-index:99;background:#3d7fb5;overflow:hidden;transition:opacity .5s}
 #splash.out{opacity:0;pointer-events:none}
-#splash .pv{position:absolute;left:50%;top:50%;width:max(100vw,calc(100vh * 672 / 1454));aspect-ratio:672/1454;transform:translate(-50%,-50%)}
-#splash .pz{position:absolute;inset:0;animation:kb 4s ease-out both}
-#splash .pz img{position:absolute;display:block;pointer-events:none}#splash .bgi{left:0;top:0;width:100%;height:100%}#splash .bal{left:49.256%;top:42.366%;width:25.744%;will-change:transform}#splash .nt{left:19.345%;top:68.776%;width:50.595%}#splash .tp{transition:opacity .25s}
+#splash .pv{position:absolute;inset:0;overflow:hidden}
+#splash img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;animation:kb 4s ease-out both}
 
 #splash .tp{z-index:2}
 #splash .sg{position:absolute;left:61.5%;top:48.4%;width:36%;aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(255,140,40,.55),rgba(255,140,40,0) 65%);mix-blend-mode:screen;animation:pl 1.4s ease-in-out infinite}
@@ -138,7 +137,7 @@ ul{padding-left:20px;margin:6px 0}
 .wrow{display:flex;gap:8px;margin-top:10px}.wrow .ghost{flex:1;margin:0;width:auto;padding-left:6px;padding-right:6px}.uchips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}.uch{min-width:68px;padding:9px 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);font-size:14px;font-weight:600}.uch.on{background:var(--ac);color:#fff;border-color:var(--ac)}.hl.mt{margin-top:16px}.tyq{background:#fff6e5;border:1px solid #f0c27a;border-radius:12px;padding:8px 10px;margin:8px 0 10px}.tyq p{margin:0 0 8px;font-weight:700;color:#8a4b00}</style>
 </head>
 <body>
-<div id="splash" role="img" aria-label="Tip-off"><div class="pv"><div class="pz"><img class="bgi" src="tipoff-title-v7.jpg" alt=""><img class="bal" src="title-ball.png" alt=""><img class="nt" src="title-net.png" alt=""></div></div><p class="tp">TAP TO START</p></div>
+<div id="splash" role="img" aria-label="Tip-off"><div class="pv"><img src="tipoff-title-v6.jpg" alt=""></div><p class="tp">TAP TO START</p></div>
 <main id="app"></main>
 <script>
 const T={
@@ -1827,21 +1826,14 @@ function unitShelf(){const me=S.me||{},c=h('div','card shelf');let nb=0,nm=0;UM.
  const tiles=UM.map(u=>{const ms=MDB['unit_'+u[0]+'_master'],bt=MDB['unit_'+u[0]+'_batchiri'],gm=!!me[ms.id],gb=!!me[bt.id],m=gm?ms:bt;return wallTile(m,gm||gb?0:-1,()=>medalSheet(m,0,false,null),44)});
  UCL.forEach(m=>tiles.push(wallTile(m,me[m.id]?0:-1,()=>medalSheet(m,0,false,null),44)));
  c.append(wallBox(tiles,7,1));return c}
-const VER='20261211231531';
+const VER='20261211232350';
 {try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j&&j.v&&j.v!==VER&&sessionStorage.getItem('eg1v')!==j.v){sessionStorage.setItem('eg1v',j.v);location.replace(location.pathname+'?v='+j.v)}}).catch(()=>{})}catch(e){}}
 home();flush();hDay=today();
 {let lastChk=0;document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible'||!atHome||document.querySelector('.ov'))return;
  try{if(hDay&&hDay!==today()){hDay=today();curTab='home';home();scrollTo(0,0)}}catch(e){}
  const n=Date.now();if(n-lastChk<60000)return;lastChk=n;
  try{fetch('version.json?t='+n,{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j&&j.v&&j.v!==VER&&atHome&&!document.querySelector('.ov')&&sessionStorage.getItem('eg1v')!==j.v){sessionStorage.setItem('eg1v',j.v);location.replace(location.pathname+'?v='+j.v)}}).catch(()=>{})}catch(e){}})}
-{const sp=document.getElementById('splash');let gone=0;const end=()=>{sp.classList.add('out');setTimeout(()=>sp.remove(),600)};
- sp.onclick=()=>{if(gone)return;gone=1;const bl=sp.querySelector('.bal'),nt=sp.querySelector('.nt'),pv=sp.querySelector('.pv'),tp=sp.querySelector('.tp');
-  if(!bl||!bl.animate||matchMedia('(prefers-reduced-motion: reduce)').matches)return end();
-  if(tp){tp.style.animation='none';tp.style.opacity=0}const k=pv.clientWidth/672,X=417.5,Y=702.5;
-  const f=(x,y,sc,r,o)=>({transform:'translate('+((x-X)*k).toFixed(1)+'px,'+((y-Y)*k).toFixed(1)+'px) rotate('+r+'deg) scale('+sc+')',opacity:o});
-  const a=bl.animate([Object.assign(f(417.5,702.5,1,0,1),{offset:0}),Object.assign(f(398,664,1.02,-40,1),{offset:.22}),Object.assign(f(318,985,.84,-170,1),{offset:.6}),Object.assign(f(311,1105,.8,-220,1),{offset:.78}),Object.assign(f(308,1200,.78,-245,1),{offset:.9}),Object.assign(f(306,1250,.77,-255,0),{offset:1})],{duration:1200,easing:'cubic-bezier(.42,0,.58,1)',fill:'forwards'});
-  if(nt)nt.animate([{transform:'none'},{transform:'none',offset:.62},{transform:'translateY('+(6*k).toFixed(1)+'px) scaleY(1.05)',offset:.76},{transform:'translateY('+(-2*k).toFixed(1)+'px)',offset:.9},{transform:'none'}],{duration:1200,easing:'ease-out'});
-  a.onfinish=()=>setTimeout(end,250);setTimeout(()=>{if(document.getElementById('splash'))end()},2500)}}
+{const sp=document.getElementById('splash');const go=()=>{sp.classList.add('out');setTimeout(()=>sp.remove(),600)};sp.onclick=go}
 </script>
 </body>
 </html>
