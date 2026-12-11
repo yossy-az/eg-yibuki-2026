@@ -61,18 +61,18 @@ function load(){let c='';try{c=localStorage.getItem('eg1parent')||''}catch(e){}r
 function decode(c){const o=JSON.parse(decodeURIComponent(escape(atob(c.trim()))));if(!(o&&o.d&&o.t&&o.m))throw 0;return o}
 function input(msg){
  app.innerHTML='';app.append(h('h1',0,'保護者用 進捗'));
- const c=h('div','card');c.append(h('p','sub','依吹さんのアプリの「記録のバックアップ」で「コードを作る」を押し、出てきたコードをここに貼ってください。'));
+ const c=h('div','card');c.append(h('p','sub','お子さんのアプリの「記録のバックアップ」で「コードを作る」を押し、出てきたコードをここに貼ってください。'));
  const ta=h('textarea');ta.rows=4;ta.placeholder='ここにコードを貼る';
  const b=h('button','main','記録を見る');
  b.onclick=()=>{try{const o=decode(ta.value);try{localStorage.setItem('eg1parent',ta.value.trim())}catch(e){}view(o)}catch(e){input('コードを読み取れませんでした。コピーし直してください。')}};
  c.append(ta,b);if(msg)c.append(h('p','note',msg));
- if(RU){const c2=h('div','card');c2.append(h('p','sub','リモート確認（おすすめ）'),h('p','note','閲覧用の合言葉を入れると、依吹さんの端末と同期した記録が見られます。'));
+ if(RU){const c2=h('div','card');c2.append(h('p','sub','リモート確認（おすすめ）'),h('p','note','閲覧用の合言葉を入れると、お子さんの端末と同期した記録が見られます。'));
   const ki=h('input');ki.type='password';ki.placeholder='閲覧用の合言葉';ki.style.cssText='width:100%;box-sizing:border-box;padding:10px;margin:8px 0;font-size:16px';
   const kb=h('button','main','見る');kb.onclick=()=>{try{localStorage.setItem('eg1rk',ki.value.trim())}catch(e){}remote()};c2.append(ki,kb);app.insertBefore(c2,app.children[1])}
  c.append(h('p','note','コードは、このブラウザの中にだけ保存されます。'));app.append(c);
 }
 function view(S,EV){
- app.innerHTML='';app.append(h('h1',0,'保護者用 進捗'));
+ app.innerHTML='';app.append(h('h1',0,(S.nm&&S.nm.a?S.nm.a+'の':'')+'進捗（保護者用）'));
  const days=Object.keys(S.d).sort(),now=new Date(),mo=fmt(now).slice(0,7);
  const sum=(a,b,f)=>days.filter(k=>k>=a&&k<b).reduce((x,k)=>x+(S.d[k][f]||0),0);
  const mdays=days.filter(k=>k.slice(0,7)===mo&&S.d[k].done).length;
@@ -134,13 +134,13 @@ const MN={"streak":"ストリーク","capital":"キャピタル","long-pass":"�
    const c2=h('div','card');c2.append(h('p','sub','最近書いた文（新しい順・'+Math.min(15,lg.length)+' 件）'));
    const KM={ok:'○ できた',near:'△ おしい',ng:'× ちがった',dk:'？ わからない'};
    lg.slice(0,15).forEach(x=>{const b=h('div','wrl');b.style.cssText='border-top:1px solid #d3dae6;padding:8px 0';
-    b.append(h('p','note',x.d.slice(5).replace('-','/')+'　Lv'+x.lv+'　'+(KM[x.k]||x.k)+(x.s?'（自己評価）':'')));
+    b.append(h('p','note',x.d.slice(5).replace('-','/')+'　Lv'+x.lv+'　'+(KM[x.k]||x.k)+(x.s===2?'（AI判定）':x.s?'（自己評価）':'')));
     b.append(h('p',0,'問題：'+x.p));
     if(x.k!=='dk')b.append(h('p',0,'書いた文：'+(x.a||'（空欄）')));
-    if(x.k!=='ok'||x.s)b.append(h('p','note','模範：'+x.m));
+    if(x.k!=='ok'||x.s)b.append(h('p','note','模範：'+x.m));if(x.e)b.append(h('p','note','コーチ（AI）：'+x.e));
     c2.append(b)});
    if(lg.length>15)c2.append(h('p','note','ほか '+(lg.length-15)+' 件（記録は直近80件まで）'));
-   c2.append(h('p','note','「自己評価」は、自動採点で一致しなかったとき、本人が模範と見くらべて選んだ結果です。'));
+   c2.append(h('p','note','「AI判定」は、模範と一致しなかった答えを AI が判定した結果です。「自己評価」は、AI につながらなかったとき、本人が模範と見くらべて選んだ結果です。'));
    app.append(c2)}}
  c=h('div','card');c.append(h('p','sub','型ごとの状況（正解率の低い順）'));
  const tb2=h('table'),h2=h('tr');['型','回答','正解率','状態'].forEach(x=>h2.append(h('th',0,x)));tb2.append(h2);
