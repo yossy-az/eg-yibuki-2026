@@ -118,7 +118,7 @@ const MN={"streak":"ストリーク","capital":"キャピタル","long-pass":"�
   const wds=Object.keys(wd).filter(k=>k.slice(0,7)===mo);
   const tot=f=>Object.keys(wd).reduce((a,k)=>a+(wd[k][f]||0),0);
   const N=tot('n');
-  if(!N){c.append(h('p','note','まだ記録がありません。作文チャレンジは任意です（1日5問）。'));app.append(c)}
+  if(!N){c.append(h('p','note','まだ記録がありません。作文チャレンジは任意です（1日3問）。'));app.append(c)}
   else{
    c.append(h('p',0,'今月 '+wds.length+' 日／作文★ 累計 '+(w.st||0)+' 個'));
    c.append(h('p',0,'全期間 '+N+' 問：できた '+tot('ok')+'／おしい '+tot('nr')+'／ちがった '+tot('ng')+'／わからない '+tot('dk')));

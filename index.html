@@ -1213,13 +1213,13 @@ function wRec(){const w=WR(),r=k=>{const x=(w.h[k]||'').slice(-10);return x.leng
 function wPick(lv){const w=WR(),idx=WQ.map((q,i)=>i).filter(i=>{const q=WQ[i];return lv===2?q[1]==='r':q[1]==='j'&&(lv!==1||wtokOK(q))});
  const sc=i=>(w.sn[lv+':'+i]||0)*10+(tstate(WQ[i][0])[0]===1?-5:0)+Math.random()*6;
  const out=[],us=new Set();idx.sort((a,b)=>sc(a)-sc(b));
- idx.forEach(i=>{if(out.length<5&&!us.has(WQ[i][0])){out.push(i);us.add(WQ[i][0])}});
- idx.forEach(i=>{if(out.length<5&&!out.includes(i))out.push(i)});return shuf(out)}
+ idx.forEach(i=>{if(out.length<3&&!us.has(WQ[i][0])){out.push(i);us.add(WQ[i][0])}});
+ idx.forEach(i=>{if(out.length<3&&!out.includes(i))out.push(i)});return shuf(out)}
 let ws=null,wdone=false;
 function wChoose(){
  const ov=h('div','ov'),sh=h('div','sheet');document.body.append(ov);ov.append(sh);ov.onclick=e=>{if(e.target===ov)ov.remove()};
  const rec=wRec(),w=WR(),td=w.d[today()]||{};
- sh.append(h('h2',0,'作文チャレンジ'),h('p',0,'やる気のある日に、ぜひ。5問で★が1つ。やらなくても大丈夫です。'));
+ sh.append(h('h2',0,'作文チャレンジ'),h('p',0,'やる気のある日に、ぜひ。3問で★が1つ。やらなくても大丈夫です。'));
  if(td.done)sh.append(h('p','note','今日は ★ を獲得済み。もう1セット、挑戦できます。'));
  WLB.forEach((n,i)=>{const b=h('button',i+1===rec?'main':'ghost','');b.style.cssText='width:100%;margin-top:8px;text-align:left;padding:12px 16px';
   b.append(h('span',0,'Lv'+(i+1)+'　'+n+(i+1===rec?'　おすすめ':'')),h('br'),h('small',0,WSUB[i]));b.querySelector('small').style.cssText='font-weight:400;opacity:.8';
@@ -1314,7 +1314,7 @@ function wResult(){
  ws.log.forEach(l=>{const q=l.q,p=h('div');p.style.cssText='margin:0 0 12px';p.append(h('p','hl',(l.kind==='ok'?'○ ':l.kind==='near'?'△ ':l.kind==='dk'?'？ ':'× ')+(q[1]==='r'?q[2]+' '+q[3]:q[2])));
   if(l.kind!=='ok'&&l.mine)p.append(h('p','note','あなた：'+l.mine));p.append(h('p','note','模範：'+wmod(q)));lc.append(p)});
  app.append(lc);
- const again=h('button','main','もう5問、挑戦する');again.onclick=()=>wStart(ws.lv);const hm=h('button','ghost','ホームへ');hm.style.cssText='width:100%;margin-top:8px';hm.onclick=()=>{curTab='home';home();scrollTo(0,0)};app.append(again,hm);if(nm.length)setTimeout(()=>medalPop(popList(nm)),400)}
+ const again=h('button','main','もう3問、挑戦する');again.onclick=()=>wStart(ws.lv);const hm=h('button','ghost','ホームへ');hm.style.cssText='width:100%;margin-top:8px';hm.onclick=()=>{curTab='home';home();scrollTo(0,0)};app.append(again,hm);if(nm.length)setTimeout(()=>medalPop(popList(nm)),400)}
 function unitsOf(k){let g='';const o=[];T[k][1].split('・').forEach(x=>{const m=x.match(/^(中[12]) U(\d+)$/);if(m){g=m[1];o.push(g.slice(1)+'-'+m[2])}else{const n=x.match(/^U(\d+)$/);if(n)o.push(g.slice(1)+'-'+n[1])}});if(!o.length){const m=T[k][1].match(/^中([12])$/);if(m)o.push(m[1]+'-0')}return o}
 function applySU(){const su=S.su||[];S.sel=su.length?Object.keys(T).filter(k=>unitsOf(k).some(u=>su.includes(u)||(/-0$/.test(u)&&su.some(x=>x[0]===u[0])))):Object.keys(T);if(!S.sel.length)S.sel=Object.keys(T)}
 function home(){
@@ -1681,7 +1681,7 @@ const MD=[
 {id:'shoot',n:'シュート',g:'量',t:4,thr:[100,300,1000,3000],u:'問',c:'正解数の合計',d:'正解した問題の合計。',w:['100問正解。シュート練習の成果！','300問。決定力がついてきた','1000問。エースの数字','3000問。伝説級の積み重ね']},
 {id:'overtime',n:'OT',g:'量',t:4,thr:[5,20,50,100],u:'回',c:'延長戦に挑んだ回数',d:'延長戦に挑んだ回数。',w:['延長戦に挑戦、いい根性！','20回。粘り強さが武器だね','50回。延長戦の常連','100回。勝負強さはチーム一']},
 {id:'workout',n:'特訓',g:'量',t:4,thr:[5,20,50,100],u:'回',c:'特訓モードの回数',d:'特訓モードで練習した回数。',w:['特訓スタート。伸びしろに向かおう','20回。努力が形になってきた','50回。基礎が身についてきた','100回。練習量は誰にも負けない']},
-{id:'playbook',n:'プレイブック',g:'書く',t:4,thr:[3,10,30,60],u:'日',c:'作文チャレンジを5問終えた日数',d:'作文チャレンジ（5問）を終えて、作文★を獲得した日の合計。',w:['作文が3日分。自分の言葉が増えてきた','10日分。書く力が育ってきたね','30日分。作文が、あなたの武器になってきた','60日分。もう、自分の言葉で戦える']},
+{id:'playbook',n:'プレイブック',g:'書く',t:4,thr:[3,10,30,60],u:'日',c:'作文チャレンジを3問終えた日数',d:'作文チャレンジ（3問）を終えて、作文★を獲得した日の合計。',w:['作文が3日分。自分の言葉が増えてきた','10日分。書く力が育ってきたね','30日分。作文が、あなたの武器になってきた','60日分。もう、自分の言葉で戦える']},
 {id:'passwork',n:'パスワーク',g:'書く',t:4,thr:[20,60,150,300],u:'問',c:'並べかえ（Lv1）で「できた」の数',d:'作文チャレンジの並べかえ（Lv1）で、正解した問題の合計。',w:['20問。語順の感覚が、見えてきた','60問。パスがつながってきたね','150問。語順が、体にしみついてきた','300問。文づくりの司令塔だね']},
 {id:'crossover',n:'クロスオーバー',g:'書く',t:4,thr:[10,25,60,100],u:'問',c:'書きかえ（Lv2）で「できた」の数',d:'文のひとところを書きかえる問題で、「できた」にした数。',w:['10問。形を変える感覚がついてきた','25問。切りかえが、なめらかになってきたね','60問。どんな形にも、対応できてきた','100問。変幻自在の文づくりだ']},
 {id:'freethrow',n:'フリースロー',g:'書く',t:4,thr:[10,30,80,150],u:'問',c:'和文英訳（Lv3）で「できた」の数',d:'日本語から自分で英文を書く問題で、「できた」にした数。',w:['10問。自分の力で、書けた','30問。落ち着いて、決められているね','80問。安定したフォームだ','150問。書くことが、得意技になってきた']},
@@ -1700,9 +1700,9 @@ const MD=[
 {id:'double_double',n:'ダブルダブル',g:'特別',t:1,c:'同じ日に、通常の10問と延長戦を終えたとき',d:'同じ日に、通常の10問と延長戦を終えた。',w:'1日に2つ、やりきったね',chk:()=>{const d=S.d[today()]||{};return d.done&&d.x>0}},
 {id:'triple_double',n:'トリプルダブル',g:'特別',t:1,c:'同じ日に、通常・延長戦・特訓の3つをやったとき',d:'同じ日に、通常・延長戦・特訓の3つをやった。',w:'トリプルダブル。今日は主役だ',hid:1,chk:()=>{const d=S.d[today()]||{};return d.done&&d.x>0&&d.tr>0}},
 {id:'steal',n:'スティール',g:'特別',t:1,c:'前の日に間違えた問題を、翌日に正解したとき',d:'前の日に間違えた問題を、翌日に正解した。',w:'昨日のミスを、きょう取り返した！',hid:1,chk:()=>mcx().sl},
-{id:'first-pen',n:'初作文',g:'書く',t:1,c:'作文チャレンジを、はじめて5問終えたとき',d:'はじめて、作文チャレンジを5問終えた。',w:'初作文。最初の1セット、お見事',chk:x=>!!(x.w&&x.w.n>=5)},
-{id:'no-miss',n:'ノーミス作文',g:'書く',t:1,c:'作文チャレンジの1セット（5問）を、すべて「できた」にしたとき',d:'1セット5問を、すべて「できた」にした。',w:'5問ノーミス。気持ちよく決まったね',chk:x=>!!(x.w&&x.w.n>=5&&x.w.ok>=5)},
-{id:'fourth-quarter',n:'ファイナルクォーター',g:'書く',t:1,c:'和文英訳（Lv3）を、5問終えたとき',d:'和文英訳（Lv3）のセットを、最後まで書き切った。',w:'最終クォーターまで来た。書き切ったね',chk:x=>!!(x.w&&x.w.lv===3&&x.w.n>=5)},
+{id:'first-pen',n:'初作文',g:'書く',t:1,c:'作文チャレンジを、はじめて3問終えたとき',d:'はじめて、作文チャレンジを3問終えた。',w:'初作文。最初の1セット、お見事',chk:x=>!!(x.w&&x.w.n>=3)},
+{id:'no-miss',n:'ノーミス作文',g:'書く',t:1,c:'作文チャレンジの1セット（3問）を、すべて「できた」にしたとき',d:'1セット3問を、すべて「できた」にした。',w:'3問ノーミス。気持ちよく決まったね',chk:x=>!!(x.w&&x.w.n>=3&&x.w.ok>=3)},
+{id:'fourth-quarter',n:'ファイナルクォーター',g:'書く',t:1,c:'和文英訳（Lv3）を、3問終えたとき',d:'和文英訳（Lv3）のセットを、最後まで書き切った。',w:'最終クォーターまで来た。書き切ったね',chk:x=>!!(x.w&&x.w.lv===3&&x.w.n>=3)},
 {id:'three-peat',n:'スリーピート',g:'書く',t:1,c:'作文★を、3日連続で獲得したとき',d:'作文★を、3日連続で獲得した。',w:'スリーピート。やる気が続いているね',hid:1,chk:()=>{const d=(S.wr&&S.wr.d)||{};return [0,1,2].every(n=>d[addDays(today(),-n)]&&d[addDays(today(),-n)].done)}},
 {id:'bench_return',n:'ベンチ復帰',g:'特別',t:1,c:'お休み宣言のあと、また戻ってきたとき',d:'お休みのあと、また戻ってきた。',w:'おかえり。またコートに立とう',hid:1,chk:()=>{const d=S.d[today()];return d&&d.done&&Object.keys(S.rest||{}).some(k=>k<today())}},
 {id:'new_year',n:'元日',g:'特別',t:1,c:'1月1日に取り組んだとき',d:'1月1日に取り組んだ。',w:'元日から1本目。いいスタート！',hid:1,chk:()=>{const d=S.d[today()];return today().slice(5)==='01-01'&&d&&(d.done||d.x||d.tr)}},
@@ -1790,7 +1790,7 @@ function unitShelf(){const me=S.me||{},c=h('div','card shelf');let nb=0,nm=0;UM.
  c.append(h('p','eye','UNITS'),h('p','sub','単元メダル'),r);
  const tiles=UM.map(u=>{const ms=MDB['unit_'+u[0]+'_master'],bt=MDB['unit_'+u[0]+'_batchiri'],gm=!!me[ms.id],gb=!!me[bt.id],m=gm?ms:bt;return wallTile(m,gm||gb?0:-1,()=>medalSheet(m,0,false,null),44)});
  c.append(wallBox(tiles,7));return c}
-const VER='20261211151739';
+const VER='20261211153954';
 {try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j&&j.v&&j.v!==VER&&sessionStorage.getItem('eg1v')!==j.v){sessionStorage.setItem('eg1v',j.v);location.replace(location.pathname+'?v='+j.v)}}).catch(()=>{})}catch(e){}}
 home();flush();hDay=today();
 {let lastChk=0;document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible'||!atHome||document.querySelector('.ov'))return;
