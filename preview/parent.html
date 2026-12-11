@@ -134,13 +134,13 @@ const MN={"streak":"ストリーク","capital":"キャピタル","long-pass":"�
    const c2=h('div','card');c2.append(h('p','sub','最近書いた文（新しい順・'+Math.min(15,lg.length)+' 件）'));
    const KM={ok:'○ できた',near:'△ おしい',ng:'× ちがった',dk:'？ わからない'};
    lg.slice(0,15).forEach(x=>{const b=h('div','wrl');b.style.cssText='border-top:1px solid #d3dae6;padding:8px 0';
-    b.append(h('p','note',x.d.slice(5).replace('-','/')+'　Lv'+x.lv+'　'+(KM[x.k]||x.k)+(x.s?'（自己評価）':'')));
+    b.append(h('p','note',x.d.slice(5).replace('-','/')+'　Lv'+x.lv+'　'+(KM[x.k]||x.k)+(x.s===2?'（AI判定）':x.s?'（自己評価）':'')));
     b.append(h('p',0,'問題：'+x.p));
     if(x.k!=='dk')b.append(h('p',0,'書いた文：'+(x.a||'（空欄）')));
-    if(x.k!=='ok'||x.s)b.append(h('p','note','模範：'+x.m));
+    if(x.k!=='ok'||x.s)b.append(h('p','note','模範：'+x.m));if(x.e)b.append(h('p','note','コーチ（AI）：'+x.e));
     c2.append(b)});
    if(lg.length>15)c2.append(h('p','note','ほか '+(lg.length-15)+' 件（記録は直近80件まで）'));
-   c2.append(h('p','note','「自己評価」は、自動採点で一致しなかったとき、本人が模範と見くらべて選んだ結果です。'));
+   c2.append(h('p','note','「AI判定」は、模範と一致しなかった答えを AI が判定した結果です。「自己評価」は、AI につながらなかったとき、本人が模範と見くらべて選んだ結果です。'));
    app.append(c2)}}
  c=h('div','card');c.append(h('p','sub','型ごとの状況（正解率の低い順）'));
  const tb2=h('table'),h2=h('tr');['型','回答','正解率','状態'].forEach(x=>h2.append(h('th',0,x)));tb2.append(h2);
