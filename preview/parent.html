@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>保護者用 進捗</title>
+<style>
+:root{--bg:#f1f4f9;--card:#fff;--ink:#14213d;--sub:#5a6578;--line:#d3dae6;--ac:#1f3a8a;--on:#fff;--ok:#16794a;--okb:#e2f3ea;--ng:#b3261e;--ngb:#fbe8e6;--chip:#e6ebf4;--dk:#8a5a00;--dkb:#fff1d6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1324;--card:#172039;--ink:#e8ecf6;--sub:#9aa6bd;--line:#2a3555;--ac:#8fa8ff;--on:#0d1324;--ok:#6fd49b;--okb:#13301f;--ng:#ff8a80;--ngb:#3a1a18;--chip:#222c48;--dk:#ffd27a;--dkb:#3a2d10}}
+:root[data-theme="dark"]{--bg:#0d1324;--card:#172039;--ink:#e8ecf6;--sub:#9aa6bd;--line:#2a3555;--ac:#8fa8ff;--on:#0d1324;--ok:#6fd49b;--okb:#13301f;--ng:#ff8a80;--ngb:#3a1a18;--chip:#222c48;--dk:#ffd27a;--dkb:#3a2d10}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 -apple-system,"Hiragino Sans","Noto Sans JP",system-ui,sans-serif}
+main{max-width:520px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:21px;margin:0 0 12px;line-height:1.4}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
+.sub{color:var(--sub);font-size:14px;margin:0 0 6px}
+.big{font-size:30px;font-weight:700;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.main{min-height:52px;width:100%;border:0;border-radius:12px;background:var(--ac);color:var(--on);font-weight:600;font-size:17px;padding:10px}
+.ghost{min-height:44px;padding:8px 14px;border-radius:12px;border:1.5px solid var(--line);background:transparent;font-size:15px}
+.dkb{width:100%;margin-top:10px;border-color:var(--dk);color:var(--dk)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:40px;padding:6px 12px;border-radius:999px;border:1.5px solid var(--line);background:transparent;font-size:14px}
+.chip.on{background:var(--chip);border-color:var(--ac);font-weight:600}
+.dots{display:flex;gap:6px;margin-bottom:14px}
+.dots i{flex:1;height:6px;border-radius:3px;background:var(--line)}
+.dots i.ok{background:var(--ok)}.dots i.ng{background:var(--ng)}.dots i.dk{background:var(--dk)}.dots i.cur{background:var(--ac)}
+.q{font-size:22px;line-height:1.5;margin:0 0 14px;font-weight:600}
+.opts{display:grid;gap:10px}
+.opt{min-height:50px;padding:10px 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);font-size:18px;text-align:left}
+.opt.right{border-color:var(--ok);background:var(--okb)}.opt.wrong{border-color:var(--ng);background:var(--ngb)}
+input,textarea{width:100%;min-height:50px;padding:10px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:18px;margin-bottom:10px}
+textarea{font-size:13px;min-height:70px}
+.built{min-height:54px;border-bottom:2px solid var(--line);padding:6px 0;margin-bottom:12px;display:flex;flex-wrap:wrap;gap:6px}
+.pool{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.tok{min-height:44px;padding:6px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);font-size:18px}
+.built .tok{background:var(--chip)}
+.tok[disabled]{opacity:.35}
+.step{display:flex;gap:10px;padding:8px 12px;margin-top:6px;border-radius:10px;background:var(--chip);font-size:15px}
+.step b{flex:none;width:72px;color:var(--ac)}
+.fb{margin-top:14px;padding:14px;border-radius:12px;font-size:15px}
+.fb.ok{background:var(--okb)}.fb.ng{background:var(--ngb)}.fb.dk{background:var(--dkb)}
+.fb h2{font-size:17px;margin:0 0 4px}.fb p{margin:4px 0}
+ul{padding-left:20px;margin:6px 0}
+.note{color:var(--sub);font-size:13px}
+.ring{display:flex;align-items:center;gap:16px}
+.ring svg{flex:none}
+.hl{margin:0 0 8px;padding:10px 12px;border-radius:10px;background:var(--chip);font-size:15px}
+.bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin:6px 0 10px}
+.bar i{display:block;height:100%;background:var(--ok)}
+
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:right}th:first-child,td:first-child{text-align:left}
+.tag{display:inline-block;padding:1px 8px;border-radius:999px;background:var(--chip);font-size:12px}
+.wrl p{margin:3px 0;line-height:1.45}</style></head><body><main id="app"></main><script>
+const TN={"a":"be動詞（am / is / are）（中1 U1・U4）","b":"三単現のs（中1 U6）","c":"do / does ＋ もとの形（中1 U2・U6）","d":"過去形（規則動詞）（中1 U7・中2 U1）","d2":"過去形（不規則動詞・was / were）（中1 U7・中2 U1）","e":"can・will・to のあと（中1 U1・中2 U3）","f":"不定詞（名詞的）want to ～（中2 U2）","f2":"動名詞（～ing）（中2 U2）","g":"現在進行形（中1 U8）","h":"疑問詞（中1 U3・U5）","i":"代名詞（I と me など）（中1）","j":"There is / are（中2 U4）","k":"未来（be going to / will）（中2 U3）","l":"must / have to / should（中2 U5）","n":"比較級（～er / more）（中2 U7）","n2":"最上級（the ～est / most）（中2 U7）","n3":"as ～ as（同じくらい）（中2 U7）","o":"受け身（中2 U8）","r":"命令文・Let's（中1 U5）","s":"過去進行形（中1 U8）","t":"It is ～ to …（中2 U5）","u":"want / make の使い方（中2 U8）","v":"過去の疑問文・否定文（中1 U7）","w":"Are you / Do you / Can you（中1 U2）","x":"3人称のbe動詞・Who・Is this（中1 U4）","m1":"when・that の文（中2 U1・U2）","m2":"if の文（中2 U3）","m3":"because の文（中2 U6）","p1":"不定詞（形容詞的用法）（中2 U4）","p2":"不定詞（目的・原因）（中2 U6）","q1":"look・sound ＋ 形容詞（中2 U1）","q2":"give・show ＋ 人 ＋ もの（中2 U4）","y1":"複数形（s / es）（中1 U3）","y2":"a / an / the（中1 U1）","y3":"my・your・his など（中1 U2）","y4":"前置詞（in / on / at）（中1 U6）","y5":"時刻・曜日・日付・数（中1 U5）","y6":"How ～?（数・値段・年れい）（中1 U6）","y7":"always・usually など（中1 U6）"};
+const RU='https://script.google.com/macros/s/AKfycbz71KO8YyiHU-PNM9xgq-9F03hInR2mvk8r37MgJ6z5xq_LNRBlCSpWg3QPx-saCrbDwg/exec';
+const app=document.getElementById('app');
+const h=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const pad=n=>String(n).padStart(2,'0'),fmt=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const pct=(a,b)=>b?Math.round(100*a/b)+'%':'-';
+function load(){let c='';try{c=localStorage.getItem('eg1parent')||''}catch(e){}return c}
+function decode(c){const o=JSON.parse(decodeURIComponent(escape(atob(c.trim()))));if(!(o&&o.d&&o.t&&o.m))throw 0;return o}
+function input(msg){
+ app.innerHTML='';app.append(h('h1',0,'保護者用 進捗'));
+ const c=h('div','card');c.append(h('p','sub','お子さんのアプリの「記録のバックアップ」で「コードを作る」を押し、出てきたコードをここに貼ってください。'));
+ const ta=h('textarea');ta.rows=4;ta.placeholder='ここにコードを貼る';
+ const b=h('button','main','記録を見る');
+ b.onclick=()=>{try{const o=decode(ta.value);try{localStorage.setItem('eg1parent',ta.value.trim())}catch(e){}view(o)}catch(e){input('コードを読み取れませんでした。コピーし直してください。')}};
+ c.append(ta,b);if(msg)c.append(h('p','note',msg));
+ if(RU){const c2=h('div','card');c2.append(h('p','sub','リモート確認（おすすめ）'),h('p','note','閲覧用の合言葉を入れると、お子さんの端末と同期した記録が見られます。'));
+  const ki=h('input');ki.type='password';ki.placeholder='閲覧用の合言葉';ki.style.cssText='width:100%;box-sizing:border-box;padding:10px;margin:8px 0;font-size:16px';
+  const kb=h('button','main','見る');kb.onclick=()=>{try{localStorage.setItem('eg1rk',ki.value.trim())}catch(e){}remote()};c2.append(ki,kb);app.insertBefore(c2,app.children[1])}
+ c.append(h('p','note','コードは、このブラウザの中にだけ保存されます。'));app.append(c);
+}
+function view(S,EV){
+ app.innerHTML='';app.append(h('h1',0,(S.nm&&S.nm.a?S.nm.a+'の':'')+'進捗（保護者用）'));
+ const days=Object.keys(S.d).sort(),now=new Date(),mo=fmt(now).slice(0,7);
+ const sum=(a,b,f)=>days.filter(k=>k>=a&&k<b).reduce((x,k)=>x+(S.d[k][f]||0),0);
+ const mdays=days.filter(k=>k.slice(0,7)===mo&&S.d[k].done).length;
+ const m=S.m[mo]||{t:0};
+ let c=h('div','card');c.append(h('p','sub','今月（'+mo+'）'),h('p','big',(m.t||0).toLocaleString()+' pt（1pt＝1円）'));
+ c.append(h('p','sub','取り組んだ日：'+mdays+' 日'));app.append(c);
+ const ok=sum('0','9',"ok"),dkn=sum('0','9','dk'),ng=sum('0','9','ng');
+ c=h('div','card');c.append(h('p','sub','全期間'),h('p',0,'正解 '+ok+' ／「わからない」'+dkn+' ／ まちがい '+ng+'（正解率 '+pct(ok,ok+dkn+ng)+'）'));
+ c.append(h('p','note','「わからない」が多い日は、正直に申告できているサインでもあります。極端に多い場合は声かけの目安に。'));app.append(c);
+
+const MN={"streak":"ストリーク","capital":"キャピタル","long-pass":"ロングパス","irregular":"イレギュラー","scouting":"スカウティング","weekly":"ウィークリー","verb-forms-complete":"三段活用コンプリート","winter-cup":"ウィンターカップ","morning-practice":"朝練","attendance":"皆勤","routine":"ルーティン","shoot":"シュート","overtime":"OT","workout":"特訓","collector":"コレクター","master":"マスター","rebound":"リバウンド","revenge":"リベンジ","comeback":"カムバック","flawless":"ノーミス","honesty":"正直","review":"見直し","reflection":"振り返り","debut":"初陣","perfect":"パーフェクト","buzzer_beater":"ブザービーター","double_double":"ダブルダブル","triple_double":"トリプルダブル","steal":"スティール","bench_return":"ベンチ復帰","new_year":"元日","all_themes":"全単元初挑戦","complete":"コンプリート","hall_of_fame":"殿堂入り","above_average":"平均点超え","personal_best":"自己ベスト","score_80":"80点","score_90":"90点","playbook":"プレイブック","passwork":"パスワーク","crossover":"クロスオーバー","freethrow":"フリースロー","first-pen":"初作文","no-miss":"ノーミス作文","fourth-quarter":"ファイナルクォーター","three-peat":"スリーピート","unit_a_batchiri":"be動詞 バッチリ","unit_a_master":"be動詞 マスター","unit_b_batchiri":"三単現のs バッチリ","unit_b_master":"三単現のs マスター","unit_c_batchiri":"do/does バッチリ","unit_c_master":"do/does マスター","unit_d_batchiri":"過去形規則 バッチリ","unit_d_master":"過去形規則 マスター","unit_d2_batchiri":"過去形不規則 バッチリ","unit_d2_master":"過去形不規則 マスター","unit_e_batchiri":"can/willのあと バッチリ","unit_e_master":"can/willのあと マスター","unit_f_batchiri":"to不定詞 バッチリ","unit_f_master":"to不定詞 マスター","unit_f2_batchiri":"動名詞～ing バッチリ","unit_f2_master":"動名詞～ing マスター","unit_g_batchiri":"現在進行形 バッチリ","unit_g_master":"現在進行形 マスター","unit_h_batchiri":"疑問詞 バッチリ","unit_h_master":"疑問詞 マスター","unit_i_batchiri":"I と meなど バッチリ","unit_i_master":"I と meなど マスター","unit_j_batchiri":"Thereis/are バッチリ","unit_j_master":"Thereis/are マスター","unit_k_batchiri":"未来 バッチリ","unit_k_master":"未来 マスター","unit_l_batchiri":"must/have to バッチリ","unit_l_master":"must/have to マスター","unit_n_batchiri":"比較級 バッチリ","unit_n_master":"比較級 マスター","unit_n2_batchiri":"最上級 バッチリ","unit_n2_master":"最上級 マスター","unit_n3_batchiri":"as～as バッチリ","unit_n3_master":"as～as マスター","unit_o_batchiri":"受け身 バッチリ","unit_o_master":"受け身 マスター","unit_r_batchiri":"命令文Let's バッチリ","unit_r_master":"命令文Let's マスター","unit_s_batchiri":"過去進行形 バッチリ","unit_s_master":"過去進行形 マスター","unit_t_batchiri":"It is～ to バッチリ","unit_t_master":"It is～ to マスター","unit_u_batchiri":"want/make バッチリ","unit_u_master":"want/make マスター","unit_v_batchiri":"過去疑問否定 バッチリ","unit_v_master":"過去疑問否定 マスター","unit_w_batchiri":"Are/Do/Can you バッチリ","unit_w_master":"Are/Do/Can you マスター","unit_x_batchiri":"is・WhoIs this バッチリ","unit_x_master":"is・WhoIs this マスター","unit_m1_batchiri":"when/that バッチリ","unit_m1_master":"when/that マスター","unit_m2_batchiri":"if バッチリ","unit_m2_master":"if マスター","unit_m3_batchiri":"because バッチリ","unit_m3_master":"because マスター","unit_p1_batchiri":"to（説明） バッチリ","unit_p1_master":"to（説明） マスター","unit_p2_batchiri":"to（目的） バッチリ","unit_p2_master":"to（目的） マスター","unit_q1_batchiri":"look/sound バッチリ","unit_q1_master":"look/sound マスター","unit_q2_batchiri":"give/show バッチリ","unit_q2_master":"give/show マスター","unit_y1_batchiri":"複数形 バッチリ","unit_y1_master":"複数形 マスター","unit_y2_batchiri":"a/an/the バッチリ","unit_y2_master":"a/an/the マスター","unit_y3_batchiri":"my/your バッチリ","unit_y3_master":"my/your マスター","unit_y4_batchiri":"in/on/at バッチリ","unit_y4_master":"in/on/at マスター","unit_y5_batchiri":"時刻・曜日 バッチリ","unit_y5_master":"時刻・曜日 マスター","unit_y6_batchiri":"How～? バッチリ","unit_y6_master":"How～? マスター","unit_y7_batchiri":"alwaysなど バッチリ","unit_y7_master":"alwaysなど マスター"},TL4={bronze:'ブロンズ',silver:'シルバー',gold:'ゴールド',platinum:'プラチナ'};
+ {const me=S.me||{},ls=[];Object.keys(me).forEach(id=>{const v=me[id];if(v&&typeof v==='object')Object.keys(v).forEach(t=>ls.push([v[t],(MN[id]||id)+' '+TL4[t]]));else if(v)ls.push([v,MN[id]||id])});
+  ls.sort((x,y)=>x[0]<y[0]?1:-1);c=h('div','card');c.append(h('p','sub','メダル（'+ls.length+' 個）'));
+  if(!ls.length)c.append(h('p','note','まだありません。'));ls.slice(0,10).forEach(x=>c.append(h('p','hl',x[0].slice(5).replace('-','/')+'　'+x[1])));
+  if(ls.length>10)c.append(h('p','note','ほか '+(ls.length-10)+' 個'));app.append(c)}
+ {const mc=S.mc||{},ct=mc.ct||0,cm=mc.cm||0;c=h('div','card');c.append(h('p','sub','大文字の正確さ'),h('p',0,ct+cm?pct(ct,ct+cm)+'（'+ct+' / '+(ct+cm)+'）':'まだデータなし'),h('p','note','大文字が必要な語（文頭・I・固有名詞）を、正しく大文字で打てた割合です。'));app.append(c)}
+ {const mc=S.mc||{};c=h('div','card');c.append(h('p','sub','再確認とリベンジ'),h('p',0,'再確認の正答率：'+(mc.rn?pct(mc.ro||0,mc.rn)+'（'+(mc.ro||0)+' / '+mc.rn+'）':'まだデータなし')),h('p',0,'リベンジ成功（以前の間違いを後で正解）：'+(mc.rv||0)+' 問'),h('p','note','再確認は、バッチリ・マスターの単元を、1週間以上あけて出題する枠です。'));app.append(c)}
+ if(EV){const days0=Object.keys(S.d);const cut=fmt(new Date(now.getTime()-13*864e5)).replace(/-/g,'')*1;
+  const e=EV.filter(r=>r[0]>=cut),ends=e.filter(r=>r[2]==='end'),qs=e.filter(r=>r[2]==='quit'),rs=e.filter(r=>r[2]==='rest'),xs=e.filter(r=>r[2]==='xend'),ts=e.filter(r=>r[2]==='tend');
+  const ln=[];
+  ln.push('直近14日で、8問を最後まで終えた日：'+ends.length+' 日／中断：'+qs.length+' 回／お休み宣言：'+rs.length+' 回／延長戦：'+xs.length+' 回／特訓：'+ts.length+' 回');
+  if(ends.length){const t=ends.map(r=>r[7]).sort((a,b)=>a-b),md=t[Math.floor(t.length/2)];ln.push('8問にかかる時間の目安：約 '+Math.max(1,Math.round(md/60))+' 分'+(md>600?'（長めです。難しく感じている可能性があります）':''))}
+  if(qs.length){const av=Math.round(qs.reduce((a,r)=>a+r[8],0)/qs.length);ln.push('中断は平均 '+av+' 問目で起きています'+(qs.length>=3?'。続けにくい理由を、LINEで聞いてみるタイミングかもしれません':''))}
+  const hr=e.filter(r=>r[2]==='end').map(r=>Math.floor(r[1]/100));if(hr.length){const b={};hr.forEach(x=>b[x]=(b[x]||0)+1);const top=Object.keys(b).sort((x,y)=>b[y]-b[x])[0];ln.push('終えることが多い時間帯：'+top+'時台')}
+  c=h('div','card');c.append(h('p','sub','今週の気づき（自動）'));ln.forEach(x=>c.append(h('p','hl',x)));app.insertBefore(c,app.children[1])}
+ {const W=8,pts=[];const mon0=new Date(now);mon0.setDate(mon0.getDate()-((mon0.getDay()+6)%7));
+  for(let i=W-1;i>=0;i--){const a=new Date(mon0);a.setDate(a.getDate()-7*i);const b2=new Date(a);b2.setDate(b2.getDate()+7);
+   const A=fmt(a),B=fmt(b2);let o=0,t=0;days.forEach(k=>{if(k>=A&&k<B){const r=S.d[k];o+=r.ok||0;t+=(r.ok||0)+(r.dk||0)+(r.ng||0)}});pts.push(t>=8?Math.round(100*o/t):null)}
+  const NS='http://www.w3.org/2000/svg',sv=document.createElementNS(NS,'svg');sv.setAttribute('viewBox','0 0 320 120');sv.style.cssText='width:100%;display:block';
+  const px=i=>24+i*(280/(W-1)),py=v=>104-92*v/100;
+  [0,50,100].forEach(v=>{const l=document.createElementNS(NS,'line');l.setAttribute('x1',24);l.setAttribute('x2',304);l.setAttribute('y1',py(v));l.setAttribute('y2',py(v));l.setAttribute('stroke','#d3dae6');sv.append(l);const t=document.createElementNS(NS,'text');t.setAttribute('x',0);t.setAttribute('y',py(v)+4);t.setAttribute('font-size','10');t.setAttribute('fill','#5a6578');t.textContent=v+'%';sv.append(t)});
+  let d='';pts.forEach((v,i)=>{if(v!=null)d+=(d&&pts[i-1]!=null?'L':'M')+px(i)+' '+py(v)+' '});
+  const pa=document.createElementNS(NS,'path');pa.setAttribute('d',d);pa.setAttribute('fill','none');pa.setAttribute('stroke','#1f3a8a');pa.setAttribute('stroke-width','2.5');sv.append(pa);
+  pts.forEach((v,i)=>{if(v==null)return;const ci=document.createElementNS(NS,'circle');ci.setAttribute('cx',px(i));ci.setAttribute('cy',py(v));ci.setAttribute('r',3.5);ci.setAttribute('fill','#1f3a8a');sv.append(ci);const t=document.createElementNS(NS,'text');t.setAttribute('x',px(i));t.setAttribute('y',py(v)-8);t.setAttribute('font-size','10');t.setAttribute('text-anchor','middle');t.setAttribute('fill','#14213d');t.textContent=v;sv.append(t)});
+  c=h('div','card');c.append(h('p','sub','週ごとの正解率（8週間・右が今週）'),sv,h('p','note','波があるのは自然です。1週8問以上ある週だけ表示します。'));app.append(c)}
+ c=h('div','card');c.append(h('p','sub','直近14日'));
+ const tb=h('table'),hd=h('tr');['日付','○','？','×','完了'].forEach(x=>hd.append(h('th',0,x)));tb.append(hd);
+ for(let i=0;i<14;i++){const d=new Date(now);d.setDate(d.getDate()-i);const k=fmt(d),r=S.d[k]||{};
+  const tr=h('tr');[k.slice(5),r.ok||0,r.dk||0,r.ng||0,r.done?'✓':'-'].forEach(x=>tr.append(h('td',0,x)));tb.append(tr)}
+ c.append(tb);app.append(c);
+ {const w=S.wr||{},wd=w.d||{},lg=(w.lg||[]).slice().reverse();
+  c=h('div','card');c.append(h('p','sub','作文チャレンジ'));
+  const wds=Object.keys(wd).filter(k=>k.slice(0,7)===mo);
+  const tot=f=>Object.keys(wd).reduce((a,k)=>a+(wd[k][f]||0),0);
+  const N=tot('n');
+  if(!N){c.append(h('p','note','まだ記録がありません。作文チャレンジは任意です（1日5問）。'));app.append(c)}
+  else{
+   c.append(h('p',0,'今月 '+wds.length+' 日／作文★ 累計 '+(w.st||0)+' 個'));
+   c.append(h('p',0,'全期間 '+N+' 問：できた '+tot('ok')+'／おしい '+tot('nr')+'／ちがった '+tot('ng')+'／わからない '+tot('dk')));
+   const lv={1:[0,0],2:[0,0],3:[0,0]};(w.lg||[]).forEach(x=>{if(lv[x.lv]){lv[x.lv][1]++;if(x.k==='ok')lv[x.lv][0]++}});
+   const LN={1:'Lv1 並べかえ',2:'Lv2 書きかえ',3:'Lv3 和文英訳'};
+   c.append(h('p',0,'レベル別（直近の記録）：'+([1,2,3].filter(k=>lv[k][1]).map(k=>LN[k]+' '+lv[k][0]+'/'+lv[k][1]).join('　')||'—')));
+   const tb=h('table'),hd=h('tr');['日付','問','○','△','×','？'].forEach(x=>hd.append(h('th',0,x)));tb.append(hd);
+   let any=0;for(let i=0;i<14;i++){const d=new Date(now);d.setDate(d.getDate()-i);const k=fmt(d),r=wd[k];if(!r)continue;any=1;
+    const tr=h('tr');[k.slice(5),r.n||0,r.ok||0,r.nr||0,r.ng||0,r.dk||0].forEach(x=>tr.append(h('td',0,x)));tb.append(tr)}
+   if(any){c.append(h('p','sub','直近14日（取り組んだ日のみ）'),tb)}
+   c.append(h('p','note','○＝できた　△＝おしい　×＝ちがった　？＝わからない'));
+   app.append(c);
+   const c2=h('div','card');c2.append(h('p','sub','最近書いた文（新しい順・'+Math.min(15,lg.length)+' 件）'));
+   const KM={ok:'○ できた',near:'△ おしい',ng:'× ちがった',dk:'？ わからない'};
+   lg.slice(0,15).forEach(x=>{const b=h('div','wrl');b.style.cssText='border-top:1px solid #d3dae6;padding:8px 0';
+    b.append(h('p','note',x.d.slice(5).replace('-','/')+'　Lv'+x.lv+'　'+(KM[x.k]||x.k)+(x.s?'（自己評価）':'')));
+    b.append(h('p',0,'問題：'+x.p));
+    if(x.k!=='dk')b.append(h('p',0,'書いた文：'+(x.a||'（空欄）')));
+    if(x.k!=='ok'||x.s)b.append(h('p','note','模範：'+x.m));
+    c2.append(b)});
+   if(lg.length>15)c2.append(h('p','note','ほか '+(lg.length-15)+' 件（記録は直近80件まで）'));
+   c2.append(h('p','note','「自己評価」は、自動採点で一致しなかったとき、本人が模範と見くらべて選んだ結果です。'));
+   app.append(c2)}}
+ c=h('div','card');c.append(h('p','sub','型ごとの状況（正解率の低い順）'));
+ const tb2=h('table'),h2=h('tr');['型','回答','正解率','状態'].forEach(x=>h2.append(h('th',0,x)));tb2.append(h2);
+ Object.keys(TN).filter(k=>S.t[k]&&S.t[k].n).sort((a,b)=>(S.t[a].c||0)/S.t[a].n-(S.t[b].c||0)/S.t[b].n).forEach(k=>{const t=S.t[k];
+  const st=t.rev?'再学習中（あと'+(3-t.s)+'回）':(t.mc?'克服済み':'—');
+  const tr=h('tr');[TN[k],t.n,pct(t.c||0,t.n),st].forEach(x=>tr.append(h('td',0,x)));tb2.append(tr)});
+ c.append(tb2);c.append(h('p','note','回答数は、この機能が入った後の分から記録されます。'));app.append(c);
+ const b=h('button','ghost','別のコードを貼る');b.onclick=()=>{try{localStorage.removeItem('eg1parent')}catch(e){}input()};app.append(b);
+}
+function remote(){let rk='';try{rk=localStorage.getItem('eg1rk')||''}catch(e){}
+ app.innerHTML='';app.append(h('h1',0,'保護者用 進捗'),h('p','note','読み込み中…'));
+ fetch(RU+'?k='+encodeURIComponent(rk)).then(r=>r.json()).then(j=>{if(!j.ok||!j.s)throw 0;view(j.s,j.ev||[]);
+  const b=h('button','ghost','合言葉を変える');b.onclick=()=>{try{localStorage.removeItem('eg1rk')}catch(e){}input()};app.append(b)})
+ .catch(()=>{input('リモートの記録を読み込めませんでした。合言葉か、まだ記録が送られていない可能性があります。')})}
+let rk0='';try{rk0=localStorage.getItem('eg1rk')||''}catch(e){}
+if(RU&&rk0)remote();else{const sv=load();if(sv){try{view(decode(sv))}catch(e){input()}}else input();}
+</script></body></html>
