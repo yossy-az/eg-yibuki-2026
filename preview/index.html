@@ -1359,7 +1359,7 @@ function home(){
   const mc2=h('div','card');mc2.append(h('p','sub','単元マップ（教科書の順）'));
   const grid=h('div','tmap'),info=h('p','note','マスをタップすると、その単元の特訓ができます。'),tb=h('button','main','');tb.style.cssText='width:100%;margin:10px 0 4px;display:none';
   ids.forEach(k=>{const c=h('button','tc '+tcl(k),SH[k]||nm(k));c.setAttribute('aria-label',nm(k)+'：'+tlbl(k));c.onclick=()=>{info.textContent=T[k][0]+'（'+T[k][1]+'）：'+tlbl(k);tb.textContent='「'+nm(k)+'」を特訓する（10問）';tb.style.display='block';tb.onclick=()=>start(false,k)};grid.append(c)});
-  const lg=h('p','lg');[['s3','マスター'],['s2','バッチリ'],['s2 sp','学習中'],['s1','伸びしろ'],['s0','これから']].forEach(([c,t])=>{const d=h('i','dot '+c);lg.append(d,document.createTextNode(t+'　'))});
+  const lg=h('p','lg');[['s3','マスター'],['s2','バッチリ'],['s2 sp','学習中'],['s1','伸びしろ']].forEach(([c,t])=>{const d=h('i','dot '+c);lg.append(d,document.createTextNode(t+'　'))});
   const g2=ids.filter(k=>tstate(k)[0]===1).sort((a,b)=>tstate(a)[1]-tstate(b)[1]).slice(0,2);
   const nb=ids.filter(k=>{const t=tstate(k);return t[0]>=2&&!t[2]}).length,nmx=ids.filter(k=>tstate(k)[0]===3).length;mc2.append(h('p','hl','バッチリ '+nb+' / '+ids.length+'　　マスター '+nmx+' / '+ids.length),grid,lg,info,tb,h('p','hl mt',g2.length?'いま伸ばしどころ：'+g2.map(nm).join('、'):'まずは10問から。ここに「伸ばしどころ」が出ます。'));P.log.unshift(mc2)}
  const c=h('div','card');
