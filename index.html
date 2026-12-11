@@ -1287,15 +1287,19 @@ function wTip(e,li){const w=WR();if(w.lg[li])w.lg[li].e=e;save();const fb=docume
  const d=h('div','why');d.append(h('b',0,'コーチのひとこと（AI）　'),document.createTextNode(e));fb.insertBefore(d,fb.querySelector('button.main'))}
 function wCoach(kind,m){const q=WQ[ws.qs[ws.i]],li=WR().lg.length-1;wAI(q,m,kind).then(j=>wTip(j.e,li)).catch(()=>{})}
 function wCheck(m){const q=WQ[ws.qs[ws.i]];if(wok(q,m)){wFin('ok',m);return wCoach('ok',m)}if(ws.lv===1){wFin('ng',m);return wCoach('ng',m)}
- wdone=true;document.querySelectorAll('.main,.ghost,.key,.tok,input').forEach(e=>e.disabled=true);document.querySelectorAll('.dkb').forEach(e=>e.style.display='none');
- const fb=document.getElementById('fb');fb.className='fb';fb.innerHTML='';fb.append(h('p','note','コーチが見ています…'));const i0=ws.i;
- wAI(q,m,'').then(j=>{if(ws.i!==i0)return;wdone=false;wFin(['ok','near','ng'].includes(j.v)?j.v:'ng',m,2);wTip(j.e,WR().lg.length-1)}).catch(()=>{if(ws.i!==i0)return;wdone=false;wSelf(m)})}
-function wSelf(m){wdone=true;const q=WQ[ws.qs[ws.i]],fb=document.getElementById('fb');
+ wAsk(m,1)}
+function wAsk(m,n){const q=WQ[ws.qs[ws.i]];wdone=true;document.querySelectorAll('.main,.ghost,.key,.tok,input').forEach(e=>e.disabled=true);document.querySelectorAll('.dkb').forEach(e=>e.style.display='none');
+ const fb=document.getElementById('fb');fb.className='fb';fb.innerHTML='';const msg=h('p','note','コーチが見ています…');fb.append(msg);const i0=ws.i;
+ const lt=setTimeout(()=>{if(ws.i===i0)msg.textContent='コーチがじっくり見ています。もう少し待ってね'},8000);
+ wAI(q,m,'').then(j=>{clearTimeout(lt);if(ws.i!==i0)return;wdone=false;wFin(['ok','near','ng'].includes(j.v)?j.v:'ng',m,2);wTip(j.e,WR().lg.length-1)}).catch(()=>{clearTimeout(lt);if(ws.i!==i0)return;wdone=false;wSelf(m,n)})}
+function wSelf(m,n){n=n||1;wdone=true;const q=WQ[ws.qs[ws.i]],fb=document.getElementById('fb');
  document.querySelectorAll('.main,.ghost,.key,.tok,input').forEach(e=>e.disabled=true);document.querySelectorAll('.dkb').forEach(e=>e.style.display='none');
- fb.className='fb';fb.innerHTML='';fb.append(h('h2',0,'見くらべてみよう'),h('p',0,'あなたの答え：'+m),h('p',0,'模範解答：'+wmod(q)));
+ fb.className='fb';fb.innerHTML='';fb.append(h('h2',0,'見くらべてみよう'));
+ if(n<3){const rb=h('button','main','もう一度コーチに聞く'),rn=h('p','note','');rb.style.cssText='width:100%;margin:2px 0 8px';rb.onclick=()=>{if(!navigator.onLine){rn.textContent='インターネットにつながっていないようです。つながってから、もう一度押してね。';return}wdone=false;wAsk(m,n+1)};fb.append(rb,rn)}
+ fb.append(h('p',0,'あなたの答え：'+m),h('p',0,'模範解答：'+wmod(q)));
  const al=walt(q);if(al.length)fb.append(h('p','note','ほかの書き方：'+al.join(' ／ ')));
  fb.append(h('p',0,'意味が同じで、文法もあっていれば「できた」。ちがうところがあれば「おしい」。'));
- [['ok','同じ意味で、書けた'],['near','おしい（少しちがう）'],['ng','ちがった']].forEach(([k,t])=>{const b=h('button',k==='ok'?'main':'ghost',t);b.style.cssText='width:100%;margin-top:8px';b.onclick=()=>{wdone=false;wFin(k,m,1)};fb.append(b)})}
+ [['ok','同じ意味で、書けた'],['near','おしい（少しちがう）'],['ng','ちがった']].forEach(([k,t])=>{const b=h('button',k==='ok'&&n>=3?'main':'ghost',t);b.style.cssText='width:100%;margin-top:8px';b.onclick=()=>{wdone=false;wFin(k,m,1)};fb.append(b)})}
 function wFin(kind,mine,self){
  wdone=true;const q=WQ[ws.qs[ws.i]],lv=ws.lv,w=WR(),ix=ws.qs[ws.i];
  const dr=w.d[today()]=w.d[today()]||{n:0,ok:0,nr:0,ng:0,dk:0};dr.n++;if(kind==='ok')dr.ok++;else if(kind==='near')dr.nr++;else if(kind==='dk')dr.dk++;else dr.ng++;
@@ -1829,7 +1833,7 @@ function unitShelf(){const me=S.me||{},c=h('div','card shelf');let nb=0,nm=0;UM.
  const tiles=UM.map(u=>{const ms=MDB['unit_'+u[0]+'_master'],bt=MDB['unit_'+u[0]+'_batchiri'],gm=!!me[ms.id],gb=!!me[bt.id],m=gm?ms:bt;return wallTile(m,gm||gb?0:-1,()=>medalSheet(m,0,false,null),44)});
  UCL.forEach(m=>tiles.push(wallTile(m,me[m.id]?0:-1,()=>medalSheet(m,0,false,null),44)));
  c.append(wallBox(tiles,7,1));return c}
-const VER='20261211234158';
+const VER='20261211234701';
 {try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j&&j.v&&j.v!==VER&&sessionStorage.getItem('eg1v')!==j.v){sessionStorage.setItem('eg1v',j.v);location.replace(location.pathname+'?v='+j.v)}}).catch(()=>{})}catch(e){}}
 home();flush();hDay=today();
 {let lastChk=0;document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible'||!atHome||document.querySelector('.ov'))return;
