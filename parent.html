@@ -137,7 +137,7 @@ const MN={"streak":"ストリーク","capital":"キャピタル","long-pass":"�
     b.append(h('p','note',x.d.slice(5).replace('-','/')+'　Lv'+x.lv+'　'+(KM[x.k]||x.k)+(x.s===2?'（AI判定）':x.s?'（自己評価）':'')));
     b.append(h('p',0,'問題：'+x.p));
     if(x.k!=='dk')b.append(h('p',0,'書いた文：'+(x.a||'（空欄）')));
-    if(x.k!=='ok'||x.s)b.append(h('p','note','模範：'+x.m));if(x.e)b.append(h('p','note','コーチ（AI）：'+x.e));
+    if(x.k!=='ok'||x.s)b.append(h('p','note','模範：'+x.m));if(x.e)b.append(h('p','note','コーチ（AI）：'+x.e));if(x.fx)b.append(h('p','note',(x.fk==='ok'?'その場で直してできた：':'その場で直した答え：')+x.fx));
     c2.append(b)});
    if(lg.length>15)c2.append(h('p','note','ほか '+(lg.length-15)+' 件（記録は直近80件まで）'));
    c2.append(h('p','note','「AI判定」は、模範と一致しなかった答えを AI が判定した結果です。「自己評価」は、AI につながらなかったとき、本人が模範と見くらべて選んだ結果です。'));

@@ -1241,14 +1241,14 @@ function wChoose(){
   b.append(h('span',0,'Lv'+(i+1)+'　'+n+(i+1===rec?'　おすすめ':'')),h('br'),h('small',0,WSUB[i]));b.querySelector('small').style.cssText='font-weight:400;opacity:.8';
   b.onclick=()=>{ov.remove();wStart(i+1)};sh.append(b)});
  const c=h('button','ghost','やめておく');c.style.cssText='width:100%;margin-top:8px';c.onclick=()=>ov.remove();sh.append(c)}
-function wStart(lv){atHome=0;curTab='home';ws={lv:lv,qs:wPick(lv),i:0,res:[],log:[],t0:Date.now()};wShow()}
-function wType(c,go){
- let v='',sf=0,i,kbd={};
+function wStart(lv){atHome=0;curTab='home';ws={lv:lv,qs:wPick(lv),i:0,res:[],log:[],t0:Date.now(),fx:{},fixing:null};wShow()}
+function wType(c,go,pre){
+ let v=pre||'',sf=0,i,kbd={};
  const touch=matchMedia('(pointer:coarse)').matches||('ontouchstart' in window)||/[?&]kb=1/.test(location.search);
  const b=h('button','main','答え合わせ');
  if(touch){
   i=h('div','tin');i.setAttribute('role','textbox');i.setAttribute('aria-label','答え');
-  let p=0;
+  let p=v.length;
   const draw2=()=>{i.innerHTML='';if(!v){i.append(h('span','cr'),h('span','ph','ここに英語で書く'))}else{[...v].forEach((ch,k)=>{const sp=h('span',k===p?'c2':0,ch);sp.dataset.i=k;i.append(sp)});if(p>=v.length)i.append(h('span','cr'))}kbd.sh.classList.toggle('on',!!sf)};
   i.onclick=e=>{if(wdone||!v)return;const t=e.target.closest('[data-i]');if(t){const r=t.getBoundingClientRect(),k=+t.dataset.i;p=e.clientX<r.left+r.width/2?k:k+1}else p=v.length;draw2()};
   const press=k=>{if(wdone)return;const ch=sf&&/[a-z]/.test(k)?k.toUpperCase():k;v=v.slice(0,p)+ch+v.slice(p);p++;sf=0;draw2()};
@@ -1272,6 +1272,7 @@ function wShow(){
  xb.onclick=()=>{curTab='home';home()};top.append(d,xb);app.append(top);
  const c=h('div','card');c.append(h('p','sub','作文チャレンジ　Lv'+lv+'　'+WLB[lv-1]));
  if(q[1]==='r'){c.append(h('p','note',q[2]),h('p','q',q[3]))}else c.append(h('p','q',q[2].replace(/^「|」$/g,'')));
+ const fxm=ws.fixing&&ws.fixing.i===ws.i;if(fxm){const n=h('p','fxn','✍ 直して、もう一度答え合わせしよう（直してできたら 0.5 点）');c.append(n)}
  if(lv===1){
   const bt=h('div','built'),pl=h('div','pool'),pk=[],toks=wmod(q).split(' '),EP=wmod(q).slice(-1),dp=k=>{const t=toks[k].replace(/[.?!]$/,'');return /^I($|')/.test(t)||WNP.has(t)?t:t.toLowerCase()},cap1=t=>t[0].toUpperCase()+t.slice(1);
   const draw=()=>{bt.innerHTML='';pk.forEach((k,n)=>{const b=h('button','tok',n?dp(k):cap1(dp(k)));b.onclick=()=>{if(wdone)return;pk.splice(pk.indexOf(k),1);draw()};bt.append(b)});if(pk.length&&/[.?!]/.test(EP))bt.append(h('span','ep',EP));
@@ -1282,16 +1283,28 @@ function wShow(){
   const rs=h('button','ghost','やりなおし');rs.onclick=()=>{if(wdone)return;pk.length=0;draw()};
   const un=h('button','ghost','↩ 1語');un.onclick=()=>{if(wdone)return;pk.pop();draw()};
   const rw=h('div');rw.style.cssText='display:flex;gap:8px';okb.style.flex='1';rw.append(un,rs,okb);c.append(bt,pl,rw);
- }else wType(c,wCheck);
- const dkb=h('button','ghost dkb','わからない（模範を見る）');dkb.onclick=()=>{if(!wdone){wFin('dk','');wCoach('dk','')}};c.append(dkb);
+ }else wType(c,wCheck,fxm?ws.fixing.prev:'');
+ const dkb=h('button','ghost dkb','わからない（模範を見る）');dkb.onclick=()=>{if(!wdone){wFin('dk','');wCoach('dk','')}};if(!fxm)c.append(dkb);
  const fb=h('div');fb.id='fb';c.append(fb);app.append(c)}
 function wAI(q,a,kn){return new Promise((res,rej)=>{if(!SYNC.u||!navigator.onLine)return rej(0);const t=setTimeout(()=>rej(0),20000);
  fetch(SYNC.u,{method:'POST',body:JSON.stringify({k:SYNC.k,t:'judge',lv:ws.lv,p:wprm(q),s:wsrc(q),m:wmod(q),al:walt(q),a:a,kn:kn||''})}).then(r=>r.json()).then(j=>{clearTimeout(t);if(j&&j.ok&&j.e)res(j);else rej(0)}).catch(()=>{clearTimeout(t);rej(0)})})}
 function wTip(e,li){const w=WR();if(w.lg[li])w.lg[li].e=e;save();const fb=document.getElementById('fb');if(!fb||fb.dataset.i!==String(ws.i))return;
  const d=h('div','why');d.append(h('b',0,'コーチのひとこと（AI）　'),document.createTextNode(e));fb.insertBefore(d,fb.querySelector('button.main'))}
 function wCoach(kind,m){const q=WQ[ws.qs[ws.i]],li=WR().lg.length-1;wAI(q,m,kind).then(j=>wTip(j.e,li)).catch(()=>{})}
-function wCheck(m){const q=WQ[ws.qs[ws.i]];if(wok(q,m)){wFin('ok',m);return wCoach('ok',m)}if(ws.lv===1){wFin('ng',m);return wCoach('ng',m)}
+function wCheck(m){const q=WQ[ws.qs[ws.i]];if(ws.fixing&&ws.fixing.i===ws.i)return wFixCheck(m);if(wok(q,m)){wFin('ok',m);return wCoach('ok',m)}if(ws.lv===1){wFin('ng',m);return wCoach('ng',m)}
  wAsk(m,1)}
+function wFixCheck(m){const q=WQ[ws.qs[ws.i]],i0=ws.i;wdone=true;document.querySelectorAll('.main,.ghost,.key,.tok,input').forEach(e=>e.disabled=true);
+ const fb=document.getElementById('fb');fb.className='fb';fb.innerHTML='';
+ if(wok(q,m))return wFixFin(true,m,'');if(ws.lv===1)return wFixFin(false,m,'');
+ const msg=h('p','note','コーチが見ています…');fb.append(msg);const lt=setTimeout(()=>{if(ws.i===i0)msg.textContent='コーチがじっくり見ています。もう少し待ってね'},8000);
+ wAI(q,m,'').then(j=>{clearTimeout(lt);if(ws.i!==i0)return;wFixFin(j.v==='ok',m,j.e||'')}).catch(()=>{clearTimeout(lt);if(ws.i!==i0)return;wFixFin(null,m,'')})}
+function wFixFin(ok,m,e){const q=WQ[ws.qs[ws.i]],w=WR(),li=ws.fixing.li,fb=document.getElementById('fb');wdone=true;
+ if(ok===null){fb.className='fb';fb.innerHTML='';fb.append(h('h2',0,'見くらべてみよう'),h('p',0,'直した答え：'+m),h('p',0,'模範解答：'+wmod(q)),h('p',0,'模範と同じ意味で、文法もあっていれば「できた」。'));
+  [[true,'直して、できた'],[false,'まだちがう']].forEach(([k,t])=>{const b=h('button',k?'main':'ghost',t);b.style.cssText='width:100%;margin-top:8px';b.onclick=()=>wFixFin(k,m,'')});return}
+ ws.fx[ws.i]=ok?'ok':'no';ws.fixing=null;if(w.lg[li]){w.lg[li].fx=m;w.lg[li].fk=ok?'ok':'no'}if(ok)w.fxo=(w.fxo||0)+1;{const l=ws.log[ws.log.length-1];if(l){l.fx=m;l.fk=ok?'ok':'no'}}save();
+ fb.className='fb '+(ok?'ok':'ng');fb.innerHTML='';fb.append(h('h2',0,ok?'○ 直して、できた（0.5 点）':'△ もう少し'),h('p',0,'直した答え：'+m),h('p',0,'模範解答：'+wmod(q)));
+ if(e){const d=h('div','why');d.append(h('b',0,'コーチのひとこと（AI）　'),document.createTextNode(e));fb.append(d)}
+ const n=h('button','main',ws.i===ws.qs.length-1?'結果を見る':'次へ');n.style.marginTop='8px';n.onclick=()=>{ws.i++;wShow();scrollTo(0,0)};fb.append(n)}
 function wAsk(m,n){const q=WQ[ws.qs[ws.i]];wdone=true;document.querySelectorAll('.main,.ghost,.key,.tok,input').forEach(e=>e.disabled=true);document.querySelectorAll('.dkb').forEach(e=>e.style.display='none');
  const fb=document.getElementById('fb');fb.className='fb';fb.innerHTML='';const msg=h('p','note','コーチが見ています…');fb.append(msg);const i0=ws.i;
  const lt=setTimeout(()=>{if(ws.i===i0)msg.textContent='コーチがじっくり見ています。もう少し待ってね'},8000);
@@ -1324,19 +1337,20 @@ function wFin(kind,mine,self){
   const al=wall(q).filter(x=>wxn(x)!==wxn(mine));if(al.length)fb.append(h('p','note','ほかの書き方：'+al.slice(0,2).join(' ／ ')))}
  if(kind!=='ok'){const x=TX[q[0]];if(x){const wy=h('div','why');wy.append(h('b',0,'考え方　'),document.createTextNode(x.r));fb.append(wy)}}
  if(kind==='dk')fb.append(h('p',0,'正直に言えるのは、力がつく一歩です。'));
+ if((kind==='near'||kind==='ng')&&!ws.fx[ws.i]){const fbn=h('button','ghost fxb','✍ 直してもう一度（0.5 点）');fbn.style.cssText='width:100%;margin-top:8px';fbn.onclick=()=>{ws.fixing={i:ws.i,prev:mine||'',li:w.lg.length-1};wShow();scrollTo(0,0)};fb.append(fbn)}
  const n=h('button','main',ws.i===ws.qs.length-1?'結果を見る':'次へ');n.style.marginTop='8px';n.onclick=()=>{ws.i++;wShow();scrollTo(0,0)};fb.append(n);n.focus()}
 function wResult(){
  setTabbar(false);app.className='';app.innerHTML='';const w=WR(),dr=w.d[today()]||{},cnt=k=>ws.res.filter(x=>x===k).length;
  let star=0;if(!dr.done){dr.done=1;w.st++;star=1;w.d[today()]=dr}
  ev('wr',{n:ws.res.length,ok:cnt('ok'),ng:cnt('ng')+cnt('near'),dk:cnt('dk'),s:star});const nm=evalMedals({w:{lv:ws.lv,n:ws.res.length,ok:cnt('ok')}});save();
  app.append(h('h1',0,'作文チャレンジ'));
- const c=h('div','card');c.append(h('p','sub','Lv'+ws.lv+'　'+WLB[ws.lv-1]),h('p','big',cnt('ok')+' / '+ws.res.length+' できた'));
+ const c=h('div','card');c.append(h('p','sub','Lv'+ws.lv+'　'+WLB[ws.lv-1]),h('p','big',(cnt('ok')+Object.values(ws.fx||{}).filter(x=>x==='ok').length*.5)+' / '+ws.res.length+' できた'));
  c.append(h('p','sub',star?'★ 作文★をひとつ獲得！（これまで '+w.st+' 個）':'おつかれさま。今日の作文★は獲得済みです。'));
- const mn=cnt('near'),mg=cnt('ng'),md=cnt('dk');if(mn||mg||md)c.append(h('p','note',[mn?'おしい '+mn:'',mg?'ちがった '+mg:'',md?'わからない '+md:''].filter(Boolean).join('　')));
+ const mn=cnt('near'),mg=cnt('ng'),md=cnt('dk'),mf=Object.values(ws.fx||{}).filter(x=>x==='ok').length;if(mn||mg||md)c.append(h('p','note',[mf?'直してできた '+mf+'（0.5 点ずつ）':'',mn?'おしい '+mn:'',mg?'ちがった '+mg:'',md?'わからない '+md:''].filter(Boolean).join('　')));
  app.append(c);
  const lc=h('div','card');lc.append(h('p','sub','今日の文'));
  ws.log.forEach(l=>{const q=l.q,p=h('div');p.style.cssText='margin:0 0 12px';p.append(h('p','hl',(l.kind==='ok'?'○ ':l.kind==='near'?'△ ':l.kind==='dk'?'？ ':'× ')+(q[1]==='r'?q[2]+' '+q[3]:q[2])));
-  if(l.kind!=='ok'&&l.mine)p.append(h('p','note','あなた：'+l.mine));p.append(h('p','note','模範：'+wmod(q)));lc.append(p)});
+  if(l.kind!=='ok'&&l.mine)p.append(h('p','note','あなた：'+l.mine));if(l.fx)p.append(h('p','note',(l.fk==='ok'?'直してできた：':'直した答え：')+l.fx));p.append(h('p','note','模範：'+wmod(q)));lc.append(p)});
  app.append(lc);
  const again=h('button','main','もう3問、挑戦する');again.onclick=()=>wStart(ws.lv);const hm=h('button','ghost','ホームへ');hm.style.cssText='width:100%;margin-top:8px';hm.onclick=()=>{curTab='home';home();scrollTo(0,0)};app.append(again,hm);if(nm.length)setTimeout(()=>medalPop(popList(nm)),400)}
 function unitsOf(k){let g='';const o=[];T[k][1].split('・').forEach(x=>{const m=x.match(/^(中[12]) U(\d+)$/);if(m){g=m[1];o.push(g.slice(1)+'-'+m[2])}else{const n=x.match(/^U(\d+)$/);if(n)o.push(g.slice(1)+'-'+n[1])}});if(!o.length){const m=T[k][1].match(/^中([12])$/);if(m)o.push(m[1]+'-0')}return o}
@@ -1837,7 +1851,7 @@ function unitShelf(){const me=S.me||{},c=h('div','card shelf');let nb=0,nm=0;UM.
  const tiles=UM.map(u=>{const ms=MDB['unit_'+u[0]+'_master'],bt=MDB['unit_'+u[0]+'_batchiri'],gm=!!me[ms.id],gb=!!me[bt.id],m=gm?ms:bt;return wallTile(m,gm||gb?0:-1,()=>medalSheet(m,0,false,null),44)});
  UCL.forEach(m=>tiles.push(wallTile(m,me[m.id]?0:-1,()=>medalSheet(m,0,false,null),44)));
  c.append(wallBox(tiles,7,1));return c}
-const VER='20261212001048';
+const VER='20261212002501';
 {try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j&&j.v&&j.v!==VER&&sessionStorage.getItem('eg1v')!==j.v){sessionStorage.setItem('eg1v',j.v);location.replace(location.pathname+'?v='+j.v)}}).catch(()=>{})}catch(e){}}
 home();flush();hDay=today();
 {let lastChk=0;document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible'||!atHome||document.querySelector('.ov'))return;
