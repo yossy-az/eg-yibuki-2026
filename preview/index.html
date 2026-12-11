@@ -1240,7 +1240,7 @@ function wType(c,go){
   kbd.sh=mk('⇧','w15',()=>{sf=sf?0:1;draw2()},'シフト');
   const bs=mk('⌫','w15',()=>{v=v.slice(0,-1);draw2()},'1文字消す'),sp=mk('スペース','sp',()=>{if(v&&!/ $/.test(v)){v+=' ';draw2()}},'スペース');
   row('',[...'qwertyuiop']);row('r2',[...'asdfghjkl']);row('',[{el:kbd.sh},...'zxcvbnm',{el:bs}]);row('',[',',"'",{el:sp},'.','?']);
-  b.onclick=()=>{if(!wdone&&/ $/.test(v)){v=v.replace(/ +$/,'');draw2();return}if(!wdone&&v.trim())go(v.trim())};draw2();c.append(i,kb,b);
+  b.onclick=()=>{if(!wdone&&/ $/.test(v)){v=v.replace(/ +$/,'');draw2();return}if(!wdone&&v.trim())go(v.trim())};draw2();b.style.cssText='width:100%;margin:8px 0 10px';c.append(i,b,kb);
  }else{
   i=h('input');['autocapitalize:none','lang:en','inputmode:text','enterkeyhint:done','autocomplete:off','autocorrect:off','spellcheck:false','aria-label:答え'].forEach(x=>{const [k,val]=x.split(':');i.setAttribute(k,val)});
   const g=()=>{if(!wdone&&i.value.trim())go(i.value.trim())};b.onclick=g;i.onkeydown=e=>{if(e.key==='Enter')g()};c.append(i,b);setTimeout(()=>i.focus(),50)}}
@@ -1569,7 +1569,7 @@ function show(){
    kbd.sh=mk('⇧','w15',()=>{sf=sf?0:1;draw2()},'シフト');
    const bs=mk('⌫','w15',()=>{v=v.slice(0,-1);draw2()},'1文字消す'),sp=mk('スペース','sp',()=>{if(v&&!/ $/.test(v)){v+=' ';draw2()}},'スペース');
    row('',[...'qwertyuiop']);row('r2',[...'asdfghjkl']);row('',[{el:kbd.sh},...'zxcvbnm',{el:bs}]);row('',[',',"'",{el:sp},'.','?']);
-   b.onclick=()=>{if(!done&&/ $/.test(v)){v=v.replace(/ +$/,'');draw2();return}go()};draw2();c.append(i,kb,b);
+   b.onclick=()=>{if(!done&&/ $/.test(v)){v=v.replace(/ +$/,'');draw2();return}go()};draw2();b.style.cssText='width:100%;margin:8px 0 10px';c.append(i,b,kb);
   }else{
    i=h('input');i.setAttribute('autocapitalize','none');i.setAttribute('lang','en');i.setAttribute('inputmode','text');i.setAttribute('enterkeyhint','done');i.setAttribute('autocomplete','off');i.setAttribute('autocorrect','off');i.setAttribute('spellcheck','false');i.setAttribute('aria-label','答えを入力');i.placeholder='ここに英語で書く';
    i.oninput=()=>{v=i.value};b.onclick=go;i.onkeydown=e=>{if(e.key==='Enter')go()};c.append(i,b);
