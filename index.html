@@ -43,14 +43,14 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--ac);outline-off
 .dots i{flex:1;height:6px;border-radius:3px;background:var(--line)}
 .dots i.ok{background:var(--ok)}.dots i.ng{background:var(--ng)}.dots i.dk{background:var(--dk)}.dots i.cur{background:var(--ac)}
 
-#splash{position:fixed;inset:0;z-index:99;background:#FBF3E1;overflow:hidden;transition:opacity .5s}
+#splash{position:fixed;inset:0;z-index:99;background:#3d7fb5;overflow:hidden;transition:opacity .5s}
 #splash.out{opacity:0;pointer-events:none}
-#splash .pv{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(100vw,56.25vh);aspect-ratio:756/1344;overflow:hidden}
-#splash img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:kb 4s ease-out both}
+#splash .pv{position:absolute;inset:0;overflow:hidden}
+#splash img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;animation:kb 4s ease-out both}
 
 #splash .tp{z-index:2}
 #splash .sg{position:absolute;left:61.5%;top:48.4%;width:36%;aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(255,140,40,.55),rgba(255,140,40,0) 65%);mix-blend-mode:screen;animation:pl 1.4s ease-in-out infinite}
-#splash .tp{position:absolute;left:0;right:0;bottom:calc(5% + env(safe-area-inset-bottom));margin:0;text-align:center;color:#1c3d63;font-size:14px;letter-spacing:.35em;font-weight:700;animation:bk 1.2s ease-in-out infinite}
+#splash .tp{position:absolute;left:0;right:0;bottom:calc(5% + env(safe-area-inset-bottom));margin:0;text-align:center;color:#fff;font-size:14px;letter-spacing:.35em;font-weight:700;text-shadow:0 1px 3px rgba(10,40,70,.9),0 0 12px rgba(10,40,70,.7);animation:bk 1.2s ease-in-out infinite}
 @keyframes kb{from{transform:scale(1.07)}to{transform:scale(1)}}
 @keyframes pl{0%,100%{opacity:.25;transform:translate(-50%,-50%) scale(.85)}50%{opacity:.9;transform:translate(-50%,-50%) scale(1.1)}}
 @keyframes bk{0%,100%{opacity:.35}50%{opacity:1}}
@@ -137,7 +137,7 @@ ul{padding-left:20px;margin:6px 0}
 .wrow{display:flex;gap:8px;margin-top:10px}.wrow .ghost{flex:1;margin:0;width:auto;padding-left:6px;padding-right:6px}.uchips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}.uch{min-width:68px;padding:9px 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);font-size:14px;font-weight:600}.uch.on{background:var(--ac);color:#fff;border-color:var(--ac)}.hl.mt{margin-top:16px}</style>
 </head>
 <body>
-<div id="splash" role="img" aria-label="Tip-off"><div class="pv"><img src="tipoff-title-v5.jpg" alt=""></div><p class="tp">TAP TO START</p></div>
+<div id="splash" role="img" aria-label="Tip-off"><div class="pv"><img src="tipoff-title-v6.jpg" alt=""></div><p class="tp">TAP TO START</p></div>
 <main id="app"></main>
 <script>
 const T={
@@ -1808,7 +1808,7 @@ function unitShelf(){const me=S.me||{},c=h('div','card shelf');let nb=0,nm=0;UM.
  const tiles=UM.map(u=>{const ms=MDB['unit_'+u[0]+'_master'],bt=MDB['unit_'+u[0]+'_batchiri'],gm=!!me[ms.id],gb=!!me[bt.id],m=gm?ms:bt;return wallTile(m,gm||gb?0:-1,()=>medalSheet(m,0,false,null),44)});
  UCL.forEach(m=>tiles.push(wallTile(m,me[m.id]?0:-1,()=>medalSheet(m,0,false,null),44)));
  c.append(wallBox(tiles,7,1));return c}
-const VER='20261211221931';
+const VER='20261211223635';
 {try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j&&j.v&&j.v!==VER&&sessionStorage.getItem('eg1v')!==j.v){sessionStorage.setItem('eg1v',j.v);location.replace(location.pathname+'?v='+j.v)}}).catch(()=>{})}catch(e){}}
 home();flush();hDay=today();
 {let lastChk=0;document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible'||!atHome||document.querySelector('.ov'))return;
