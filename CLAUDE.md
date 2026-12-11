@@ -1,6 +1,6 @@
 # Tip-off（eg-yibuki-2026）
 
-依吹の英文法学習用Webアプリ「Tip-off」。GitHub Pages で公開している（`index.html` が本体、`parent.html` が保護者画面、`medals/` がメダル画像）。
+娘の英文法学習用Webアプリ「Tip-off」。GitHub Pages で公開している（`index.html` が本体、`parent.html` が保護者画面、`medals/` がメダル画像）。
 
 ## メダルに関する恒久ルール
 
