@@ -1320,7 +1320,7 @@ function wResult(){
 function unitsOf(k){let g='';const o=[];T[k][1].split('・').forEach(x=>{const m=x.match(/^(中[12]) U(\d+)$/);if(m){g=m[1];o.push(g.slice(1)+'-'+m[2])}else{const n=x.match(/^U(\d+)$/);if(n)o.push(g.slice(1)+'-'+n[1])}});if(!o.length){const m=T[k][1].match(/^中([12])$/);if(m)o.push(m[1]+'-0')}return o}
 function applySU(){const su=S.su||[];S.sel=su.length?Object.keys(T).filter(k=>unitsOf(k).some(u=>su.includes(u)||(/-0$/.test(u)&&su.some(x=>x[0]===u[0])))):Object.keys(T);if(!S.sel.length)S.sel=Object.keys(T)}
 function home(){
- atHome=1;app.innerHTML='';const P={home:[],log:[],med:[],set:[]};setTabbar(true);app.className='tabs';if(curTab==='home'||curTab==='set')app.append(h('h1',0,{home:'Tip-off',set:'設定'}[curTab]));
+ atHome=1;app.innerHTML='';const P={home:[],log:[],med:[],set:[]};setTabbar(true);app.className='tabs';
  const m=mon(),wd=Object.keys(S.d).filter(k=>k>=wk()&&S.d[k].done).length;
 
  if(!S.seen&&curTab==='home'){setTimeout(()=>{if(document.querySelector('.ov'))return;const ov=h('div','ov'),sh=h('div','sheet');
