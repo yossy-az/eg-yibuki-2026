@@ -134,7 +134,7 @@ ul{padding-left:20px;margin:6px 0}
 .shelf .rc{width:86px}.shelf .rc .rn{display:block;font-size:11px;font-weight:700;color:#e8ecf6;margin-top:6px;line-height:1.25}.shelf .rc .rd{display:block;font-size:10px;color:#9aa6bd;margin-top:2px;letter-spacing:.04em}
 .nx{padding-top:12px}.nxh{display:flex;gap:14px;align-items:center}.nxt{flex:1;min-width:0}.nxe{font-size:10px;letter-spacing:.26em;color:var(--ac);font-weight:700;margin:0}.nxn{font-size:15px;font-weight:700;margin:3px 0 0}.nxg{display:block;white-space:nowrap;color:var(--ac)}.nxr{font-size:16px;font-weight:800;margin:5px 0 0;line-height:1.4}.nxb{height:8px;border-radius:4px;background:var(--line);margin:12px 0 6px;overflow:hidden}.nxb i{display:block;height:100%;background:var(--ac);border-radius:4px}.nxc{font-size:12px;color:var(--sub);margin:0}.st2{display:flex;gap:10px;margin:0 0 10px}.st2>div{flex:1;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}.st2>div.dn{border-color:var(--ok);background:var(--okb)}.sl2{font-size:11px;color:var(--sub);margin:0}.sv2{font-size:20px;font-weight:800;margin:2px 0 0}.sn2{font-size:11px;color:var(--sub);margin:0}
 .cml2{color:var(--ac);letter-spacing:.1em}.cmm{text-align:center;margin:10px 0 4px}.sheet p.cml{font-size:21px;font-weight:800;color:var(--ac);letter-spacing:.12em;margin:8px 0 0}.sheet p.sgl{margin:12px 0 2px;color:var(--ac);font-weight:700;letter-spacing:.08em}
-.wrow{display:flex;gap:8px;margin-top:10px}.wrow .ghost{flex:1;margin:0;width:auto;padding-left:6px;padding-right:6px}.uchips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}.uch{min-width:68px;padding:9px 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);font-size:14px;font-weight:600}.uch.on{background:var(--ac);color:#fff;border-color:var(--ac)}.hl.mt{margin-top:16px}</style>
+.wrow{display:flex;gap:8px;margin-top:10px}.wrow .ghost{flex:1;margin:0;width:auto;padding-left:6px;padding-right:6px}.uchips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}.uch{min-width:68px;padding:9px 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);font-size:14px;font-weight:600}.uch.on{background:var(--ac);color:#fff;border-color:var(--ac)}.hl.mt{margin-top:16px}.tyq{background:#fff6e5;border:1px solid #f0c27a;border-radius:12px;padding:8px 10px;margin:8px 0 10px}.tyq p{margin:0 0 8px;font-weight:700;color:#8a4b00}</style>
 </head>
 <body>
 <div id="splash" role="img" aria-label="Tip-off"><div class="pv"><img src="tipoff-title-v6.jpg" alt=""></div><p class="tp">TAP TO START</p></div>
@@ -1017,6 +1017,18 @@ const mon=()=>S.m[month()]=S.m[month()]||{t:0,m:0};
 const shuf=a=>a.slice().sort(()=>Math.random()-.5);
 const norm=s=>s.normalize('NFKC').toLowerCase().replace(/[’‘]/g,"'").replace(/[.?!,]/g,'').replace(/\b(does|do|did|is|are|was|were) not\b/g,"$1n't").replace(/\bcan ?not\b/g,"can't").replace(/\s+/g,' ').trim();
 const okAns=(q,s)=>[q[3]].concat(q[5]||[]).some(a=>norm(a)===norm(s));
+const KPOS={};['qwertyuiop','asdfghjkl','zxcvbnm'].forEach((r,y)=>[...r].forEach((c,x)=>KPOS[c]=[x+y*.5,y]));
+const kAdj=(a,b)=>{const p=KPOS[a],q=KPOS[b];return!!(p&&q)&&a!==b&&Math.abs(p[0]-q[0])<=1.01&&Math.abs(p[1]-q[1])<=1};
+let VOC=null;const voc=()=>VOC||(VOC=new Set([].concat(...Q.map(q=>[q[3]].concat(q[4]||[],q[5]||[]))).filter(x=>typeof x==='string').join(' ').toLowerCase().split(/[^a-z']+/).filter(Boolean)));
+const SUF=/(ing|ies|ed|es|s|d)$/;
+function typoW(t,e){if(t===e||voc().has(t))return false;
+ const st=(t.match(SUF)||[''])[0],se=(e.match(SUF)||[''])[0];if(st!==se&&(t.endsWith(st)&&!e.endsWith(st)||e.endsWith(se)&&!t.endsWith(se)))return false;
+ if(t.length===e.length){const d=[];for(let i=0;i<t.length;i++)if(t[i]!==e[i])d.push(i);
+  if(d.length===1)return kAdj(t[d[0]],e[d[0]]);
+  return d.length===2&&d[1]===d[0]+1&&t[d[0]]===e[d[1]]&&t[d[1]]===e[d[0]]}
+ if(t.length===e.length+1){const sx=(e.match(/(ing|ed|er|est)$/)||[''])[0].length;for(let i=0;i<t.length;i++)if(t.slice(0,i)+t.slice(i+1)===e){if(sx&&i>=e.length-sx-1)return false;const x=t[i];return[t[i-1],t[i+1]].some(n=>n&&(n===x||kAdj(n,x)))}}
+ return false}
+function typoNear(q,v){const tv=norm(v).split(' ');return[q[3]].concat(q[5]||[]).some(a=>{const ta=norm(a).split(' ');if(ta.length!==tv.length)return false;const d=[];ta.forEach((w,i)=>{if(w!==tv[i])d.push(i)});return d.length===1&&typoW(tv[d[0]],ta[d[0]])})}
 function add(a,k){const m=mon();let g=a;
  if(k==='q'){const d=day();g=Math.max(0,Math.min(a,30-d.q));d.q+=g}
  if(k==='m'){g=Math.max(0,Math.min(a,1600-m.m));m.m+=g}
@@ -1558,9 +1570,16 @@ function show(){
   const rw=h('div');rw.style.cssText='display:flex;gap:8px';okb.style.flex='1';rw.append(un,rs,okb);
   c.append(bt,pl,rw);
  }else{
-  const b=h('button','main','答え合わせ');let v='',sf=0,i,kbd=null;
+  const b=h('button','main','答え合わせ');let v='',sf=0,i,kbd=null,tu=0;
   const touch=matchMedia('(pointer:coarse)').matches||('ontouchstart' in window)||/[?&]kb=1/.test(location.search);
-  const go=()=>{if(done||!v.trim())return;if(i.disabled!==undefined)i.disabled=true;fin(okAns(q,v)?'ok':'ng',v.trim())};
+  const tyS=h('div');const go=()=>{if(done||!v.trim()||tyS.dataset.ty)return;
+   if(!tu&&!okAns(q,v)&&typoNear(q,v)){tu=1;const r=h('div','tyq');r.append(h('p',0,'タイプミスかも？ 1文字ちがうみたい。'));const w=h('div');w.style.cssText='display:flex;gap:8px';
+    const re=h('button','main','打ち直す'),nx=h('button','ghost','このまま判定');re.style.flex='1';nx.style.flex='1';
+    const close=()=>{tyS.innerHTML='';delete tyS.dataset.ty;b.style.display=''};
+    re.onclick=()=>{mcx().ty=(mcx().ty||0)+1;save();close();if(i.focus&&i.tagName==='INPUT')i.focus()};
+    nx.onclick=()=>{close();if(i.disabled!==undefined)i.disabled=true;fin('ng',v.trim())};
+    w.append(re,nx);r.append(w);tyS.dataset.ty='1';tyS.append(r);b.style.display='none';return}
+   if(i.disabled!==undefined)i.disabled=true;fin(okAns(q,v)?'ok':'ng',v.trim())};
   if(touch){
    i=h('div','tin');i.setAttribute('role','textbox');i.setAttribute('aria-label','答え');
    const ex=q[3].replace(/[’‘]/g,"'");
@@ -1573,10 +1592,10 @@ function show(){
    kbd.sh=mk('⇧','w15',()=>{sf=sf?0:1;draw2()},'シフト');
    const bs=mk('⌫','w15',()=>{v=v.slice(0,-1);draw2()},'1文字消す'),sp=mk('スペース','sp',()=>{if(v&&!/ $/.test(v)){v+=' ';draw2()}},'スペース');
    row('',[...'qwertyuiop']);row('r2',[...'asdfghjkl']);row('',[{el:kbd.sh},...'zxcvbnm',{el:bs}]);row('',[',',"'",{el:sp},'.','?']);
-   b.onclick=()=>{if(!done&&/ $/.test(v)){v=v.replace(/ +$/,'');draw2();return}go()};draw2();b.style.cssText='width:100%;margin:8px 0 10px';c.append(i,b,kb);
+   b.onclick=()=>{if(!done&&/ $/.test(v)){v=v.replace(/ +$/,'');draw2();return}go()};draw2();b.style.cssText='width:100%;margin:8px 0 10px';c.append(i,tyS,b,kb);
   }else{
    i=h('input');i.setAttribute('autocapitalize','none');i.setAttribute('lang','en');i.setAttribute('inputmode','text');i.setAttribute('enterkeyhint','done');i.setAttribute('autocomplete','off');i.setAttribute('autocorrect','off');i.setAttribute('spellcheck','false');i.setAttribute('aria-label','答えを入力');i.placeholder='ここに英語で書く';
-   i.oninput=()=>{v=i.value};b.onclick=go;i.onkeydown=e=>{if(e.key==='Enter')go()};c.append(i,b);
+   i.oninput=()=>{v=i.value};b.onclick=go;i.onkeydown=e=>{if(e.key==='Enter')go()};c.append(i,tyS,b);
   }
  }
  const dkBtn=h('button','ghost dkb','わからない（答えを見る）');
@@ -1807,7 +1826,7 @@ function unitShelf(){const me=S.me||{},c=h('div','card shelf');let nb=0,nm=0;UM.
  const tiles=UM.map(u=>{const ms=MDB['unit_'+u[0]+'_master'],bt=MDB['unit_'+u[0]+'_batchiri'],gm=!!me[ms.id],gb=!!me[bt.id],m=gm?ms:bt;return wallTile(m,gm||gb?0:-1,()=>medalSheet(m,0,false,null),44)});
  UCL.forEach(m=>tiles.push(wallTile(m,me[m.id]?0:-1,()=>medalSheet(m,0,false,null),44)));
  c.append(wallBox(tiles,7,1));return c}
-const VER='20261211224827';
+const VER='20261211230626';
 {try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j&&j.v&&j.v!==VER&&sessionStorage.getItem('eg1v')!==j.v){sessionStorage.setItem('eg1v',j.v);location.replace(location.pathname+'?v='+j.v)}}).catch(()=>{})}catch(e){}}
 home();flush();hDay=today();
 {let lastChk=0;document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible'||!atHome||document.querySelector('.ov'))return;

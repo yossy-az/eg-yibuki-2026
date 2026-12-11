@@ -89,7 +89,7 @@ const MN={"streak":"ストリーク","capital":"キャピタル","long-pass":"�
   if(!ls.length)c.append(h('p','note','まだありません。'));ls.slice(0,10).forEach(x=>c.append(h('p','hl',x[0].slice(5).replace('-','/')+'　'+x[1])));
   if(ls.length>10)c.append(h('p','note','ほか '+(ls.length-10)+' 個'));app.append(c)}
  {const mc=S.mc||{},ct=mc.ct||0,cm=mc.cm||0;c=h('div','card');c.append(h('p','sub','大文字の正確さ'),h('p',0,ct+cm?pct(ct,ct+cm)+'（'+ct+' / '+(ct+cm)+'）':'まだデータなし'),h('p','note','大文字が必要な語（文頭・I・固有名詞）を、正しく大文字で打てた割合です。'));app.append(c)}
- {const mc=S.mc||{};c=h('div','card');c.append(h('p','sub','再確認とリベンジ'),h('p',0,'再確認の正答率：'+(mc.rn?pct(mc.ro||0,mc.rn)+'（'+(mc.ro||0)+' / '+mc.rn+'）':'まだデータなし')),h('p',0,'リベンジ成功（以前の間違いを後で正解）：'+(mc.rv||0)+' 問'),h('p','note','再確認は、バッチリ・マスターの単元を、1週間以上あけて出題する枠です。'));app.append(c)}
+ {const mc=S.mc||{};c=h('div','card');c.append(h('p','sub','再確認とリベンジ'),h('p',0,'再確認の正答率：'+(mc.rn?pct(mc.ro||0,mc.rn)+'（'+(mc.ro||0)+' / '+mc.rn+'）':'まだデータなし')),h('p',0,'リベンジ成功（以前の間違いを後で正解）：'+(mc.rv||0)+' 問'),h('p',0,'タイプミスの打ち直し：'+(mc.ty||0)+' 回'),h('p','note','再確認は、バッチリ・マスターの単元を、1週間以上あけて出題する枠です。'));app.append(c)}
  if(EV){const days0=Object.keys(S.d);const cut=fmt(new Date(now.getTime()-13*864e5)).replace(/-/g,'')*1;
   const e=EV.filter(r=>r[0]>=cut),ends=e.filter(r=>r[2]==='end'),qs=e.filter(r=>r[2]==='quit'),rs=e.filter(r=>r[2]==='rest'),xs=e.filter(r=>r[2]==='xend'),ts=e.filter(r=>r[2]==='tend');
   const ln=[];
