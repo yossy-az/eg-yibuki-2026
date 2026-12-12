@@ -98,6 +98,7 @@ ul{padding-left:20px;margin:6px 0}
 .sw{display:flex;flex-direction:column;align-items:center;gap:2px}.sw small{font-size:11px;color:var(--sub)}
 .st{width:36px;height:36px;border-radius:50%;border:1.5px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;color:var(--on)}
 .st.on{background:var(--ok);border-color:var(--ok)}.st.rest{border-style:dashed;color:var(--sub);font-weight:500;font-size:13px}.st.today{border-color:var(--ac);border-width:2.5px}
+.kb.up .key.lt{text-transform:uppercase}
 .cap{display:flex;justify-content:space-between;align-items:center}
 .link{background:none;border:0;color:var(--ac);font-size:13px;padding:12px 0 12px 12px;text-decoration:underline}
 #tb{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
@@ -1253,11 +1254,11 @@ function wType(c,go,pre){
  if(touch){
   i=h('div','tin');i.setAttribute('role','textbox');i.setAttribute('aria-label','答え');
   let p=v.length;
-  const draw2=()=>{i.innerHTML='';if(!v){i.append(h('span','cr'),h('span','ph','ここに英語で書く'))}else{[...v].forEach((ch,k)=>{const sp=h('span',k===p?'c2':0,ch);sp.dataset.i=k;i.append(sp)});if(p>=v.length)i.append(h('span','cr'))}kbd.sh.classList.toggle('on',!!sf)};
+  const draw2=()=>{i.innerHTML='';if(!v){i.append(h('span','cr'),h('span','ph','ここに英語で書く'))}else{[...v].forEach((ch,k)=>{const sp=h('span',k===p?'c2':0,ch);sp.dataset.i=k;i.append(sp)});if(p>=v.length)i.append(h('span','cr'))}kbd.sh.classList.toggle('on',!!sf);kbd.kb&&kbd.kb.classList.toggle('up',!!sf)};
   i.onclick=e=>{if(wdone||!v)return;const t=e.target.closest('[data-i]');if(t){const r=t.getBoundingClientRect(),k=+t.dataset.i;p=e.clientX<r.left+r.width/2?k:k+1}else p=v.length;draw2()};
   const press=k=>{if(wdone)return;const ch=sf&&/[a-z]/.test(k)?k.toUpperCase():k;v=v.slice(0,p)+ch+v.slice(p);p++;sf=0;draw2()};
-  const kb=h('div','kb');
-  const row=(cls,keys)=>{const r=h('div','kr '+cls);keys.forEach(k=>{if(k.el)r.append(k.el);else{const e=h('button','key',k);e.type='button';e.setAttribute('aria-label',k);e.onclick=()=>press(k);r.append(e)}});kb.append(r)};
+  const kb=h('div','kb');kbd.kb=kb;
+  const row=(cls,keys)=>{const r=h('div','kr '+cls);keys.forEach(k=>{if(k.el)r.append(k.el);else{const e=h('button','key'+(/^[a-z]$/.test(k)?' lt':''),k);e.type='button';e.setAttribute('aria-label',k);e.onclick=()=>press(k);r.append(e)}});kb.append(r)};
   const mk=(t,cls,fn,al)=>{const e=h('button','key '+cls,t);e.type='button';e.setAttribute('aria-label',al||t);e.onclick=()=>{if(!wdone)fn()};return e};
   kbd.sh=mk('⇧','w15',()=>{sf=sf?0:1;draw2()},'シフト');
   const bs=mk('⌫','w15',()=>{if(p>0){v=v.slice(0,p-1)+v.slice(p);p--;draw2()}},'1文字消す'),sp=mk('スペース','sp',()=>{if(p>0&&v[p-1]!==' '&&v[p]!==' '){v=v.slice(0,p)+' '+v.slice(p);p++;draw2()}},'スペース');
@@ -1620,10 +1621,10 @@ function show(){
    i=h('div','tin');i.setAttribute('role','textbox');i.setAttribute('aria-label','答え');
    const ex=q[3].replace(/[’‘]/g,"'");
    const draw2=()=>{i.innerHTML='';if(!v){i.append(h('span','cr'),h('span','ph','ここに英語で書く'))}else{i.append(document.createTextNode(v),h('span','cr'))}
-    if(kbd)kbd.sh.classList.toggle('on',!!sf)};
+    if(kbd)kbd.sh.classList.toggle('on',!!sf);kbd.kb&&kbd.kb.classList.toggle('up',!!sf)};
    const press=c=>{if(done)return;v+=sf&&/[a-z]/.test(c)?c.toUpperCase():c;sf=0;draw2()};
-   kbd={};const kb=h('div','kb');
-   const row=(cls,keys)=>{const r=h('div','kr '+cls);keys.forEach(k=>{if(k.el)r.append(k.el);else{const e=h('button','key',k);e.type='button';e.setAttribute('aria-label',k);e.onclick=()=>press(k);r.append(e)}});kb.append(r)};
+   kbd={};const kb=h('div','kb');kbd.kb=kb;
+   const row=(cls,keys)=>{const r=h('div','kr '+cls);keys.forEach(k=>{if(k.el)r.append(k.el);else{const e=h('button','key'+(/^[a-z]$/.test(k)?' lt':''),k);e.type='button';e.setAttribute('aria-label',k);e.onclick=()=>press(k);r.append(e)}});kb.append(r)};
    const mk=(t,cls,fn,al)=>{const e=h('button','key '+cls,t);e.type='button';e.setAttribute('aria-label',al||t);e.onclick=()=>{if(!done)fn()};return e};
    kbd.sh=mk('⇧','w15',()=>{sf=sf?0:1;draw2()},'シフト');
    const bs=mk('⌫','w15',()=>{v=v.slice(0,-1);draw2()},'1文字消す'),sp=mk('スペース','sp',()=>{if(v&&!/ $/.test(v)){v+=' ';draw2()}},'スペース');
@@ -1863,7 +1864,7 @@ function unitShelf(){const me=S.me||{},c=h('div','card shelf');let nb=0,nm=0;UM.
  const tiles=UM.map(u=>{const ms=MDB['unit_'+u[0]+'_master'],bt=MDB['unit_'+u[0]+'_batchiri'],gm=!!me[ms.id],gb=!!me[bt.id],m=gm?ms:bt;return wallTile(m,gm||gb?0:-1,()=>medalSheet(m,0,false,null),44)});
  UCL.forEach(m=>tiles.push(wallTile(m,me[m.id]?0:-1,()=>medalSheet(m,0,false,null),44)));
  c.append(wallBox(tiles,7,1));return c}
-const VER='20261212124032';
+const VER='20261212212815';
 {try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j&&j.v&&j.v!==VER&&sessionStorage.getItem('eg1v')!==j.v){sessionStorage.setItem('eg1v',j.v);location.replace(location.pathname+'?v='+j.v)}}).catch(()=>{})}catch(e){}}
 home();flush();hDay=today();
 {let lastChk=0;document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible'||!atHome||document.querySelector('.ov'))return;
