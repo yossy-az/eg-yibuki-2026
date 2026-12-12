@@ -1004,6 +1004,9 @@ const save=()=>{try{localStorage.setItem(SK,JSON.stringify(S))}catch(e){}};
 const NM=()=>{const n=S.nm||{};return{A:n.a||'Aya',B:'Mika'}};
 {const n=NM(),f=x=>typeof x==='string'?x.replace(/\{([AB])\}/g,(_,k)=>n[k]):Array.isArray(x)?x.map(f):(x&&typeof x==='object')?(Object.keys(x).forEach(k=>x[k]=f(x[k])),x):x;Q.forEach(q=>{for(let i=2;i<q.length;i++)q[i]=f(q[i])});for(let i=0;i<QE.length;i++)QE[i]=f(QE[i]);f(TX);[n.A,n.B].join(' ').split(' ').forEach(w=>PN.add(w))}
 const SYNC={u:'https://script.google.com/macros/s/AKfycbz71KO8YyiHU-PNM9xgq-9F03hInR2mvk8r37MgJ6z5xq_LNRBlCSpWg3QPx-saCrbDwg/exec',k:'hVyixpYb-56H'};
+const DEV=(()=>{try{if(/[?&]dev=1/.test(location.search))localStorage.setItem('eg1dev','1');return localStorage.getItem('eg1dev')==='1'}catch(e){return /[?&]dev=1/.test(location.search)}})();
+// 先行テスト：新機能は BETA に名前を書き、beta('名前') が true のときだけ動かす。保護者端末(DEV)では先に動く。娘さんに出すときは REL に名前を足す。
+const BETA={},REL=[];const beta=k=>DEV||REL.includes(k);
 const NOSYNC=()=>{try{return localStorage.getItem('eg1nosync')==='1'}catch(e){return false}};
 function ev(y,x){if(NOSYNC())return;S.q=S.q||[];const n=new Date();x=x||{};
  S.q.push({d:+dk(n).replace(/-/g,''),hm:n.getHours()*100+n.getMinutes(),y:y,n:x.n||0,ok:x.ok||0,dk:x.dk||0,ng:x.ng||0,s:x.s||0,a:x.a||0});
@@ -1288,7 +1291,7 @@ function wShow(){
  const dkb=h('button','ghost dkb','わからない（模範を見る）');dkb.onclick=()=>{if(!wdone){wFin('dk','');wCoach('dk','')}};if(!fxm)c.append(dkb);
  const fb=h('div');fb.id='fb';c.append(fb);app.append(c)}
 function wAI(q,a,kn){return new Promise((res,rej)=>{if(!SYNC.u||!navigator.onLine)return rej(0);const t=setTimeout(()=>rej(0),20000);
- fetch(SYNC.u,{method:'POST',body:JSON.stringify({k:SYNC.k,t:'judge',lv:ws.lv,p:wprm(q),s:wsrc(q),m:wmod(q),al:walt(q),a:a,kn:kn||''})}).then(r=>r.json()).then(j=>{clearTimeout(t);if(j&&j.ok&&j.e)res(j);else rej(0)}).catch(()=>{clearTimeout(t);rej(0)})})}
+ fetch(SYNC.u,{method:'POST',body:JSON.stringify({k:SYNC.k,t:'judge',dv:DEV?1:0,lv:ws.lv,p:wprm(q),s:wsrc(q),m:wmod(q),al:walt(q),a:a,kn:kn||''})}).then(r=>r.json()).then(j=>{clearTimeout(t);if(j&&j.ok&&j.e)res(j);else rej(0)}).catch(()=>{clearTimeout(t);rej(0)})})}
 function wTip(e,li){const w=WR();if(w.lg[li])w.lg[li].e=e;save();const fb=document.getElementById('fb');if(!fb||fb.dataset.i!==String(ws.i))return;
  const d=h('div','why');d.append(h('b',0,'コーチのひとこと（AI）　'),document.createTextNode(e));fb.insertBefore(d,fb.querySelector('button.main'))}
 function wCoach(kind,m){const q=WQ[ws.qs[ws.i]],li=WR().lg.length-1;wAI(q,m,kind).then(j=>wTip(j.e,li)).catch(()=>{})}
@@ -1482,14 +1485,16 @@ function home(){
    g.append(row)});
   g.append(h('p','note',(su.length?'選んだUnitに出てくる '+S.sel.length+' 単元を、中心に出題します。':'Unitを選ぶと、その範囲だけ出題します。（いまは全部）')+'　間違えたところは自動で混ざります。'))}
  P.set.push(g);
- if(/[?&]dev=1/.test(location.search)){const dv=h('div','card');dv.append(h('p','sub','テスト用（保護者向け）'));const db=h('button','ghost','状態を作る：マスター／バッチリ／仮／伸びしろ／降格');
+ if(DEV){const dv=h('div','card');dv.append(h('p','sub','テスト用（保護者向け）'));const db=h('button','ghost','状態を作る：マスター／バッチリ／仮／伸びしろ／降格');
   db.onclick=()=>{const K=Object.keys(T),t=today();S.d[t]=S.d[t]||{q:0,done:0};const mk=(i,o)=>{S.t[K[i]]=Object.assign({h:'oooooooo',n:12,c:11,dd:4,ls:addDays(t,-8)},o)};
    mk(0,{ms:1,mx:1,bt:1});mk(1,{bt:1});mk(2,{h:'oooo',n:4,c:4,dd:1});mk(3,{h:'xxoxxoxx',n:8,c:3,wk:1});mk(4,{ms:0,mx:1,bt:1,dm:1,h:'oooooxoo'});S.ms=S.ms||{};S.ms[3]=addDays(t,-1);S.ms[40]=addDays(t,-2);save();home()};dv.append(db);
   const ns=h('button','ghost'),nsl=()=>{ns.textContent=NOSYNC()?'この端末は送信しない：ON（タップでOFF）':'この端末は送信しない：OFF（タップでON）'};nsl();
   ns.onclick=()=>{try{if(NOSYNC())localStorage.removeItem('eg1nosync');else{localStorage.setItem('eg1nosync','1');S.q=[];save()}}catch(e){}nsl()};dv.append(ns);
   const rs=h('button','ghost','この端末の記録をリセット');rs.style.color='#b42318';
   rs.onclick=()=>{if(!confirm('この端末の学習記録・メダル・ポイントをすべて消します。元に戻せません。よろしいですか？'))return;try{localStorage.removeItem('eg1')}catch(e){}location.replace(location.pathname+'?dev=1')};dv.append(rs);
-  dv.append(h('p','note','ONにすると、この端末の学習記録はスプレッドシート・週報・保護者ページに送られません（作文のAI判定は使えます）。リセットしても、この設定は残ります。'));
+  {const bk=Object.keys(BETA).filter(k=>!REL.includes(k));dv.append(h('p','note','先行テスト中の機能：'+(bk.length?bk.map(k=>BETA[k]).join('、'):'なし（この端末では、娘さんより先に新機能が動きます）')))}
+  const xo=h('button','ghost','この端末を保護者用から外す');xo.onclick=()=>{if(!confirm('この端末のテスト用の欄と先行テストを、オフにします。よろしいですか？'))return;try{localStorage.removeItem('eg1dev')}catch(e){}location.replace(location.pathname)};
+  dv.append(h('p','note','ONにすると、この端末の学習記録はスプレッドシート・週報・保護者ページに送られません（作文のAI判定は使えます）。リセットしても、この設定は残ります。'));dv.append(xo);
   P.set.push(dv)}
  {const nc=h('div','card'),n=S.nm||{};
   const w=h('label','nmrow');w.append(h('span',0,'あなたの名前（ローマ字）'));const ia=h('input');ia.value=n.a||'';ia.maxLength=20;ia.autocomplete='off';ia.autocapitalize='words';ia.style.cssText='width:100%;box-sizing:border-box;padding:10px;margin:4px 0 8px;font-size:16px';w.append(ia);nc.append(w);const msg=h('p','note','');
@@ -1858,7 +1863,7 @@ function unitShelf(){const me=S.me||{},c=h('div','card shelf');let nb=0,nm=0;UM.
  const tiles=UM.map(u=>{const ms=MDB['unit_'+u[0]+'_master'],bt=MDB['unit_'+u[0]+'_batchiri'],gm=!!me[ms.id],gb=!!me[bt.id],m=gm?ms:bt;return wallTile(m,gm||gb?0:-1,()=>medalSheet(m,0,false,null),44)});
  UCL.forEach(m=>tiles.push(wallTile(m,me[m.id]?0:-1,()=>medalSheet(m,0,false,null),44)));
  c.append(wallBox(tiles,7,1));return c}
-const VER='20261212122626';
+const VER='20261212124032';
 {try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j&&j.v&&j.v!==VER&&sessionStorage.getItem('eg1v')!==j.v){sessionStorage.setItem('eg1v',j.v);location.replace(location.pathname+'?v='+j.v)}}).catch(()=>{})}catch(e){}}
 home();flush();hDay=today();
 {let lastChk=0;document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible'||!atHome||document.querySelector('.ov'))return;
