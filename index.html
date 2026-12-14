@@ -151,6 +151,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .lctl .dt{margin-left:auto;text-align:right;font-size:12.5px;color:var(--sub);line-height:1.35}.lctl .dt b{display:block;font-size:16px;letter-spacing:2px;color:var(--ac)}
 .lp .lnote{font-size:12px;color:var(--sub);text-align:center;margin:0}
 .lp .main{flex:none}
+.ldev{display:flex;gap:4px;align-items:center;flex-wrap:wrap;font-size:11px;color:var(--sub)}.ldev button{min-height:30px;min-width:30px;border-radius:8px;border:1px dashed var(--line);background:transparent;font-size:12px;color:var(--sub);padding:0 6px}.ldev button.on{border-style:solid;border-color:var(--ac);color:var(--ac);font-weight:700}
 .cap{display:flex;justify-content:space-between;align-items:center}
 .link{background:none;border:0;color:var(--ac);font-size:13px;padding:12px 0 12px 12px;text-decoration:underline}
 #tb{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
@@ -1686,7 +1687,7 @@ function lsHome(){const L=lsS(),done=L.dd===today(),ep=LEP[L.e-1];
  if(!ep){b.textContent='🎧 リスニング　次の話は準備中';b.disabled=true;return b}
  b.textContent=done?'🎧 リスニング　今日のステップは完了 ✓（もう一度聞く）':'🎧 リスニング　第'+ep.id+'話・Step '+L.s+'　'+LST[L.s][0];
  b.onclick=()=>lsOpen(done);return b}
-function lsOpen(replay){const L=lsS();let e=L.e,st=L.s;if(replay){st=L.s-1;if(st<1){e=L.e-1;st=7}}const ep=LEP[e-1];if(!ep)return;
+function lsOpen(replay,force){const L=lsS();let e=L.e,st=L.s;if(replay){st=L.s-1;if(st<1){e=L.e-1;st=7}}if(force){e=Math.min(force.e||L.e,LEP.length);st=force.st;replay=true}const ep=LEP[e-1];if(!ep)return;let skipFn=null;
  const pg=h('div','lp');const close=()=>{lsStop();pg.remove();if(atHome)home()};
  const hd=h('div','lh'),x=h('button','x','‹');x.onclick=close;const tt=h('div');tt.append(h('div','ep','🎧 第'+ep.id+'話 '+ep.t));
  const h2=h('h2');h2.append(h('span','bd','Step '+st),document.createTextNode(LST[st][0]));tt.append(h2);hd.append(x,tt);
@@ -1715,17 +1716,17 @@ function lsOpen(replay){const L=lsS();let e=L.e,st=L.s;if(replay){st=L.s-1;if(st
  let running=false;const setPl=r=>{running=r;pl.textContent=r?'❚❚':'▶'};
  const finishBtn=(label,fn)=>{const b=h('button','main',label);b.onclick=fn;ctl.after(b);return b};
  // 全文を n 回（カラオケ／隠す）
- const fullRuns=(n,mode,after)=>{let k=0;dots(n,0);const setc=mode==='show'?showAll(-1):null;if(mode!=='show')showHidden(n>1?'英文を見ずに聞こう':'🎧 聞こえたままを感じよう');
+ const fullRuns=(n,mode,after)=>{let k=0;dots(n,0);skipFn=()=>{lsStop();setPl(false);if(setc)setc(-1);after()};const setc=mode==='show'?showAll(-1):null;if(mode!=='show')showHidden(n>1?'英文を見ずに聞こう':'🎧 聞こえたままを感じよう');
   pl.onclick=async()=>{if(running){lsStop();setPl(false);return}setPl(true);
    while(k<n){const t=tag();const ok=await lsPlay(fsrc(t),tm=>{const c=curAt(t,tm);rcur=Math.max(0,c);if(setc)setc(c)});if(!ok){setPl(false);return}k++;dots(n,k);if(k<n&&!(await lsWait(900))){setPl(false);return}}
-   setPl(false);if(setc)setc(-1);note.textContent='';after()}};
+   setPl(false);if(setc)setc(-1);note.textContent='';skipFn=null;after()}};
  // 完了
  const complete=()=>{lsStop();note.textContent='';if(!replay){L.dd=today();if(st===7){L.e=e+1;L.s=1}else L.s=st+1;save();try{ev('ls',{e:e,s:st})}catch(_){}}
   box.innerHTML='';clearPress();const d=h('div','hid');d.append(h('div','say','Step '+st+' 完了！'));
   const nx=st===7?(LEP[e]?'次は 第'+(e+1)+'話 Step 1':'第'+e+'話 クリア！ 次の話は準備中です'):'次は Step '+(st+1)+'「'+LST[st+1][0]+'」';d.append(h('div',0,replay?'（もう一度の練習）':nx+(st===7?'':'。また明日！')));box.append(d);
   ctl.innerHTML='';[...pg.querySelectorAll('.main')].forEach(b=>b.remove());const c=h('button','main','とじる');c.onclick=close;pg.append(c);
-  if(DEV&&!replay){const t=h('button','ghost','（テスト用）明日を待たずに次へ');t.onclick=()=>{L.dd='';save();pg.remove();if(LEP[L.e-1])lsOpen(false);else if(atHome)home()};pg.append(t)}};
- const rating=(key,after)=>{lsStop();clearPress();box.innerHTML='';const d=h('div','hid');d.append(h('div','qq','どれくらい聞き取れた？'));const r=h('div','rt');
+  if(DEV&&!replay){const t=h('button','ghost','（テスト用）明日を待たずに次へ');t.onclick=()=>{L.dd='';save();pg.remove();if(LEP[L.e-1])lsOpen(false);else if(atHome)home()};c.after(t)}};
+ const rating=(key,after)=>{lsStop();clearPress();box.innerHTML='';skipFn=()=>{L.r['e'+e]=L.r['e'+e]||{};L.r['e'+e][key]=3;save();ctl.style.visibility='visible';after(3)};const d=h('div','hid');d.append(h('div','qq','どれくらい聞き取れた？'));const r=h('div','rt');
   RATE.forEach((l,i)=>{const b=h('button',0,'★'.repeat(i+1)+'　'+l);b.onclick=()=>{L.r['e'+e]=L.r['e'+e]||{};L.r['e'+e][key]=i+1;save();after(i+1)};r.append(b)});d.append(r);box.append(d);ctl.style.visibility='hidden'};
  // ===== 各ステップ =====
  if(st===1){note.textContent='まずは英文を見ずに2回。分からなくても大丈夫';
@@ -1734,13 +1735,14 @@ function lsOpen(replay){const L=lsS();let e=L.e,st=L.s;if(replay){st=L.s-1;if(st
     const pv=h('button','ghost','◀'),nv=h('button','ghost','▶');pv.disabled=pi===0;nv.disabled=pi===ep.pg.length-1;pv.onclick=()=>{lsStop();setPl(false);pi--;page()};nv.onclick=()=>{lsStop();setPl(false);pi++;page()};
     nav.append(pv,h('span','nw','段落 '+(pi+1)+' / '+ep.pg.length),nv);box.append(nav);dt.textContent='この段落を聞く';
     pl.onclick=async()=>{if(running){lsStop();setPl(false);return}setPl(true);const t=tag();for(let i=a;i<=b;i++){set(i);if(!(await lsPlay(csrc(t,i))))break;if(!(await lsWait(350)))break}setPl(false);set(-1)}};
-   page();finishBtn('意味がわかった！ Step 1 完了',complete)}))}
+   page();skipFn=complete;finishBtn('意味がわかった！ Step 1 完了',complete)}))}
  else if(st===2){note.textContent='今読まれている文が黄色くなります';
   fullRuns(1,'show',()=>{let k=0;showAll(-1);note.textContent='音声をまねして、3回声に出して読もう';dots(3,0);pl.textContent='🗣';
-   pl.onclick=()=>{k=Math.min(3,k+1);dots(3,k);if(k===3){pl.disabled=true;finishBtn('Step 2 完了',complete)}};dt.prepend(document.createTextNode('読んだらタップ　'))})}
+   pl.onclick=()=>{k=Math.min(3,k+1);dots(3,k);if(k===3){pl.disabled=true;finishBtn('Step 2 完了',complete)}};skipFn=complete;dt.prepend(document.createTextNode('読んだらタップ　'))})}
  else if(st===3){let i=0;const n=ep.u.length;const hid=showHidden('▶ を押すと始まります');note.textContent='画面にさわらなくても最後まで進みます';
   const ring=h('div','ring'),inner=h('div'),bb=h('b','', '🗣');inner.append(bb,h('span',0,''));ring.append(inner);const say=h('div','say',''),cnt=h('div',0,'');
   hid.innerHTML='';hid.append(ring,say,cnt,h('span','lp2','👆 長押しの間だけ英文が見える'));
+  skipFn=()=>{lsStop();setPl(false);i=n;say.textContent='最後まで言えた！';paint(1,'');skipFn=complete;finishBtn('Step 3 完了',complete)};
   const paint=(f,lab)=>{ring.style.background='conic-gradient(#e8772e 0 '+Math.round(f*100)+'%, var(--chip) '+Math.round(f*100)+'% 100%)';inner.lastChild.textContent=lab};paint(0,'');
   dt.textContent='';
   pl.onclick=async()=>{if(running){lsStop();setPl(false);say.textContent='一時停止中';return}setPl(true);
@@ -1757,14 +1759,15 @@ function lsOpen(replay){const L=lsS();let e=L.e,st=L.s;if(replay){st=L.s-1;if(st
   fullRuns(1,'hide',()=>rating('7',v=>{const r1=(L.r['e'+e]||{})['1'];box.innerHTML='';const d=h('div','hid');d.append(h('div','qq','聞こえ方の変化'));
    if(r1)d.append(h('div',0,'Step 1　'+'★'.repeat(r1)+'☆'.repeat(5-r1)),h('div','say','いま　'+'★'.repeat(v)+'☆'.repeat(5-v)));
    d.append(h('div',0,v>(r1||0)?'聞こえるようになった！':'くり返すほど、もっと聞こえてくるよ'));const go=h('button','main','内容チェック（3問）へ');go.style.marginTop='10px';
-   go.onclick=()=>{let qi=0;const q=()=>{box.innerHTML='';const z=ep.qz[qi],dv=h('div','hid');dv.append(h('div',0,'内容チェック '+(qi+1)+' / '+ep.qz.length),h('div','qq',z[0]));const rt=h('div','rt');
+   skipFn=()=>go.onclick();go.onclick=()=>{skipFn=complete;let qi=0;const q=()=>{box.innerHTML='';const z=ep.qz[qi],dv=h('div','hid');dv.append(h('div',0,'内容チェック '+(qi+1)+' / '+ep.qz.length),h('div','qq',z[0]));const rt=h('div','rt');
      z[1].forEach((o,oi)=>{const b=h('button',0,o);b.onclick=()=>{[...rt.children].forEach((c,ci)=>{c.disabled=true;if(ci===z[2])c.className='okb'});if(oi!==z[2])b.className='ngb';
       const nx=h('button','main',qi<ep.qz.length-1?'次へ':'第'+e+'話 クリア！');nx.style.marginTop='10px';nx.onclick=()=>{qi++;if(qi<ep.qz.length)q();else complete()};dv.append(nx)};rt.append(b)});dv.append(rt);box.append(dv)};q()};
    d.append(go);box.append(d)}))}
- if(DEV&&!replay){const sk=h('button','ghost','（テスト用）このステップを飛ばす');sk.style.cssText='min-height:34px;font-size:12.5px';sk.onclick=()=>{sk.remove();complete()};pg.append(sk)}
- if(DEV&&replay){const sk=h('button','ghost','（テスト用）明日を待たずに次のステップへ');sk.style.cssText='min-height:34px;font-size:12.5px';sk.onclick=()=>{lsStop();L.dd='';save();pg.remove();if(LEP[L.e-1])lsOpen(false);else if(atHome)home()};pg.append(sk)}
+ if(DEV){const tb=h('div','ldev');tb.append(h('span',0,'テスト'));for(let n=1;n<=7;n++){const b=h('button',n===st?'on':'',String(n));b.onclick=()=>{lsStop();pg.remove();lsOpen(true,{e:e,st:n})};tb.append(b)}
+  const nx=h('button',0,'⏭ 場面');nx.onclick=()=>{if(skipFn){const f=skipFn;skipFn=null;f()}else complete()};tb.append(nx);
+  if(!replay){const ok=h('button',0,'✓ 完了');ok.onclick=()=>complete();tb.append(ok)}else{const nd=h('button',0,'進度へ');nd.onclick=()=>{lsStop();L.dd='';save();pg.remove();if(LEP[L.e-1])lsOpen(false);else if(atHome)home()};tb.append(nd)}
+  pg.append(tb)}
 }
-
 function tstate(k){const x=S.t[k]||{},hh=x.h||'';if(hh.length<3)return[0,0,0];const r=hh.slice(-8),o=r.split('o').length-1,a=(o+1)/(r.length+2);
  if(a<.75)return[1,a,0];if(x.ms)return[3,a,0];return[2,a,((x.n||0)>=5&&(x.dd||2)>=2)?0:1]}
 const tlbl=k=>{const t=tstate(k);return t[0]===2&&t[2]?'学習中':['これから','伸びしろ','バッチリ','マスター'][t[0]]};
@@ -2069,7 +2072,7 @@ function unitShelf(){const me=S.me||{},c=h('div','card shelf');let nb=0,nm=0;UM.
  const tiles=UM.map(u=>{const ms=MDB['unit_'+u[0]+'_master'],bt=MDB['unit_'+u[0]+'_batchiri'],gm=!!me[ms.id],gb=!!me[bt.id],m=gm?ms:bt;return wallTile(m,gm||gb?0:-1,()=>medalSheet(m,0,false,null),44)});
  UCL.forEach(m=>tiles.push(wallTile(m,me[m.id]?0:-1,()=>medalSheet(m,0,false,null),44)));
  c.append(wallBox(tiles,7,1));return c}
-const VER='20261214215652';
+const VER='20261214220051';
 {try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j&&j.v&&j.v!==VER&&sessionStorage.getItem('eg1v')!==j.v){sessionStorage.setItem('eg1v',j.v);location.replace(location.pathname+'?v='+j.v)}}).catch(()=>{})}catch(e){}}
 home();flush();hDay=today();
 {let lastChk=0;document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible'||!atHome||document.querySelector('.ov'))return;
