@@ -99,6 +99,28 @@ ul{padding-left:20px;margin:6px 0}
 .st{width:36px;height:36px;border-radius:50%;border:1.5px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;color:var(--on)}
 .st.on{background:var(--ok);border-color:var(--ok)}.st.rest{border-style:dashed;color:var(--sub);font-weight:500;font-size:13px}.st.today{border-color:var(--ac);border-width:2.5px}
 .kb.up .key.lt{text-transform:uppercase}
+.np{position:fixed;inset:0;z-index:12;background:var(--bg);overflow:auto;padding:calc(8px + env(safe-area-inset-top,0px)) 12px calc(10px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:6px}
+.np .nh{display:flex;align-items:center;gap:8px}.np .nh .x{flex:none}
+.np .nh h2{margin:0;font-size:18px;line-height:1.3}.np .nh .u{font-size:11.5px;color:var(--sub);display:block;line-height:1.3}
+.np .tg{margin-left:auto;text-align:right;font-size:11px;color:var(--sub);line-height:1.4;flex:none}.np .tg b{display:inline-block;font-size:11.5px;border-radius:99px;padding:1px 9px;background:var(--chip);color:var(--ink)}
+.np .tg b.s1{background:#fdecdc;color:#b4530f}.np .tg b.s3{background:var(--okb);color:var(--ok)}
+.nc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:7px 11px}
+.nc .t{font-size:12px;font-weight:800;color:var(--ac);margin:0 0 2px}
+.nc .pt{font-size:14px;line-height:1.5;margin:1px 0}.nc .pt b{color:#c2410c}
+.nc .n{display:inline-block;width:17px;height:17px;border-radius:50%;background:var(--ac);color:#fff;font-size:11px;text-align:center;line-height:17px;margin-right:5px;font-weight:700}
+.nc table{width:100%;border-collapse:collapse;font-size:13.5px}.nc td{padding:2px 4px;border-bottom:1px solid #edf0f5}.nc tr:last-child td{border:0}.nc td.v{font-weight:700}
+.nc .hs{color:#c2410c;background:#fff1c2;border-radius:3px;padding:0 1px}
+.nc .ex{font-size:14px;line-height:1.45;margin:2px 0}.nc .ex small,.nc .nw{color:var(--sub);font-size:11.5px}.nc .ex small{margin-left:4px}
+.nc .mx{display:flex;gap:6px;font-size:13.5px;line-height:1.5;margin:3px 0;align-items:center;flex-wrap:wrap}
+.nc .mine{font-size:14px;line-height:1.45;margin:2px 0}.nc .mine i{font-style:normal;font-size:11px;font-weight:700;color:#fff;background:#e8772e;border-radius:4px;padding:0 5px;margin-right:5px}
+.nc .xng{background:var(--ngb);color:var(--ng);border-radius:6px;padding:0 6px;text-decoration:line-through;text-decoration-thickness:1px}
+.nc .xok{background:var(--okb);color:var(--ok);border-radius:6px;padding:0 6px;font-weight:700}
+.nc .gr{display:grid;grid-template-columns:1fr 1fr;gap:2px 10px;font-size:13.5px}.nc .gr b{color:#c2410c}
+.nc .sb{font-size:12px;color:var(--sub);margin:4px 0 1px;font-weight:700}
+.nc .mo{display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:700;width:100%;background:none;border:0;padding:0;color:var(--ink);font-family:inherit}.nc .mo span{color:var(--ac);font-size:13px}
+.nc.my{border-color:#f2b37a;background:#fff8f1}.nc.my .t{color:#b4530f}
+.ntip{background:#e9eef8;border-radius:10px;padding:7px 10px;font-size:13px;line-height:1.5;margin:0}
+.np .main{margin-top:auto;min-height:46px;flex:none}
 .cap{display:flex;justify-content:space-between;align-items:center}
 .link{background:none;border:0;color:var(--ac);font-size:13px;padding:12px 0 12px 12px;text-decoration:underline}
 #tb{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
@@ -1007,7 +1029,7 @@ const NM=()=>{const n=S.nm||{};return{A:n.a||'Aya',B:'Mika'}};
 const SYNC={u:'https://script.google.com/macros/s/AKfycbz71KO8YyiHU-PNM9xgq-9F03hInR2mvk8r37MgJ6z5xq_LNRBlCSpWg3QPx-saCrbDwg/exec',k:'hVyixpYb-56H'};
 const DEV=(()=>{try{if(/[?&]dev=1/.test(location.search))localStorage.setItem('eg1dev','1');return localStorage.getItem('eg1dev')==='1'}catch(e){return /[?&]dev=1/.test(location.search)}})();
 // 先行テスト：新機能は BETA に名前を書き、beta('名前') が true のときだけ動かす。保護者端末(DEV)では先に動く。娘さんに出すときは REL に名前を足す。
-const BETA={},REL=[];const beta=k=>DEV||REL.includes(k);
+const BETA={note:'単元ノート'},REL=[];const beta=k=>DEV||REL.includes(k);
 const NOSYNC=()=>{try{return localStorage.getItem('eg1nosync')==='1'}catch(e){return false}};
 function ev(y,x){if(NOSYNC())return;S.q=S.q||[];const n=new Date();x=x||{};
  S.q.push({d:+dk(n).replace(/-/g,''),hm:n.getHours()*100+n.getMinutes(),y:y,n:x.n||0,ok:x.ok||0,dk:x.dk||0,ng:x.ng||0,s:x.s||0,a:x.a||0});
@@ -1400,11 +1422,11 @@ function home(){
 
  {const ids=Object.keys(T).sort((a,b)=>(U[a]||0)-(U[b]||0)),nm=k=>T[k][0].split(/[（(]/)[0],LB=0;
   const mc2=h('div','card');mc2.append(h('p','sub','単元マップ（教科書の順）'));
-  const grid=h('div','tmap'),info=h('p','note','マスをタップすると、その単元の特訓ができます。'),tb=h('button','main','');tb.style.cssText='width:100%;margin:10px 0 4px;display:none';
-  ids.forEach(k=>{const c=h('button','tc '+tcl(k),SH[k]||nm(k));c.setAttribute('aria-label',nm(k)+'：'+tlbl(k));c.onclick=()=>{info.textContent=T[k][0]+'（'+T[k][1]+'）：'+tlbl(k);tb.textContent='「'+nm(k)+'」を特訓する（10問）';tb.style.display='block';tb.onclick=()=>start(false,k)};grid.append(c)});
+  const grid=h('div','tmap'),info=h('p','note','マスをタップすると、その単元の特訓ができます。'),tb=h('button','main','');tb.style.cssText='width:100%;margin:10px 0 4px;display:none';const nb2=beta('note')?h('button','ghost','📘 単元ノートを見る'):null;if(nb2)nb2.style.cssText='width:100%;margin:0 0 4px;display:none';
+  ids.forEach(k=>{const c=h('button','tc '+tcl(k),SH[k]||nm(k));c.setAttribute('aria-label',nm(k)+'：'+tlbl(k));c.onclick=()=>{info.textContent=T[k][0]+'（'+T[k][1]+'）：'+tlbl(k);tb.textContent='「'+nm(k)+'」を特訓する（10問）';tb.style.display='block';tb.onclick=()=>start(false,k);if(nb2){nb2.style.display=beta('note')&&NOTE[k]?'block':'none';nb2.onclick=()=>noteOpen(k)}};grid.append(c)});
   const lg=h('p','lg');[['s3','マスター'],['s2','バッチリ'],['s2 sp','学習中'],['s1','伸びしろ']].forEach(([c,t])=>{const d=h('i','dot '+c);lg.append(d,document.createTextNode(t+'　'))});
   const g2=ids.filter(k=>tstate(k)[0]===1).sort((a,b)=>tstate(a)[1]-tstate(b)[1]).slice(0,2);
-  const nb=ids.filter(k=>{const t=tstate(k);return t[0]>=2&&!t[2]}).length,nmx=ids.filter(k=>tstate(k)[0]===3).length;mc2.append(h('p','hl','バッチリ '+nb+' / '+ids.length+'　　マスター '+nmx+' / '+ids.length),grid,lg,info,tb,h('p','hl mt',g2.length?'いま伸ばしどころ：'+g2.map(nm).join('、'):'まずは10問から。ここに「伸ばしどころ」が出ます。'));P.log.unshift(mc2)}
+  const nb=ids.filter(k=>{const t=tstate(k);return t[0]>=2&&!t[2]}).length,nmx=ids.filter(k=>tstate(k)[0]===3).length;mc2.append(h('p','hl','バッチリ '+nb+' / '+ids.length+'　　マスター '+nmx+' / '+ids.length),grid,lg,info,tb);if(nb2)mc2.append(nb2);mc2.append(h('p','hl mt',g2.length?'いま伸ばしどころ：'+g2.map(nm).join('、'):'まずは10問から。ここに「伸ばしどころ」が出ます。'));P.log.unshift(mc2)}
  const c=h('div','card');
  c.append(h('p','sub','今月の合計'),h('p','big',m.t.toLocaleString()+' pt'));
  c.append(h('p','sub','今週のスタンプ：'+wd+' 日（5日でコンプ）'));
@@ -1560,6 +1582,55 @@ function start(ext,theme,ref){
  S.lq=out.map(x=>Q.indexOf(x));save();
  sess={qs:mix(out),i:0,res:[],earn:0,mast:[],t0:Date.now(),ext:!!ext,rcq:rcq};show();
 }
+// ===== 単元ノート（先行テスト：beta('note')） =====
+// ^...^ で囲んだ部分は色付き。lv: s=ひとこと m=ふつう l=たっぷり、tm=読む時間
+const NOTE={
+b:{lv:'m',tm:'約1分',
+ p:['主語が ^I・you 以外の「1人・1つ」^で、今のことを言う文','→ 動詞の終わりに ^s（es）^をつける','否定・疑問は ^does^ が s を引き受け、動詞は^もとの形^'],
+ tbt:'主語で見分ける',tb:[['I ／ you','play','s なし'],['we ／ they ／ Ken and Aya','play','2人以上は s なし'],['he ／ she ／ it','play^s^','s あり'],['Ken ／ my sister ／ the dog','play^s^','1人・1つは s']],
+ ex:[['My father cook^s^ dinner on Sundays.','日曜は父が料理'],['She watch^es^ TV after dinner.','夕食後にテレビを見る'],['He ^doesn\'t^ like natto.','like に s はつけない']],
+ mx:[['I plays','I play',''],['My parents likes','My parents like','2人'],['Does he plays?','Does he play?','']],
+ mt:'s のつけ方・has',mem:[['ふつうは s',['play → play^s^','like → like^s^','read → read^s^','enjoy → enjoy^s^']],['s・sh・ch・x・o で終わる → es',['watch → watch^es^','teach → teach^es^','wash → wash^es^','go → go^es^','do → do^es^','fix → fix^es^']],['「子音字＋y」で終わる → y を i にして es',['study → stud^ies^','try → tr^ies^','carry → carr^ies^','cry → cr^ies^']],['形が変わる（特別）',['have → ^has^']]],
+ mn:'※ play・enjoy は y の前が母音字（a・o）なので、そのまま s',
+ tip:'主語を「彼・彼女・それ」で言いかえられたら s がつく。Ken and Aya は「彼ら」→ s なし。'},
+c:{lv:'m',tm:'約1分',
+ p:['否定文は、主語のあとに ^don\'t ／ doesn\'t^','疑問文は、文の最初に ^Do ／ Does^','do・does のあとの動詞は^もとの形^（s をつけない）'],
+ tbt:'主語で見分ける',tb:[['I ／ you ／ we ／ they','^do^ ／ ^don\'t^','2人以上もこちら'],['he ／ she ／ it ／ Ken','^does^ ／ ^doesn\'t^','1人・1つ']],
+ ex:[['I ^don\'t^ play soccer.','私はサッカーをしない'],['^Does^ your sister like cats?','お姉さんはネコが好き？'],['He ^doesn\'t^ ^have^ a bike.','has にしない']],
+ mx:[['Does she plays?','Does she play?',''],['He don\'t like it.','He doesn\'t like it.','1人'],['Do Ken play?','Does Ken play?','']],
+ mt:'答え方・短い形',mem:[['Do ～? の答え',['Yes, I ^do^.','No, I ^don\'t^.']],['Does ～? の答え',['Yes, he ^does^.','No, he ^doesn\'t^.']],['短い形',['do not → ^don\'t^','does not → ^doesn\'t^']]],
+ tip:'does が s を持っていくので、うしろの動詞は s のない「もとの形」にもどる。'}
+};
+function nRich(t){const f=document.createDocumentFragment();String(t).split('^').forEach((x,i)=>{if(!x)return;f.append(i%2?h('span','hs',x):document.createTextNode(x))});return f}
+function nP(cls,t){const e=h('p',cls);e.append(nRich(t));return e}
+function noteOpen(k){const N=NOTE[k];if(!N)return;
+ const st=tstate(k),mast=st[0]===3,pg=h('div','np');
+ const close=()=>{pg.remove()};
+ const hd=h('div','nh'),x=h('button','x','‹');x.setAttribute('aria-label','とじる');x.onclick=close;
+ const tt=h('div');tt.append(h('span','u',(T[k][1]||'')+'｜単元ノート'),h('h2',0,T[k][0].split(/[（(]/)[0]));
+ const tg=h('div','tg'),bd=h('b','s'+st[0],tlbl(k));tg.append(bd,h('br'),document.createTextNode('読む時間 '+(mast?'約20秒':N.tm)));
+ hd.append(x,tt,tg);pg.append(hd);
+ const card=(t,cls)=>{const c=h('div','nc'+(cls?' '+cls:''));if(t)c.append(h('p','t',t));return c};
+ // ポイント
+ const cp=card('これだけ分かれば OK');N.p.forEach((t,i)=>{const e=h('p','pt');e.append(h('span','n',String(i+1)),nRich(t));cp.append(e)});
+ // 自分のまちがい（最近の2問）
+ const my=Object.keys(S.ms||{}).filter(i=>Q[i]&&Q[i][0]===k).sort((a,b)=>(S.ms[b]>S.ms[a]?1:-1)).slice(0,2);
+ 
+ // 見分け表
+ const ct=card(N.tbt);if(N.tb){const tb=h('table');N.tb.forEach(r=>{const tr=h('tr'),a=h('td',0,r[0]),v=h('td','v'),w=h('td','nw',r[2]);v.append(nRich(r[1]));tr.append(a,v,w);tb.append(tr)});ct.append(tb)}
+ // 例文
+ const ce=card('例文');N.ex.slice(0,my.length?2:3).forEach(r=>{const e=h('p','ex');e.append(nRich(r[0]),h('small',0,r[1]));ce.append(e)});
+ // まちがい
+ const cx=card(my.length?'まちがいに注意':'よくあるまちがい',my.length?'my':'');my.forEach(i=>{const q=Q[i],t=q[2].indexOf('___')>=0?q[2].replace(/\(\s*___\s*\)|___/,'^'+q[3]+'^'):q[2]+'　→　^'+q[3]+'^',e=h('p','mine');e.append(h('i',0,'前にまちがえた'),nRich(t));cx.append(e)});N.mx.slice(0,Math.max(1,3-my.length)).forEach(r=>{const d=h('div','mx');d.append(h('span','xng',r[0]),h('span','nw','→'),h('span','xok',r[1]));if(r[2])d.append(h('span','nw',r[2]));cx.append(d)});
+ // 覚えること（たたみ）
+ let cmm=null;if(N.mem){cmm=card();const mo=h('button','mo'),lab=h('span',0,'ひらく ▾'),body=h('div');body.style.display='none';mo.append(document.createTextNode('覚えること：'+N.mt),lab);
+  N.mem.forEach(([sb,its])=>{body.append(h('p','sb',sb));const g=h('div','gr');its.forEach(t=>{const d=h('div');d.append(nRich(t));g.append(d)});body.append(g)});if(N.mn)body.append(h('p','nw',N.mn));
+  mo.onclick=()=>{const o=body.style.display==='none';body.style.display=o?'block':'none';lab.textContent=o?'とじる ▴':'ひらく ▾'};cmm.append(mo,body)}
+ const tip=N.tip?(()=>{const e=h('p','ntip');e.append(h('b',0,'💡 見分けのコツ　'),document.createTextNode(N.tip));return e})():null;
+ const go=h('button','main','この単元を特訓する（10問）');go.onclick=()=>{close();start(false,k)};
+ if(mast){pg.append(cp);pg.append(cx);const more=h('button','ghost','ぜんぶ見る（表・例文・覚えること）');more.onclick=()=>{more.remove();[ct,ce,cmm,tip].forEach(e=>e&&go.before(e))};pg.append(more,go)}
+ else{[cp,ct,ce,cx,cmm,tip,go].forEach(e=>e&&pg.append(e))}
+ document.body.append(pg)}
 function tstate(k){const x=S.t[k]||{},hh=x.h||'';if(hh.length<3)return[0,0,0];const r=hh.slice(-8),o=r.split('o').length-1,a=(o+1)/(r.length+2);
  if(a<.75)return[1,a,0];if(x.ms)return[3,a,0];return[2,a,((x.n||0)>=5&&(x.dd||2)>=2)?0:1]}
 const tlbl=k=>{const t=tstate(k);return t[0]===2&&t[2]?'学習中':['これから','伸びしろ','バッチリ','マスター'][t[0]]};
@@ -1674,7 +1745,7 @@ function fin(kind,mine){
  {const w=h('div','why');w.append(h('b',0,'考え方　'),document.createTextNode(why(q)));if(why(q))fb.append(w)}
  {const x=TX[q[0]],rc=h('div','rule');if(x){rc.append(h('h3',0,'ルール'),h('p',0,x.r),h('h3',0,'例文'));x.e.forEach(e=>rc.append(h('p',0,'・'+e)));rc.append(h('h3',0,'まちがえやすい点'),h('p',0,x.m),h('h3',0,'覚え方'),h('p',0,x.k));
   if(kind!=='ok'){const mw=h('div','why');mw.append(h('b',0,'まちがえやすい点　'),document.createTextNode(x.m));fb.append(mw)}
-  {rc.style.display='none';const rb=h('button','ghost rb','ルールと例文を見る');rb.onclick=()=>{const o=rc.style.display==='none';rc.style.display=o?'block':'none';if(o){const sc=sess.scq=sess.scq||{},qi=Q.indexOf(q);if(!sc[qi]){sc[qi]=1;mcx().sc=(mcx().sc||0)+1;save()}}rb.textContent=o?'とじる':'ルールと例文を見る'};fb.append(rb)}
+  {rc.style.display='none';const rb=h('button','ghost rb','ルールと例文を見る');rb.onclick=()=>{const o=rc.style.display==='none';rc.style.display=o?'block':'none';if(o){const sc=sess.scq=sess.scq||{},qi=Q.indexOf(q);if(!sc[qi]){sc[qi]=1;mcx().sc=(mcx().sc||0)+1;save()}}rb.textContent=o?'とじる':'ルールと例文を見る'};fb.append(rb);if(beta('note')&&NOTE[q[0]]){const nb=h('button','ghost rb','📘 単元ノートを見る');nb.onclick=()=>noteOpen(q[0]);fb.append(nb)}}
   fb.append(rc)}else fb.append(h('p',0,ty[2]))}
  if(kind==='dk')fb.append(h('p',0,'正直に言えるのは、力がつく一歩です。'));
  if(kind!=='ok')fb.append(h('p','note','「'+tname(q[0])+'」は、あとでまた出てきます。'));
@@ -1864,7 +1935,7 @@ function unitShelf(){const me=S.me||{},c=h('div','card shelf');let nb=0,nm=0;UM.
  const tiles=UM.map(u=>{const ms=MDB['unit_'+u[0]+'_master'],bt=MDB['unit_'+u[0]+'_batchiri'],gm=!!me[ms.id],gb=!!me[bt.id],m=gm?ms:bt;return wallTile(m,gm||gb?0:-1,()=>medalSheet(m,0,false,null),44)});
  UCL.forEach(m=>tiles.push(wallTile(m,me[m.id]?0:-1,()=>medalSheet(m,0,false,null),44)));
  c.append(wallBox(tiles,7,1));return c}
-const VER='20261212212815';
+const VER='20261214164223';
 {try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j&&j.v&&j.v!==VER&&sessionStorage.getItem('eg1v')!==j.v){sessionStorage.setItem('eg1v',j.v);location.replace(location.pathname+'?v='+j.v)}}).catch(()=>{})}catch(e){}}
 home();flush();hDay=today();
 {let lastChk=0;document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible'||!atHome||document.querySelector('.ov'))return;
