@@ -1029,7 +1029,7 @@ const NM=()=>{const n=S.nm||{};return{A:n.a||'Aya',B:'Mika'}};
 const SYNC={u:'https://script.google.com/macros/s/AKfycbz71KO8YyiHU-PNM9xgq-9F03hInR2mvk8r37MgJ6z5xq_LNRBlCSpWg3QPx-saCrbDwg/exec',k:'hVyixpYb-56H'};
 const DEV=(()=>{try{if(/[?&]dev=1/.test(location.search))localStorage.setItem('eg1dev','1');return localStorage.getItem('eg1dev')==='1'}catch(e){return /[?&]dev=1/.test(location.search)}})();
 // 先行テスト：新機能は BETA に名前を書き、beta('名前') が true のときだけ動かす。保護者端末(DEV)では先に動く。娘さんに出すときは REL に名前を足す。
-const BETA={note:'単元ノート'},REL=[];const beta=k=>DEV||REL.includes(k);
+const BETA={note:'30秒ノート'},REL=[];const beta=k=>DEV||REL.includes(k);
 const NOSYNC=()=>{try{return localStorage.getItem('eg1nosync')==='1'}catch(e){return false}};
 function ev(y,x){if(NOSYNC())return;S.q=S.q||[];const n=new Date();x=x||{};
  S.q.push({d:+dk(n).replace(/-/g,''),hm:n.getHours()*100+n.getMinutes(),y:y,n:x.n||0,ok:x.ok||0,dk:x.dk||0,ng:x.ng||0,s:x.s||0,a:x.a||0});
@@ -1422,7 +1422,7 @@ function home(){
 
  {const ids=Object.keys(T).sort((a,b)=>(U[a]||0)-(U[b]||0)),nm=k=>T[k][0].split(/[（(]/)[0],LB=0;
   const mc2=h('div','card');mc2.append(h('p','sub','単元マップ（教科書の順）'));
-  const grid=h('div','tmap'),info=h('p','note','マスをタップすると、その単元の特訓ができます。'),tb=h('button','main','');tb.style.cssText='width:100%;margin:10px 0 4px;display:none';const nb2=beta('note')?h('button','ghost','📘 単元ノートを見る'):null;if(nb2)nb2.style.cssText='width:100%;margin:0 0 4px;display:none';
+  const grid=h('div','tmap'),info=h('p','note','マスをタップすると、その単元の特訓ができます。'),tb=h('button','main','');tb.style.cssText='width:100%;margin:10px 0 4px;display:none';const nb2=beta('note')?h('button','ghost','📘 30秒ノートを見る'):null;if(nb2)nb2.style.cssText='width:100%;margin:0 0 4px;display:none';
   ids.forEach(k=>{const c=h('button','tc '+tcl(k),SH[k]||nm(k));c.setAttribute('aria-label',nm(k)+'：'+tlbl(k));c.onclick=()=>{info.textContent=T[k][0]+'（'+T[k][1]+'）：'+tlbl(k);tb.textContent='「'+nm(k)+'」を特訓する（10問）';tb.style.display='block';tb.onclick=()=>start(false,k);if(nb2){nb2.style.display=beta('note')&&NOTE[k]?'block':'none';nb2.onclick=()=>noteOpen(k)}};grid.append(c)});
   const lg=h('p','lg');[['s3','マスター'],['s2','バッチリ'],['s2 sp','学習中'],['s1','伸びしろ']].forEach(([c,t])=>{const d=h('i','dot '+c);lg.append(d,document.createTextNode(t+'　'))});
   const g2=ids.filter(k=>tstate(k)[0]===1).sort((a,b)=>tstate(a)[1]-tstate(b)[1]).slice(0,2);
@@ -1608,8 +1608,8 @@ function noteOpen(k){const N=NOTE[k];if(!N)return;
  const st=tstate(k),mast=st[0]===3,pg=h('div','np');
  const close=()=>{pg.remove()};
  const hd=h('div','nh'),x=h('button','x','‹');x.setAttribute('aria-label','とじる');x.onclick=close;
- const tt=h('div');tt.append(h('span','u',(T[k][1]||'')+'｜単元ノート'),h('h2',0,T[k][0].split(/[（(]/)[0]));
- const tg=h('div','tg'),bd=h('b','s'+st[0],tlbl(k));tg.append(bd,h('br'),document.createTextNode('読む時間 '+(mast?'約20秒':N.tm)));
+ const tt=h('div');tt.append(h('span','u',(T[k][1]||'')+'｜30秒ノート'),h('h2',0,T[k][0].split(/[（(]/)[0]));
+ const tg=h('div','tg'),bd=h('b','s'+st[0],tlbl(k));tg.append(bd,h('br'),document.createTextNode(mast?'要点だけ 約20秒':'ポイント 30秒'));
  hd.append(x,tt,tg);pg.append(hd);
  const card=(t,cls)=>{const c=h('div','nc'+(cls?' '+cls:''));if(t)c.append(h('p','t',t));return c};
  // ポイント
@@ -1746,7 +1746,7 @@ function fin(kind,mine){
  {const w=h('div','why');w.append(h('b',0,'考え方　'),document.createTextNode(why(q)));if(why(q))fb.append(w)}
  {const x=TX[q[0]],rc=h('div','rule');if(x){rc.append(h('h3',0,'ルール'),h('p',0,x.r),h('h3',0,'例文'));x.e.forEach(e=>rc.append(h('p',0,'・'+e)));rc.append(h('h3',0,'まちがえやすい点'),h('p',0,x.m),h('h3',0,'覚え方'),h('p',0,x.k));
   if(kind!=='ok'){const mw=h('div','why');mw.append(h('b',0,'まちがえやすい点　'),document.createTextNode(x.m));fb.append(mw)}
-  {rc.style.display='none';const rb=h('button','ghost rb','ルールと例文を見る');rb.onclick=()=>{const o=rc.style.display==='none';rc.style.display=o?'block':'none';if(o){const sc=sess.scq=sess.scq||{},qi=Q.indexOf(q);if(!sc[qi]){sc[qi]=1;mcx().sc=(mcx().sc||0)+1;save()}}rb.textContent=o?'とじる':'ルールと例文を見る'};fb.append(rb);if(beta('note')&&NOTE[q[0]]){const nb=h('button','ghost rb','📘 単元ノートを見る');nb.onclick=()=>noteOpen(q[0]);fb.append(nb)}}
+  {rc.style.display='none';const rb=h('button','ghost rb','ルールと例文を見る');rb.onclick=()=>{const o=rc.style.display==='none';rc.style.display=o?'block':'none';if(o){const sc=sess.scq=sess.scq||{},qi=Q.indexOf(q);if(!sc[qi]){sc[qi]=1;mcx().sc=(mcx().sc||0)+1;save()}}rb.textContent=o?'とじる':'ルールと例文を見る'};fb.append(rb);if(beta('note')&&NOTE[q[0]]){const nb=h('button','ghost rb','📘 30秒ノートを見る');nb.onclick=()=>noteOpen(q[0]);fb.append(nb)}}
   fb.append(rc)}else fb.append(h('p',0,ty[2]))}
  if(kind==='dk')fb.append(h('p',0,'正直に言えるのは、力がつく一歩です。'));
  if(kind!=='ok')fb.append(h('p','note','「'+tname(q[0])+'」は、あとでまた出てきます。'));
@@ -1936,7 +1936,7 @@ function unitShelf(){const me=S.me||{},c=h('div','card shelf');let nb=0,nm=0;UM.
  const tiles=UM.map(u=>{const ms=MDB['unit_'+u[0]+'_master'],bt=MDB['unit_'+u[0]+'_batchiri'],gm=!!me[ms.id],gb=!!me[bt.id],m=gm?ms:bt;return wallTile(m,gm||gb?0:-1,()=>medalSheet(m,0,false,null),44)});
  UCL.forEach(m=>tiles.push(wallTile(m,me[m.id]?0:-1,()=>medalSheet(m,0,false,null),44)));
  c.append(wallBox(tiles,7,1));return c}
-const VER='20261214194521';
+const VER='20261214195245';
 {try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j&&j.v&&j.v!==VER&&sessionStorage.getItem('eg1v')!==j.v){sessionStorage.setItem('eg1v',j.v);location.replace(location.pathname+'?v='+j.v)}}).catch(()=>{})}catch(e){}}
 home();flush();hDay=today();
 {let lastChk=0;document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible'||!atHome||document.querySelector('.ov'))return;
