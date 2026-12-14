@@ -1761,6 +1761,7 @@ function lsOpen(replay){const L=lsS();let e=L.e,st=L.s;if(replay){st=L.s-1;if(st
      z[1].forEach((o,oi)=>{const b=h('button',0,o);b.onclick=()=>{[...rt.children].forEach((c,ci)=>{c.disabled=true;if(ci===z[2])c.className='okb'});if(oi!==z[2])b.className='ngb';
       const nx=h('button','main',qi<ep.qz.length-1?'次へ':'第'+e+'話 クリア！');nx.style.marginTop='10px';nx.onclick=()=>{qi++;if(qi<ep.qz.length)q();else complete()};dv.append(nx)};rt.append(b)});dv.append(rt);box.append(dv)};q()};
    d.append(go);box.append(d)}))}
+ if(DEV&&!replay){const sk=h('button','ghost','（テスト用）このステップを飛ばす');sk.style.cssText='min-height:34px;font-size:12.5px';sk.onclick=()=>{sk.remove();complete()};pg.append(sk)}
 }
 
 function tstate(k){const x=S.t[k]||{},hh=x.h||'';if(hh.length<3)return[0,0,0];const r=hh.slice(-8),o=r.split('o').length-1,a=(o+1)/(r.length+2);
@@ -2067,7 +2068,7 @@ function unitShelf(){const me=S.me||{},c=h('div','card shelf');let nb=0,nm=0;UM.
  const tiles=UM.map(u=>{const ms=MDB['unit_'+u[0]+'_master'],bt=MDB['unit_'+u[0]+'_batchiri'],gm=!!me[ms.id],gb=!!me[bt.id],m=gm?ms:bt;return wallTile(m,gm||gb?0:-1,()=>medalSheet(m,0,false,null),44)});
  UCL.forEach(m=>tiles.push(wallTile(m,me[m.id]?0:-1,()=>medalSheet(m,0,false,null),44)));
  c.append(wallBox(tiles,7,1));return c}
-const VER='20261214215143';
+const VER='20261214215448';
 {try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j&&j.v&&j.v!==VER&&sessionStorage.getItem('eg1v')!==j.v){sessionStorage.setItem('eg1v',j.v);location.replace(location.pathname+'?v='+j.v)}}).catch(()=>{})}catch(e){}}
 home();flush();hDay=today();
 {let lastChk=0;document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible'||!atHome||document.querySelector('.ov'))return;
