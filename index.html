@@ -113,7 +113,7 @@ ul{padding-left:20px;margin:6px 0}
 .nc .ex{font-size:14px;line-height:1.45;margin:2px 0}.nc .ex small,.nc .nw{color:var(--sub);font-size:11.5px}.nc .ex small{margin-left:4px}
 .nc .mx{display:flex;gap:6px;font-size:13.5px;line-height:1.5;margin:3px 0;align-items:center;flex-wrap:wrap}
 .nc .mine{font-size:14px;line-height:1.45;margin:2px 0}.nc .mine i{font-style:normal;font-size:11px;font-weight:700;color:#fff;background:#e8772e;border-radius:4px;padding:0 5px;margin-right:5px}
-.nc .xng{background:var(--ngb);color:var(--ng);border-radius:6px;padding:0 6px;text-decoration:line-through;text-decoration-thickness:1px}
+.nc .xng{background:var(--ngb);color:var(--ng);border-radius:6px;padding:0 6px}.nc .xng:before{content:'× ';font-weight:700}.nc .xok:before{content:'○ ';font-weight:700}
 .nc .xok{background:var(--okb);color:var(--ok);border-radius:6px;padding:0 6px;font-weight:700}
 .nc .gr{display:grid;grid-template-columns:1fr 1fr;gap:2px 10px;font-size:13.5px}.nc .gr b{color:#c2410c}
 .nc .sb{font-size:12px;color:var(--sub);margin:4px 0 1px;font-weight:700}
@@ -1936,7 +1936,7 @@ function unitShelf(){const me=S.me||{},c=h('div','card shelf');let nb=0,nm=0;UM.
  const tiles=UM.map(u=>{const ms=MDB['unit_'+u[0]+'_master'],bt=MDB['unit_'+u[0]+'_batchiri'],gm=!!me[ms.id],gb=!!me[bt.id],m=gm?ms:bt;return wallTile(m,gm||gb?0:-1,()=>medalSheet(m,0,false,null),44)});
  UCL.forEach(m=>tiles.push(wallTile(m,me[m.id]?0:-1,()=>medalSheet(m,0,false,null),44)));
  c.append(wallBox(tiles,7,1));return c}
-const VER='20261214190222';
+const VER='20261214192423';
 {try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j&&j.v&&j.v!==VER&&sessionStorage.getItem('eg1v')!==j.v){sessionStorage.setItem('eg1v',j.v);location.replace(location.pathname+'?v='+j.v)}}).catch(()=>{})}catch(e){}}
 home();flush();hDay=today();
 {let lastChk=0;document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible'||!atHome||document.querySelector('.ov'))return;
