@@ -151,6 +151,13 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .lctl .sp{display:flex;background:var(--chip);border-radius:10px;padding:3px}.lctl .sp button{border:0;background:transparent;font-size:13px;font-weight:700;color:var(--sub);padding:6px 10px;border-radius:8px}.lctl .sp button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.12)}
 .lctl .dt{margin-left:auto;text-align:right;font-size:12.5px;color:var(--sub);line-height:1.35}.lctl .dt b{display:block;font-size:16px;letter-spacing:2px;color:var(--ac)}
 .lp .lnote{font-size:12px;color:var(--sub);text-align:center;margin:0}
+.lbox .snd{border-bottom:3px solid #e8772e;padding-bottom:1px}
+.lbox .pqt{font-size:12.5px;font-weight:800;color:#c2410c;margin:0 0 2px;text-align:center}
+.lp .lgb{margin-left:auto;flex:none;min-height:34px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);font-size:12.5px;color:var(--sub);padding:0 12px}
+.lgr{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;margin-top:10px}.lgr button{min-height:34px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);font-size:13px;color:var(--ac);padding:0 10px}
+.lsp .pqt{text-align:left}.lspi{border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin-top:8px}.lspw{display:flex;align-items:center;gap:8px}.lspw b{font-size:18px;color:#c2410c}.lspw .ghost{margin-left:auto;min-height:34px;padding:2px 10px;font-size:12.5px}
+.lspk{font-size:14px;font-weight:700;color:var(--ink)}.lspe{font-size:15px;margin:4px 0 0;color:var(--sub)}
+html.fsL .lspw b{font-size:20px}html.fsL .lspe{font-size:17px}
 .lp .main{flex:none}
 .ldev{display:flex;gap:4px;align-items:center;flex-wrap:wrap;font-size:11px;color:var(--sub)}.ldev button{min-height:30px;min-width:30px;border-radius:8px;border:1px dashed var(--line);background:transparent;font-size:12px;color:var(--sub);padding:0 6px}.ldev button.on{border-style:solid;border-color:var(--ac);color:var(--ac);font-weight:700}
 html.fsL .np .nc .pt,html.fsL .np .nc .ex,html.fsL .np .nc .mx,html.fsL .np .nc .mine,html.fsL .np .nc table,html.fsL .np .nc .gr,html.fsL .np .nc .mo{font-size:17.5px}
@@ -1684,15 +1691,15 @@ function noteOpen(k,fromQ){const N=NOTE[k];if(!N)return;try{ev('note',{k:k})}cat
  document.body.append(pg)}
 
 // ===== リスニング（音読パッケージ方式・先行テスト：beta('listen')） =====
-const LEP=[{"id":1,"t":"A Letter from Melbourne","d":"listening/ep1/","u":[["Hello from Melbourne!","メルボルンからこんにちは！"],["Dear Sato family,","佐藤家のみなさんへ"],["Hi! My name is Lisa Clarke.","こんにちは！ 私の名前はリサ・クラークです。"],["I'm fourteen years old, and I live in Melbourne, Australia.","14歳で、オーストラリアのメルボルンに住んでいます。"],["I'm going to stay with you from January.","1月から、みなさんの家にお世話になります。"],["I'm so excited!","とてもわくわくしています！"],["It's December now, but it's very hot here.","今は12月ですが、こちらはとても暑いです。"],["We usually go to the beach at Christmas.","クリスマスには、たいてい海に行きます。"],["Is it cold in Tokyo?","東京は寒いですか？"],["I want to see snow!","雪を見てみたいです！"],["I like sports.","私はスポーツが好きです。"],["I play basketball every weekend.","毎週末、バスケットボールをしています。"],["I want to learn Japanese, but it's difficult for me.","日本語を学びたいけれど、私には難しいです。"],["Hana, can you teach me?","ハナ、教えてくれる？"],["I have a very old photo.","とても古い写真を1枚持っています。"],["My grandmother took it in Japan fifty years ago.","祖母が50年前に日本で撮ったものです。"],["I'll show it to you.","みなさんに見せますね。"],["Maybe you can help me.","もしかしたら、助けてもらえるかもしれません。"],["See you soon! Lisa","またすぐに会いましょう！ リサ"]],"pg":[[0,2],[3,5],[6,9],[10,13],[14,16],[17,18]],"gl":{"melbourne":"メルボルン（オーストラリアの都市）","australia":"オーストラリア","beach":"海辺・浜","grandmother":"祖母（おばあさん）","excited":"わくわくして","difficult":"難しい","weekend":"週末","photo":"写真","ago":"～前に","january":"1月","december":"12月","snow":"雪","teach":"教える","maybe":"もしかしたら","stay":"泊まる・滞在する"},"tm":{"n":[[0.2,1.34],[2.17,3.48],[4.01,6.06],[6.43,9.81],[10.2,12.22],[12.22,13.45],[14.44,16.99],[17.49,19.51],[20.07,21.5],[21.9,22.96],[23.98,24.87],[25.18,26.96],[27.49,30.2],[30.78,31.91],[32.9,34.35],[34.66,37.3],[37.66,38.34],[38.63,39.52],[40.31,41.6]],"s":[[0.15,1.61],[2.95,4.51],[5.31,8.3],[8.87,12.82],[13.6,15.82],[16.08,17.16],[18.71,21.79],[22.49,24.79],[25.55,26.99],[27.64,28.99],[30.19,31.33],[31.87,33.92],[34.63,37.82],[38.75,40.02],[41.61,43.27],[43.9,47.16],[47.94,48.74],[49.42,50.41],[51.22,52.9]]},"qz":[["リサはどこに住んでいる？",["メルボルン（オーストラリア）","東京","ロンドン"],0],["リサが毎週末していることは？",["サッカー","バスケットボール","水泳"],1],["古い写真を撮ったのはだれ？",["リサのお父さん","ハナ","リサのおばあさん"],2]]}];
+const LEP=[{"id":1,"t":"A Letter from Melbourne","d":"listening/ep1/","u":[["Hello from Melbourne!","メルボルンからこんにちは！"],["Dear Sato family,","佐藤家のみなさんへ"],["Hi! My name is Lisa Clarke.","こんにちは！ 私の名前はリサ・クラークです。"],["I'm fourteen years old, and I live in Melbourne, Australia.","14歳で、オーストラリアのメルボルンに住んでいます。"],["I'm going to stay with you from January.","1月から、みなさんの家にお世話になります。"],["I'm so excited!","とてもわくわくしています！"],["It's December now, but it's very hot here.","今は12月ですが、こちらはとても暑いです。"],["We usually go to the beach at Christmas.","クリスマスには、たいてい海に行きます。"],["Is it cold in Tokyo?","東京は寒いですか？"],["I want to see snow!","雪を見てみたいです！"],["I like sports.","私はスポーツが好きです。"],["I play basketball every weekend.","毎週末、バスケットボールをしています。"],["I want to learn Japanese, but it's difficult for me.","日本語を学びたいけれど、私には難しいです。"],["Hana, can you teach me?","ハナ、教えてくれる？"],["I have a very old photo.","とても古い写真を1枚持っています。"],["My grandmother took it in Japan fifty years ago.","祖母が50年前に日本で撮ったものです。"],["I'll show it to you.","みなさんに見せますね。"],["Maybe you can help me.","もしかしたら、助けてもらえるかもしれません。"],["See you soon! Lisa","またすぐに会いましょう！ リサ"]],"pg":[[0,2],[3,5],[6,9],[10,13],[14,16],[17,18]],"gl":{"melbourne":"メルボルン（オーストラリアの都市）","australia":"オーストラリア","beach":"海辺・浜","grandmother":"祖母（おばあさん）","excited":"わくわくして","difficult":"難しい","weekend":"週末","photo":"写真","ago":"～前に","january":"1月","december":"12月","snow":"雪","teach":"教える","maybe":"もしかしたら","stay":"泊まる・滞在する"},"tm":{"n":[[0.2,1.34],[2.17,3.48],[4.01,6.06],[6.43,9.81],[10.2,12.22],[12.22,13.45],[14.44,16.99],[17.49,19.51],[20.07,21.5],[21.9,22.96],[23.98,24.87],[25.18,26.96],[27.49,30.2],[30.78,31.91],[32.9,34.35],[34.66,37.3],[37.66,38.34],[38.63,39.52],[40.31,41.6]],"s":[[0.15,1.61],[2.95,4.51],[5.31,8.3],[8.87,12.82],[13.6,15.82],[16.08,17.16],[18.71,21.79],[22.49,24.79],[25.55,26.99],[27.64,28.99],[30.19,31.33],[31.87,33.92],[34.63,37.82],[38.75,40.02],[41.61,43.27],[43.9,47.16],[47.94,48.74],[49.42,50.41],[51.22,52.9]]},"qz":[["リサはどこに住んでいる？",["メルボルン（オーストラリア）","東京","ロンドン"],0],["リサが毎週末していることは？",["サッカー","バスケットボール","水泳"],1],["古い写真を撮ったのはだれ？",["リサのお父さん","ハナ","リサのおばあさん"],2]],"pq":"リサがハナにお願いしたいことは何？","gr":["k","e","f","d2"],"sp":[{"i":9,"w":"want to","k":"ワントゥ","d":"want の t と to の t が重なって、t は1回だけ。もっとくだけると「ワナ」にも。"},{"i":15,"w":"took it in","k":"トゥッキッティン","d":"took の k と it、it の t と in がつながって、ひとつの音のように聞こえる。"},{"i":16,"w":"show it to you","k":"ショウイットゥユ","d":"show と it がつながり、to は弱く短く「トゥ」。"}],"rp":{"n":[["r01",0,"Hello from Melbourne!",1.14],["r02",1,"Dear Sato family,",1.31],["r03",2,"Hi! My name is Lisa Clarke.",2.05],["r04a",3,"I'm fourteen years old,",1.15],["r04b",3,"and I live in Melbourne, Australia.",2.23],["r05",4,"I'm going to stay with you from January.",2.02],["r06",5,"I'm so excited!",1.23],["r07a",6,"It's December now,",0.98],["r07b",6,"but it's very hot here.",1.57],["r08",7,"We usually go to the beach at Christmas.",2.02],["r09",8,"Is it cold in Tokyo?",1.43],["r10",9,"I want to see snow!",1.06],["r11",10,"I like sports.",0.89],["r12",11,"I play basketball every weekend.",1.78],["r13a",12,"I want to learn Japanese,",0.6],["r13b",12,"but it's difficult for me.",2.11],["r14",13,"Hana, can you teach me?",1.13],["r15",14,"I have a very old photo.",1.45],["r16",15,"My grandmother took it in Japan fifty years ago.",2.64],["r17",16,"I'll show it to you.",0.68],["r18",17,"Maybe you can help me.",0.89],["r19",18,"See you soon! Lisa",1.29]],"s":[["r01",0,"Hello from Melbourne!",1.46],["r02",1,"Dear Sato family,",1.56],["r03",2,"Hi! My name is Lisa Clarke.",2.99],["r04a",3,"I'm fourteen years old,",1.55],["r04b",3,"and I live in Melbourne, Australia.",2.4],["r05",4,"I'm going to stay with you from January.",2.22],["r06",5,"I'm so excited!",1.08],["r07a",6,"It's December now,",1.12],["r07b",6,"but it's very hot here.",1.96],["r08",7,"We usually go to the beach at Christmas.",2.3],["r09",8,"Is it cold in Tokyo?",1.44],["r10",9,"I want to see snow!",1.35],["r11",10,"I like sports.",1.14],["r12",11,"I play basketball every weekend.",2.05],["r13a",12,"I want to learn Japanese,",0.83],["r13b",12,"but it's difficult for me.",2.36],["r14",13,"Hana, can you teach me?",1.27],["r15",14,"I have a very old photo.",1.66],["r16",15,"My grandmother took it in Japan fifty years ago.",3.26],["r17",16,"I'll show it to you.",0.8],["r18",17,"Maybe you can help me.",0.99],["r19",18,"See you soon! Lisa",1.68]]}}];
 const LST=[null,
- ['聞いて、意味をつかむ','英文を見ずに2回聞いてから、英文と訳で意味をつかもう'],
- ['目で追って、音読','英文を目で追いながら聞いて、そのあと3回声に出して読もう'],
- ['リピーティング','1文聞いたら、英文を見ずにまねして言おう'],
- ['オーバーラッピング','英文を見ながら、音声と同時に声を重ねよう'],
- ['シャドーイング（ゆっくり）','英文を見ずに、音声のすぐ後ろを追いかけて言おう'],
- ['シャドーイング（ふつう）','ふつうの速さで、音声のすぐ後ろを追いかけよう'],
- ['仕上げ','英文を見ずに聞いて、どれだけ聞こえるか確かめよう']];
+ ['聞いて、意味をつかむ','「聞くポイント」を頭に入れて、英文を見ずに2回聞こう。そのあと英文と訳で意味をつかもう'],
+ ['目で追って、音読','「音のポイント」を確かめてから、英文を目で追って聞こう。そのあと3回声に出して読もう'],
+ ['リピーティング','短いかたまりを聞いたら、英文を見ずにまねして言おう'],
+ ['オーバーラッピング','英文を見ながら、意味を思い浮かべて、音声と同時に声を重ねよう'],
+ ['シャドーイング（ゆっくり）','英文を見ずに、意味を思い浮かべながら、音声のすぐ後ろを追いかけよう'],
+ ['シャドーイング（ふつう）','ふつうの速さで、意味を思い浮かべながら追いかけよう'],
+ ['仕上げ','英文を見ずに聞いて、Step 1 からどれだけ伸びたか確かめよう']];
 const RATE=['ほとんど聞き取れない','少しだけ聞き取れた','半分くらい聞き取れた','だいたい聞き取れた','ほぼ全部聞き取れた'];
 function lsS(){S.ls=S.ls||{e:1,s:1,dd:'',r:{},sp:'s'};return S.ls}
 let LAU=null,LTK=0,LPAUSE=null;document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible'&&LPAUSE)LPAUSE()});
@@ -1705,26 +1712,40 @@ function lsHome(){const L=lsS(),done=L.dd===today(),ep=LEP[L.e-1];
  const b=h('button','ghost');b.style.cssText='width:100%;margin-top:8px;text-align:left;padding:10px 14px';
  if(!ep){b.textContent='🎧 リスニング　次の話は準備中';b.disabled=true;return b}
  b.textContent=done?'🎧 リスニング　今日のステップは完了 ✓（もう一度聞く）':'🎧 リスニング　第'+ep.id+'話・Step '+L.s+'　'+LST[L.s][0];
- b.onclick=()=>lsOpen(done);return b}
+ b.onclick=()=>{if(!L.g){L.g=1;save();lsGuide(()=>lsOpen(done))}else lsOpen(done)};return b}
+// ガイド（中学生向けの使い方）
+function lsGuide(after){const pg=h('div','np lgd');const close=()=>{pg.remove();if(after)after()};
+ const hd=h('div','nh'),x=h('button','x','‹');x.onclick=close;const tt=h('div');tt.append(h('span','u','🎧 リスニング'),h('h2',0,'トレーニングのガイド'));hd.append(x,tt);pg.append(hd);
+ const card=(t,lines)=>{const c=h('div','nc');c.append(h('p','t',t));lines.forEach(l=>{const p=h('p','pt');p.append(nRich(l));c.append(p)});pg.append(c)};
+ card('このトレーニングで、できるようになること',['同じ英文を^1週間^かけて、^7つのステップ^でくり返します。','最初は「速くて分からない」と思った英語が、^1週間後には聞こえる^ようになります。']);
+ card('なぜ聞こえるようになるの？',['英語が聞き取れない理由は、大きく^2つ^あります。','① ^意味が分からない^ → Step 1 で、先に意味を全部わかっておきます。','② ^音がつながる・消える^（took it in →「トゥキティン」）→ 自分の口でまねして言えるようになると、その音は^聞き取れる^ようになります。','だから、このトレーニングは「聞く」だけでなく、^声に出す^ことがいちばん大事です。']);
+ card('7つのステップ（1日1ステップ・約5分）',['^1^ 聞いて、意味をつかむ（聞く→内容チェック→英文と訳）','^2^ 音のポイントを知って、目で追って聞く→音読3回','^3^ リピーティング：短く聞いて、まねして言う','^4^ オーバーラッピング：英文を見ながら、音声と同時に言う','^5^ シャドーイング（ゆっくり）：英文を見ずに、すぐ後ろを追いかける','^6^ シャドーイング（ふつう）','^7^ 仕上げ：Step 1 と同じ問題で、伸びを確かめる']);
+ card('うまくいくコツ',['^小さな声でいいので、必ず声に出す^（心の中で言うだけだと、効果が大きく下がります）','^意味を思い浮かべながら^言う。音だけまねする「オウム返し」にならないように','^イヤホン^があると、細かい音まで聞こえます','ついていけないときは「^ゆっくり^」に。長押しで英文を見るのも^OK^。助けを使っても、ちゃんと力はつきます','^完ぺきでなくてOK^。毎日少しずつが、いちばん強い']);
+ card('知っておくと楽しいこと',['^音のポイント^：毎回2〜3個、「英語ならではの音の変化」をしょうかいします。','^この話の文法^：出てきた文法の30秒ノートに、すぐ飛べます。','^お話^：オーストラリアから来た Lisa の1年の物語。Step 7 を終えると、次の話が開きます。','休んだ日があっても大丈夫。次に開いたときは、^続きのステップ^から始まります。']);
+ const ok=h('button','main',after?'はじめる':'とじる');ok.onclick=close;pg.append(ok);document.body.append(pg)}
 function lsOpen(replay,force){const L=lsS();let e=L.e,st=L.s;if(replay){st=L.s-1;if(st<1){e=L.e-1;st=7}}if(force){e=Math.min(force.e||L.e,LEP.length);st=force.st;replay=true}const ep=LEP[e-1];if(!ep)return;let skipFn=null;
  const pg=h('div','lp');let dirty=false,fin=false;const close0=()=>{lsStop();LPAUSE=null;pg.remove();if(atHome)home()};
  const close=()=>{if(!dirty||fin)return close0();lsStop();setPl(false);const ov=h('div','ov'),sh=h('div','sheet');ov.style.zIndex='30';sh.append(h('h2',0,'ここでやめる？'),h('p',0,'このステップは、次に開いたとき最初からになります。'));const y=h('button','main','やめる');y.onclick=()=>{ov.remove();close0()};const n=h('button','ghost','つづける');n.style.cssText='width:100%;margin-top:8px';n.onclick=()=>ov.remove();sh.append(y,n);ov.append(sh);document.body.append(ov)};
  const hd=h('div','lh'),x=h('button','x','‹');x.onclick=close;const tt=h('div');tt.append(h('div','ep','🎧 第'+ep.id+'話 '+ep.t));
- const h2=h('h2');h2.append(h('span','bd','Step '+st),document.createTextNode(LST[st][0]));tt.append(h2);hd.append(x,tt);
+ const h2=h('h2');h2.append(h('span','bd','Step '+st),document.createTextNode(LST[st][0]));tt.append(h2);
+ const gb=h('button','lgb','ガイド');gb.onclick=()=>{if(running){lsStop();setPl(false)}lsGuide()};hd.append(x,tt,gb);
  const sb=h('div','sbar');for(let i=1;i<=7;i++)sb.append(h('i',i<st?'d':i===st?'c':''));
  const box=h('div','lbox'),ctl=h('div','lctl'),note=h('p','lnote','');
  pg.append(hd,h('p','ld',LST[st][1]),sb,box,ctl,note);document.body.append(pg);
  const tag=()=>st===5?'s':st>=6?'n':(L.sp||'s');
  const fsrc=t=>ep.d+t+'.mp3',csrc=(t,i)=>ep.d+t+String(i+1).padStart(2,'0')+'.mp3';
  const curAt=(t,tm)=>{let c=-1;ep.tm[t].forEach((r,i)=>{if(tm>=r[0]-0.15)c=i});return c};
+ const spOf=i=>(ep.sp||[]).find(z=>z.i===i);
+ // 音のポイントに下線を引いた文
+ const sent=i=>{const f=document.createDocumentFragment(),t=ep.u[i][0],z=spOf(i);if(z){const j=t.indexOf(z.w);if(j>=0){f.append(document.createTextNode(t.slice(0,j)),h('span','snd',z.w),document.createTextNode(t.slice(j+z.w.length)+' '));return f}}f.append(document.createTextNode(t+' '));return f};
  // 表示
  const showAll=(cur,withJp,from,to)=>{box.innerHTML='';const a=from||0,b=to==null?ep.u.length-1:to;const els=[];
-  if(!withJp){ep.pg.forEach(([pa,pb])=>{if(pb<a||pa>b)return;const pp=h('p','lpp');for(let i=Math.max(pa,a);i<=Math.min(pb,b);i++){const sp=h('span','ls',ep.u[i][0]+' ');pp.append(sp);els[i]=sp}box.append(pp)})}
-  else for(let i=a;i<=b;i++){const p=h('p','ls lbg');if(withJp){String(ep.u[i][0]).split(/(\s+)/).forEach(w=>{const k=w.toLowerCase().replace(/[^a-z]/g,'');if(ep.gl[k]){const sp=h('span','gw',w);sp.onclick=()=>{let g=box.querySelector('.lgl');if(!g){g=h('p','lgl');box.append(g)}g.textContent=w.replace(/[^A-Za-z']/g,'')+'：'+ep.gl[k]};p.append(sp)}else p.append(document.createTextNode(w))})}else p.textContent=ep.u[i][0];
+  if(!withJp){ep.pg.forEach(([pa,pb])=>{if(pb<a||pa>b)return;const pp=h('p','lpp');for(let i=Math.max(pa,a);i<=Math.min(pb,b);i++){const sp=h('span','ls');sp.append(sent(i));pp.append(sp);els[i]=sp}box.append(pp)})}
+  else for(let i=a;i<=b;i++){const p=h('p','ls lbg');String(ep.u[i][0]).split(/(\s+)/).forEach(w=>{const k=w.toLowerCase().replace(/[^a-z]/g,'');if(ep.gl[k]){const sp=h('span','gw',w);sp.onclick=()=>{let g=box.querySelector('.lgl');if(!g){g=h('p','lgl');box.append(g)}g.textContent=w.replace(/[^A-Za-z']/g,'')+'：'+ep.gl[k]};p.append(sp)}else p.append(document.createTextNode(w))});
    box.append(p);els[i]=p;box.append(h('p','lj',ep.u[i][1]))}
   const set=c=>{for(let i=a;i<=b;i++){els[i].className='ls'+(withJp?' lbg':'')+(c<0?'':i===c?' c':i>c?' f':'')}if(c>=0&&els[c])els[c].scrollIntoView({block:'center',behavior:'smooth'})};set(cur);return set};
- let rcur=0;const showHidden=(msg)=>{box.innerHTML='';const hd2=h('div','hid');hd2.append(h('div',0,msg||'🎧'),h('span','lp2','👆 長押しの間だけ英文が見える'));const rv=h('div','rev');box.append(hd2,rv);
-  const on=ev=>{ev.preventDefault();rv.innerHTML='';rv.append(h('p','tg','長押し中（今の文）'));for(let i=Math.max(0,rcur-1);i<=Math.min(ep.u.length-1,rcur+1);i++){const q=h('p','ls'+(i===rcur?' c':' f'),ep.u[i][0]);rv.append(q)}rv.style.display='block'};
+ let rcur=0,rtxt=null;const showHidden=(msg)=>{box.innerHTML='';const hd2=h('div','hid');if(msg&&typeof msg==='object')hd2.append(msg);else hd2.append(h('div',0,msg||'🎧'));hd2.append(h('span','lp2','👆 長押しの間だけ英文が見える'));const rv=h('div','rev');box.append(hd2,rv);
+  const on=ev=>{ev.preventDefault();rv.innerHTML='';rv.append(h('p','tg','長押し中（今の文）'));if(rtxt){rv.append(h('p','ls c',rtxt))}else for(let i=Math.max(0,rcur-1);i<=Math.min(ep.u.length-1,rcur+1);i++){const q=h('p','ls'+(i===rcur?' c':' f'),ep.u[i][0]);rv.append(q)}rv.style.display='block'};
   const off=()=>{rv.style.display='none'};box.onpointerdown=on;box.onpointerup=off;box.onpointercancel=off;box.onpointerleave=off;box.oncontextmenu=e=>e.preventDefault();return hd2};
  const clearPress=()=>{box.onpointerdown=box.onpointerup=box.onpointercancel=box.onpointerleave=null};
  // 下の操作
@@ -1736,56 +1757,70 @@ function lsOpen(replay,force){const L=lsS();let e=L.e,st=L.s;if(replay){st=L.s-1
  let running=false;const setPl=r=>{running=r;if(r)dirty=true;pl.textContent=r?'❚❚':'▶'};
  LPAUSE=()=>{if(running){lsStop();setPl(false);note.textContent='一時停止しました。▶ で続きから'}};
  const finishBtn=(label,fn)=>{const b=h('button','main',label);b.onclick=fn;ctl.after(b);return b};
+ const grChips=()=>{const g=(ep.gr||[]).filter(k=>T[k]&&NOTE[k]);if(!g.length)return null;const d=h('div','lgr');d.append(h('span','nw','この話の文法：'));g.forEach(k=>{const b=h('button',0,'📘 '+(SH[k]||T[k][0]).replace(/\n/g,''));b.onclick=()=>{if(running){lsStop();setPl(false)}noteOpen(k)};d.append(b)});return d};
  // 全文を n 回（カラオケ／隠す）
- const fullRuns=(n,mode,after)=>{let k=0;dots(n,0);skipFn=()=>{lsStop();setPl(false);if(setc)setc(-1);after()};const setc=mode==='show'?showAll(-1):null;if(mode!=='show')showHidden(n>1?'英文を見ずに聞こう':'🎧 聞こえたままを感じよう');
+ const fullRuns=(n,mode,after,msg)=>{let k=0;dots(n,0);skipFn=()=>{lsStop();setPl(false);if(setc)setc(-1);after()};const setc=mode==='show'?showAll(-1):null;if(mode!=='show')showHidden(msg||(n>1?'英文を見ずに聞こう':'🎧 聞こえたままを感じよう'));
   pl.onclick=async()=>{if(running){lsStop();setPl(false);return}setPl(true);
    while(k<n){const t=tag();const ok=await lsPlay(fsrc(t),tm=>{const c=curAt(t,tm);rcur=Math.max(0,c);if(setc)setc(c)});if(!ok){setPl(false);return}k++;dots(n,k);if(k<n&&!(await lsWait(900))){setPl(false);return}}
    setPl(false);if(setc)setc(-1);note.textContent='';skipFn=null;after()}};
+ // 内容チェック（Step1：答えは見せない／Step7：答え合わせ）
+ const quiz=(key,feedback,after)=>{lsStop();clearPress();ctl.style.visibility='hidden';let qi=0,sc=0;const done2=()=>{L.r['e'+e]=L.r['e'+e]||{};L.r['e'+e][key]=sc;save();ctl.style.visibility='visible';after(sc)};skipFn=done2;
+  const q=()=>{box.innerHTML='';const z=ep.qz[qi],dv=h('div','hid');dv.append(h('div',0,'内容チェック '+(qi+1)+' / '+ep.qz.length+(feedback?'':'（答えは Step 7 で）')),h('div','qq',z[0]));const rt=h('div','rt');
+   z[1].forEach((o,oi)=>{const b=h('button',0,o);b.onclick=()=>{if(oi===z[2])sc++;if(!feedback){qi++;if(qi<ep.qz.length)q();else done2();return}
+     [...rt.children].forEach((c,ci)=>{c.disabled=true;if(ci===z[2])c.className='okb'});if(oi!==z[2])b.className='ngb';
+     const nx=h('button','main',qi<ep.qz.length-1?'次へ':'結果を見る');nx.style.marginTop='10px';nx.onclick=()=>{qi++;if(qi<ep.qz.length)q();else done2()};dv.append(nx)};rt.append(b)});dv.append(rt);box.append(dv)};q()};
  // 完了
  const complete=()=>{lsStop();fin=true;note.textContent='';if(!replay){L.dd=today();if(st===7){L.e=e+1;L.s=1}else L.s=st+1;save();try{ev('ls',{e:e,s:st})}catch(_){}}
   box.innerHTML='';clearPress();const d=h('div','hid');d.append(h('div','say','Step '+st+' 完了！'));
-  const nx=st===7?(LEP[e]?'次は 第'+(e+1)+'話 Step 1':'第'+e+'話 クリア！ 次の話は準備中です'):'次は Step '+(st+1)+'「'+LST[st+1][0]+'」';d.append(h('div',0,replay?'（もう一度の練習）':nx+(st===7?'':'。また明日！')));box.append(d);
+  const nx=st===7?(LEP[e]?'次は 第'+(e+1)+'話 Step 1':'第'+e+'話 クリア！ 次の話は準備中です'):'次は Step '+(st+1)+'「'+LST[st+1][0]+'」';d.append(h('div',0,replay?'（もう一度の練習）':nx+(st===7?'':'。また明日！')));const gc=grChips();if(gc&&(st===1||st===7))d.append(gc);box.append(d);
   ctl.innerHTML='';[...pg.querySelectorAll('.main')].forEach(b=>b.remove());const c=h('button','main','とじる');c.onclick=close;pg.append(c);
   if(DEV&&!replay){const t=h('button','ghost','（テスト用）明日を待たずに次へ');t.onclick=()=>{L.dd='';save();pg.remove();if(LEP[L.e-1])lsOpen(false);else if(atHome)home()};c.after(t)}};
  const rating=(key,after)=>{lsStop();clearPress();box.innerHTML='';skipFn=()=>{L.r['e'+e]=L.r['e'+e]||{};L.r['e'+e][key]=3;save();ctl.style.visibility='visible';after(3)};const d=h('div','hid');d.append(h('div','qq','どれくらい聞き取れた？'));const r=h('div','rt');
-  RATE.forEach((l,i)=>{const b=h('button',0,'★'.repeat(i+1)+'　'+l);b.onclick=()=>{L.r['e'+e]=L.r['e'+e]||{};L.r['e'+e][key]=i+1;save();after(i+1)};r.append(b)});d.append(r);box.append(d);ctl.style.visibility='hidden'};
+  RATE.forEach((l,i)=>{const b=h('button',0,'★'.repeat(i+1)+'　'+l);b.onclick=()=>{L.r['e'+e]=L.r['e'+e]||{};L.r['e'+e][key]=i+1;save();ctl.style.visibility='visible';after(i+1)};r.append(b)});d.append(r);box.append(d);ctl.style.visibility='hidden'};
  // ===== 各ステップ =====
- if(st===1){note.textContent='まずは英文を見ずに2回。分からなくても大丈夫';
-  fullRuns(2,'hide',()=>rating('1',()=>{ctl.style.visibility='visible';let pi=0;note.textContent='点線の単語をタップすると意味が出ます';
+ if(st===1){note.textContent='分からなくても大丈夫。聞くポイントだけ意識しよう';
+  const pm=h('div');pm.append(h('div','pqt','🎯 聞くポイント'),h('div','qq',ep.pq||'何の話か、つかもう'));
+  fullRuns(2,'hide',()=>quiz('q1',false,()=>rating('1',()=>{let pi=0;note.textContent='点線の単語をタップすると意味が出ます';
    const page=()=>{const [a,b]=ep.pg[pi];const set=showAll(-1,true,a,b);const nav=h('div');nav.style.cssText='display:flex;justify-content:space-between;align-items:center;margin-top:6px';
     const pv=h('button','ghost','◀'),nv=h('button','ghost','▶');pv.disabled=pi===0;nv.disabled=pi===ep.pg.length-1;pv.onclick=()=>{lsStop();setPl(false);pi--;page()};nv.onclick=()=>{lsStop();setPl(false);pi++;page()};
-    nav.append(pv,h('span','nw','段落 '+(pi+1)+' / '+ep.pg.length),nv);box.append(nav);dt.textContent='この段落を聞く';
+    nav.append(pv,h('span','nw','段落 '+(pi+1)+' / '+ep.pg.length),nv);box.append(nav);if(pi===ep.pg.length-1){const gc=grChips();if(gc)box.append(gc)}dt.textContent='この段落を聞く';
     pl.onclick=async()=>{if(running){lsStop();setPl(false);return}setPl(true);const t=tag();for(let i=a;i<=b;i++){set(i);if(!(await lsPlay(csrc(t,i))))break;if(!(await lsWait(350)))break}setPl(false);set(-1)}};
-   page();skipFn=complete;finishBtn('意味がわかった！ Step 1 完了',complete)}))}
- else if(st===2){note.textContent='今読まれている文が黄色くなります';
-  fullRuns(1,'show',()=>{let k=0;showAll(-1);note.textContent='音声をまねして、3回声に出して読もう';dots(3,0);pl.textContent='🗣';
+   page();skipFn=complete;finishBtn('意味がわかった！ Step 1 完了',complete)})),pm)}
+ else if(st===2){
+  // 音のポイント → 目で追って聞く → 音読3回
+  const intro=()=>{box.innerHTML='';const d=h('div','lsp');d.append(h('p','pqt','🔊 今回の音のポイント'),h('p','nw','英語は、単語と単語がつながったり、音が消えたりします。'));
+   (ep.sp||[]).forEach(z=>{const c=h('div','lspi');const top=h('div','lspw');top.append(h('b',0,z.w),h('span','lspk','「'+z.k+'」'));const b=h('button','ghost','▶ 聞く');b.onclick=async()=>{lsStop();b.textContent='♪';await lsPlay(csrc('s',z.i));b.textContent='▶ 聞く'};top.append(b);c.append(top,h('p','nw',z.d));const ex=h('p','lspe');ex.append(sent(z.i));c.append(ex);d.append(c)});
+   box.append(d);dots(1,0);note.textContent='確かめたら ▶ で、英文を目で追って聞こう'};
+  const main2=()=>fullRuns(1,'show',()=>{let k=0;showAll(-1);note.textContent='音声をまねして、3回声に出して読もう（下線は音のポイント）';dots(3,0);pl.textContent='🗣';
    pl.onclick=()=>{k=Math.min(3,k+1);dots(3,k);if(k===3){pl.disabled=true;finishBtn('Step 2 完了',complete)}};skipFn=complete;
    const mb=h('button','ghost','🔊 お手本');mb.style.cssText='min-height:40px;padding:4px 10px;font-size:13px';let mOn=false;const set2=showAll(-1);
-   mb.onclick=async()=>{if(mOn){lsStop();mOn=false;mb.textContent='🔊 お手本';set2(-1);return}mOn=true;mb.textContent='■ 止める';const t=tag();await lsPlay(fsrc(t),tm=>set2(curAt(t,tm)));mOn=false;mb.textContent='🔊 お手本';set2(-1)};spw.after(mb);dt.prepend(document.createTextNode('読んだらタップ　'))})}
- else if(st===3){let i=0;const n=ep.u.length;const hid=showHidden('▶ を押すと始まります');note.textContent='画面にさわらなくても最後まで進みます';
-  const ring=h('div','ring'),inner=h('div'),bb=h('b','', '🗣');inner.append(bb,h('span',0,''));ring.append(inner);const say=h('div','say',''),cnt=h('div',0,'');
-  hid.innerHTML='';hid.append(ring,say,cnt,h('span','lp2','👆 長押しの間だけ英文が見える'));
-  skipFn=()=>{lsStop();setPl(false);i=n;say.textContent='最後まで言えた！';paint(1,'');skipFn=complete;finishBtn('Step 3 完了',complete)};
+   mb.onclick=async()=>{if(mOn){lsStop();mOn=false;mb.textContent='🔊 お手本';set2(-1);return}mOn=true;mb.textContent='■ 止める';const t=tag();await lsPlay(fsrc(t),tm=>set2(curAt(t,tm)));mOn=false;mb.textContent='🔊 お手本';set2(-1)};spw.after(mb);dt.prepend(document.createTextNode('読んだらタップ　'))});
+  intro();skipFn=()=>{note.textContent='今読まれている文が黄色くなります';main2()};pl.onclick=()=>{note.textContent='今読まれている文が黄色くなります';main2();pl.onclick()}}
+ else if(st===3){let i=0;const items=[];const t0g=tag();
+  (ep.rp&&ep.rp[t0g]?ep.rp[t0g]:ep.u.map((u,k)=>['',k,u[0],ep.tm[t0g][k][1]-ep.tm[t0g][k][0]])).forEach((it,k,arr)=>{items.push({it:it,ag:false});const last=!arr[k+1]||arr[k+1][1]!==it[1];if(last&&spOf(it[1])){arr.filter(y=>y[1]===it[1]).forEach(y=>items.push({it:y,ag:true}))}});
+  const n=items.length;const hid=showHidden('▶ を押すと始まります');note.textContent='画面にさわらなくても最後まで進みます';
+  const ring=h('div','ring'),inner=h('div'),bb=h('b','', '🗣');inner.append(bb,h('span',0,''));ring.append(inner);const say=h('div','say',''),cnt=h('div',0,''),tagl=h('div','lspk','');
+  hid.innerHTML='';hid.append(ring,say,tagl,cnt,h('span','lp2','👆 長押しの間だけ英文が見える'));
   const paint=(f,lab)=>{ring.style.background='conic-gradient(#e8772e 0 '+Math.round(f*100)+'%, var(--chip) '+Math.round(f*100)+'% 100%)';inner.lastChild.textContent=lab};paint(0,'');
+  skipFn=()=>{lsStop();setPl(false);i=n;say.textContent='最後まで言えた！';tagl.textContent='';paint(1,'');skipFn=complete;finishBtn('Step 3 完了',complete)};
   dt.textContent='';
   pl.onclick=async()=>{if(running){lsStop();setPl(false);say.textContent='一時停止中';return}setPl(true);
-   while(i<n){rcur=i;cnt.textContent=(i+1)+' / '+n+' 文目';say.textContent='聞いて…';paint(0,'');bb.textContent='👂';
-    const t=tag();if(!(await lsPlay(csrc(t,i)))){setPl(false);return}
-    const r=ep.tm[t][i],w=Math.round(((r[1]-r[0])*1.3+0.8)*1000),t0=performance.now(),tk=LTK;say.textContent='いま、あなたが言う番';bb.textContent='🗣';
+   while(i<n){const x=items[i],t=tag(),it=(ep.rp&&ep.rp[t]?ep.rp[t]:null);const cur=it?it[ep.rp[t0g].indexOf(x.it)]:x.it;
+    rcur=cur[1];rtxt=cur[2];cnt.textContent=(i+1)+' / '+n;tagl.textContent=x.ag?'🔊 音のポイントの文。もう一度！':'';say.textContent='聞いて…';paint(0,'');bb.textContent='👂';
+    const src=cur[0]?ep.d+t+cur[0]+'.mp3':csrc(t,cur[1]);if(!(await lsPlay(src))){setPl(false);return}
+    const w=Math.round((cur[3]*1.3+0.8)*1000),t0=performance.now(),tk=LTK;say.textContent='いま、あなたが言う番';bb.textContent='🗣';
     const ok=await new Promise(res=>{const lp=()=>{if(tk!==LTK){res(false);return}const f=Math.min(1,(performance.now()-t0)/w);paint(f,'のこり '+Math.max(0,Math.ceil((w-(performance.now()-t0))/1000))+'秒');if(f>=1)res(true);else requestAnimationFrame(lp)};lp()});
     if(!ok){setPl(false);return}i++}
-   setPl(false);say.textContent='最後まで言えた！';paint(1,'');finishBtn('Step 3 完了',complete)};
-  const again=h('button','ghost','↺ 1つ前の文から');again.style.cssText='min-height:34px;padding:2px 12px;font-size:12.5px';again.onpointerdown=e=>e.stopPropagation();again.onclick=()=>{lsStop();setPl(false);i=Math.max(0,i-1);rcur=i;cnt.textContent=(i+1)+' / '+n+' 文目';say.textContent='▶ で再開'};hid.append(again)}
- else if(st===4){note.textContent='英文は自動で送られます。3回重ねて読もう';fullRuns(3,'show',()=>finishBtn('Step 4 完了',complete))}
+   setPl(false);rtxt=null;say.textContent='最後まで言えた！';tagl.textContent='';paint(1,'');finishBtn('Step 3 完了',complete)};
+  const again=h('button','ghost','↺ 1つ前から');again.style.cssText='min-height:34px;padding:2px 12px;font-size:12.5px';again.onpointerdown=e=>e.stopPropagation();again.onclick=()=>{lsStop();setPl(false);i=Math.max(0,i-1);cnt.textContent=(i+1)+' / '+n;say.textContent='▶ で再開'};hid.append(again)}
+ else if(st===4){note.textContent='英文は自動で送られます。意味を思い浮かべて、3回重ねて読もう';fullRuns(3,'show',()=>finishBtn('Step 4 完了',complete))}
  else if(st===5||st===6){note.textContent='詰まったら、画面を長押しすると今の文が見えます';fullRuns(3,'hide',()=>finishBtn('Step '+st+' 完了',complete))}
  else if(st===7){note.textContent='最後にもう一度、英文を見ずに聞こう';
-  fullRuns(1,'hide',()=>rating('7',v=>{const r1=(L.r['e'+e]||{})['1'];box.innerHTML='';const d=h('div','hid');d.append(h('div','qq','聞こえ方の変化'));
-   if(r1)d.append(h('div',0,'Step 1　'+'★'.repeat(r1)+'☆'.repeat(5-r1)),h('div','say','いま　'+'★'.repeat(v)+'☆'.repeat(5-v)));
-   d.append(h('div',0,v>(r1||0)?'聞こえるようになった！':'くり返すほど、もっと聞こえてくるよ'));const go=h('button','main','内容チェック（3問）へ');go.style.marginTop='10px';
-   skipFn=()=>go.onclick();go.onclick=()=>{skipFn=complete;let qi=0;const q=()=>{box.innerHTML='';const z=ep.qz[qi],dv=h('div','hid');dv.append(h('div',0,'内容チェック '+(qi+1)+' / '+ep.qz.length),h('div','qq',z[0]));const rt=h('div','rt');
-     z[1].forEach((o,oi)=>{const b=h('button',0,o);b.onclick=()=>{[...rt.children].forEach((c,ci)=>{c.disabled=true;if(ci===z[2])c.className='okb'});if(oi!==z[2])b.className='ngb';
-      const nx=h('button','main',qi<ep.qz.length-1?'次へ':'第'+e+'話 クリア！');nx.style.marginTop='10px';nx.onclick=()=>{qi++;if(qi<ep.qz.length)q();else complete()};dv.append(nx)};rt.append(b)});dv.append(rt);box.append(dv)};q()};
-   d.append(go);box.append(d)}))}
+  fullRuns(1,'hide',()=>rating('7',v=>quiz('q7',true,s7=>{const R=L.r['e'+e]||{},r1=R['1'],q1=R.q1;box.innerHTML='';ctl.style.visibility='hidden';const d=h('div','hid');d.append(h('div','qq','Step 1 からの伸び'));
+   if(q1!=null)d.append(h('div',0,'内容チェック　Step 1：'+q1+' / '+ep.qz.length+'問'),h('div','say','いま：'+s7+' / '+ep.qz.length+'問'));
+   if(r1)d.append(h('div',0,'聞き取れた感じ　'+'★'.repeat(r1)+'☆'.repeat(5-r1)+' → '+'★'.repeat(v)+'☆'.repeat(5-v)));
+   const up=(q1!=null&&s7>q1)||v>(r1||0);d.append(h('div',0,up?'聞こえるようになった！ これが1週間の成果です':'くり返すほど、もっと聞こえてくるよ'));
+   const go=h('button','main','第'+e+'話 クリア！');go.style.marginTop='10px';go.onclick=complete;skipFn=complete;d.append(go);box.append(d)})))}
  if(DEV){const tb=h('div','ldev');tb.append(h('span',0,'テスト'));for(let n=1;n<=7;n++){const b=h('button',n===st?'on':'',String(n));b.onclick=()=>{lsStop();pg.remove();lsOpen(true,{e:e,st:n})};tb.append(b)}
   const nx=h('button',0,'⏭ 場面');nx.onclick=()=>{if(skipFn){const f=skipFn;skipFn=null;f()}else complete()};tb.append(nx);
   if(!replay){const ok=h('button',0,'✓ 完了');ok.onclick=()=>complete();tb.append(ok)}else{const nd=h('button',0,'進度へ');nd.onclick=()=>{lsStop();L.dd='';save();pg.remove();if(LEP[L.e-1])lsOpen(false);else if(atHome)home()};tb.append(nd)}
@@ -2095,7 +2130,7 @@ function unitShelf(){const me=S.me||{},c=h('div','card shelf');let nb=0,nm=0;UM.
  const tiles=UM.map(u=>{const ms=MDB['unit_'+u[0]+'_master'],bt=MDB['unit_'+u[0]+'_batchiri'],gm=!!me[ms.id],gb=!!me[bt.id],m=gm?ms:bt;return wallTile(m,gm||gb?0:-1,()=>medalSheet(m,0,false,null),44)});
  UCL.forEach(m=>tiles.push(wallTile(m,me[m.id]?0:-1,()=>medalSheet(m,0,false,null),44)));
  c.append(wallBox(tiles,7,1));return c}
-const VER='20261214231156';
+const VER='20261214235522';
 {try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j&&j.v&&j.v!==VER&&sessionStorage.getItem('eg1v')!==j.v){sessionStorage.setItem('eg1v',j.v);location.replace(location.pathname+'?v='+j.v)}}).catch(()=>{})}catch(e){}}
 home();flush();hDay=today();
 {let lastChk=0;document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible'||!atHome||document.querySelector('.ov'))return;
