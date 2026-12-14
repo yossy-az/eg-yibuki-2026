@@ -153,6 +153,11 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .lp .lnote{font-size:12px;color:var(--sub);text-align:center;margin:0}
 .lp .main{flex:none}
 .ldev{display:flex;gap:4px;align-items:center;flex-wrap:wrap;font-size:11px;color:var(--sub)}.ldev button{min-height:30px;min-width:30px;border-radius:8px;border:1px dashed var(--line);background:transparent;font-size:12px;color:var(--sub);padding:0 6px}.ldev button.on{border-style:solid;border-color:var(--ac);color:var(--ac);font-weight:700}
+html.fsL .np .nc .pt,html.fsL .np .nc .ex,html.fsL .np .nc .mx,html.fsL .np .nc .mine,html.fsL .np .nc table,html.fsL .np .nc .gr,html.fsL .np .nc .mo{font-size:17.5px}
+html.fsL .np .nc .t,html.fsL .np .nc .sb{font-size:14px}html.fsL .np .nc .nw,html.fsL .np .nc .ex small{font-size:14px}html.fsL .np .ntip{font-size:16px}html.fsL .np .nh h2{font-size:21px}html.fsL .np .nc .n{width:20px;height:20px;line-height:20px;font-size:12.5px}
+html.fsL .fb{font-size:16.5px}html.fsL .why{font-size:17px}html.fsL .rule{font-size:16px}html.fsL .rule h3{font-size:14.5px}
+html.fsL .lbox .lpp,html.fsL .lbox .ls.lbg,html.fsL .lbox .rev .ls{font-size:22px}html.fsL .lbox .lj{font-size:17px}html.fsL .lp .ld{font-size:15px}
+.fsrow{display:flex;gap:8px;margin-top:6px}.fsrow button{flex:1;min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:transparent;font-size:15px;color:var(--ink)}.fsrow button.on{border-color:var(--ac);background:var(--chip);font-weight:700}
 .cap{display:flex;justify-content:space-between;align-items:center}
 .link{background:none;border:0;color:var(--ac);font-size:13px;padding:12px 0 12px 12px;text-decoration:underline}
 #tb{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
@@ -1056,6 +1061,7 @@ const SK='eg1';let S;
 try{S=JSON.parse(localStorage.getItem(SK))}catch(e){}
 S=S||{};S.d=S.d||{};S.t=S.t||{};S.m=S.m||{};S.w=S.w||{};S.sel=S.sel||Object.keys(T);if(S.auto===undefined)S.auto=true;if(S.auto===false&&!S.su){S.auto=true;S.sel=Object.keys(T)}Object.keys(S.t).forEach(k=>{if(!T[k])delete S.t[k]});if(S.v!==3){S.sel=Object.keys(T);S.v=3}S.sel=S.sel.filter(k=>T[k]);if(!S.sel.length)S.sel=Object.keys(T);
 const save=()=>{try{localStorage.setItem(SK,JSON.stringify(S))}catch(e){}};
+const fsApply=()=>document.documentElement.classList.toggle('fsL',S.fs==='l');fsApply();
 const NM=()=>{const n=S.nm||{};return{A:n.a||'Aya',B:'Mika'}};
 {const n=NM(),f=x=>typeof x==='string'?x.replace(/\{([AB])\}/g,(_,k)=>n[k]):Array.isArray(x)?x.map(f):(x&&typeof x==='object')?(Object.keys(x).forEach(k=>x[k]=f(x[k])),x):x;Q.forEach(q=>{for(let i=2;i<q.length;i++)q[i]=f(q[i])});for(let i=0;i<QE.length;i++)QE[i]=f(QE[i]);f(TX);[n.A,n.B].join(' ').split(' ').forEach(w=>PN.add(w))}
 const SYNC={u:'https://script.google.com/macros/s/AKfycbz71KO8YyiHU-PNM9xgq-9F03hInR2mvk8r37MgJ6z5xq_LNRBlCSpWg3QPx-saCrbDwg/exec',k:'hVyixpYb-56H'};
@@ -1551,6 +1557,8 @@ function home(){
   const xo=h('button','ghost','この端末を保護者用から外す');xo.onclick=()=>{if(!confirm('この端末のテスト用の欄と先行テストを、オフにします。よろしいですか？'))return;try{localStorage.removeItem('eg1dev')}catch(e){}location.replace(location.pathname)};
   dv.append(h('p','note','ONにすると、この端末の学習記録はスプレッドシート・週報・保護者ページに送られません（作文のAI判定は使えます）。リセットしても、この設定は残ります。'));dv.append(xo);
   P.set.push(dv)}
+ {const fc=h('div','card');fc.append(h('p','sub','文字の大きさ'));const fr=h('div','fsrow');[['n','ふつう'],['l','大きめ']].forEach(([k,l])=>{const b=h('button',(S.fs||'n')===k?'on':'',l);b.onclick=()=>{S.fs=k;save();fsApply();[...fr.children].forEach(c=>c.classList.toggle('on',c===b))};fr.append(b)});
+  fc.append(fr,h('p','note','30秒ノート・解説・リスニングの文字が大きくなります。'));P.set.push(fc)}
  {const nc=h('div','card'),n=S.nm||{};
   const w=h('label','nmrow');w.append(h('span',0,'あなたの名前（ローマ字）'));const ia=h('input');ia.value=n.a||'';ia.maxLength=20;ia.autocomplete='off';ia.autocapitalize='words';ia.style.cssText='width:100%;box-sizing:border-box;padding:10px;margin:4px 0 8px;font-size:16px';w.append(ia);nc.append(w);const msg=h('p','note','');
   const bw=h('label','nmrow');bw.append(h('span',0,'誕生日'));const br=h('div');br.style.cssText='display:flex;gap:8px;margin:4px 0 8px';
@@ -2073,7 +2081,7 @@ function unitShelf(){const me=S.me||{},c=h('div','card shelf');let nb=0,nm=0;UM.
  const tiles=UM.map(u=>{const ms=MDB['unit_'+u[0]+'_master'],bt=MDB['unit_'+u[0]+'_batchiri'],gm=!!me[ms.id],gb=!!me[bt.id],m=gm?ms:bt;return wallTile(m,gm||gb?0:-1,()=>medalSheet(m,0,false,null),44)});
  UCL.forEach(m=>tiles.push(wallTile(m,me[m.id]?0:-1,()=>medalSheet(m,0,false,null),44)));
  c.append(wallBox(tiles,7,1));return c}
-const VER='20261214220417';
+const VER='20261214221350';
 {try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j&&j.v&&j.v!==VER&&sessionStorage.getItem('eg1v')!==j.v){sessionStorage.setItem('eg1v',j.v);location.replace(location.pathname+'?v='+j.v)}}).catch(()=>{})}catch(e){}}
 home();flush();hDay=today();
 {let lastChk=0;document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible'||!atHome||document.querySelector('.ov'))return;
