@@ -121,6 +121,16 @@ const MN={"streak":"ストリーク","capital":"キャピタル","long-pass":"�
   if(ks.length){const tb=h('table'),hd=h('tr');['話・Step','かかった時間','声に出せた？'].forEach(x=>hd.append(h('th',0,x)));tb.append(hd);
    ks.forEach(k=>{const t=tm[k],[e,st]=k.split('-'),tr=h('tr');['第'+e+'話 Step '+st,Math.floor(t/60)+'分'+String(t%60).padStart(2,'0')+'秒',(L.v&&k in L.v)?VN[L.v[k]]:'—'].forEach(x=>tr.append(h('td',0,x)));tb.append(tr)});c.append(tb)}
   c.append(h('p','note','かかった時間は、ステップを開いてから完了までの時間です。「声に出せた？」は Step 3〜6 の最後に本人が答えたものです。'));app.append(c)}}
+ {const V=S.vc;if(V&&V.s&&Object.keys(V.s).length){c=h('div','card');c.append(h('p','sub','単語練習'));
+  const ss=Object.entries(V.s),kn=ss.filter(([k,x])=>x[0]>=4).length,RG={'1':'1年の重要語','2':'2年の新出語','a':'1・2年ぜんぶ'};
+  c.append(h('p',0,'覚えた単語 '+kn+' 語　はじめた単語 '+ss.length+' 語'),h('p','note','範囲：'+(RG[V.rg]||'—')+(V.pg?'（2年は p.'+V.pg+' まで）':'')+'　1日の新しい単語：'+(V.nn||8)+' 語　「覚えた」＝日をあけて4回続けて正しく書けた単語'));
+  const tb=h('table'),hd=h('tr');['日付','新しく','復習','正解','時間','pt'].forEach(x=>hd.append(h('th',0,x)));tb.append(hd);
+  for(let i=0;i<14;i++){const d=new Date(now);d.setDate(d.getDate()-i);const k=fmt(d),r=(V.dl||{})[k];if(!r)continue;
+   const tr=h('tr'),sec=r.sec||0;[k.slice(5),r.n||0,r.r||0,(r.ok||0)+'/'+((r.ok||0)+(r.ng||0)),sec?Math.floor(sec/60)+'分'+String(sec%60).padStart(2,'0')+'秒':'—',r.p||0].forEach(x=>tr.append(h('td',0,x)));tb.append(tr)}
+  if(tb.children.length>1)c.append(tb);else c.append(h('p','note','直近14日の記録はありません。'));
+  const wk=ss.filter(([k,x])=>x[2]>=2&&x[0]<4).sort((a,b)=>b[1][2]-a[1][2]).slice(0,12);
+  if(wk.length)c.append(h('p',0,'にがて単語（2回以上まちがえた語）：'+wk.map(([k,x])=>k.split('|')[0]+'×'+x[2]).join('、')));
+  app.append(c)}}
  {const w=S.wr||{},wd=w.d||{},lg=(w.lg||[]).slice().reverse();
   c=h('div','card');c.append(h('p','sub','作文チャレンジ'));
   const wds=Object.keys(wd).filter(k=>k.slice(0,7)===mo);
