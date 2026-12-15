@@ -237,7 +237,7 @@ html.fsL .lbox .lpp,html.fsL .lbox .ls.lbg,html.fsL .lbox .rev .ls{font-size:22p
 .pr.dn .pck{height:28px;border-radius:50%;background:var(--ok);color:#fff;font-size:15px;font-weight:700;line-height:28px}
 .pr.pmain{background:var(--ac);color:var(--on)}.pr.pmain small,.pr.pmain .pck{color:var(--on);opacity:.85}.pr.pmain .pic{background:rgba(255,255,255,.2)}.pr.pmain b{font-size:17px}
 
-body:has(#app.dcx){background:#f8f8f5}#app.dcx{color:#14283a}
+#app.dcx{color:#14283a}
 .dchd{display:flex;align-items:center;justify-content:space-between;margin:-4px 2px 8px}.dclogo{font-size:27px;font-weight:900;font-style:italic;letter-spacing:-1.8px;line-height:1.2}.dclogo i{color:#c51d30;font-style:inherit}.dchd small{font-size:11px;color:#596675;letter-spacing:.5px}
 .dck{font-size:10px;letter-spacing:2px;font-weight:800;color:#795a24}
 .dcmd{display:flex;align-items:center;gap:12px;width:100%;background:#eae9e1;border:0;border-radius:3px;padding:8px 13px 8px 9px;margin:0 0 12px;text-align:left;color:inherit;min-height:82px}
@@ -267,6 +267,14 @@ body:has(#app.dcx) #tb button.on{color:#061b2b;position:relative}body:has(#app.d
 .dcd small{font-size:10px;color:#9fb0bd}.dcd.pl span{background:#fff0c5}.dcd.ex span{background:#e8c985}.dcd.re span{background:none;border:1.5px dashed #82919c;color:#c9d4dc}.dcd.fu span{background:rgba(255,255,255,.05)}
 .dcd.td span{outline:2px solid #e8c985;outline-offset:2px}.dcd.td small{color:#e8c985;font-weight:700}
 .dchero .dcft{position:relative;color:#9fb0bd;margin-top:4px;min-height:30px}.dchero .dcrest{color:#c9d4dc;min-height:30px}
+html.th2:root:not([data-x]){color-scheme:light;--bg:#f8f8f5;--card:#fff;--ink:#14283a;--sub:#596675;--line:#dedbd0;--ac:#061b2b;--on:#fff;--ok:#16794a;--okb:#e6f2ea;--ng:#b3261e;--ngb:#fbe9e6;--chip:#eeece4;--dk:#8a5a00;--dkb:#fbf0d6}
+html.th2 .card,html.th2 .vcard{border-radius:6px;border-color:#e1ddd0;box-shadow:0 1px 0 #e1ddd0}
+html.th2 .main{border-radius:4px;font-weight:800;letter-spacing:.02em}
+html.th2 .ghost,html.th2 .opt,html.th2 .vt,html.th2 .vsay{border-radius:4px}
+html.th2 .sheet{border-radius:10px 10px 0 0}
+html.th2 .opt.right{border-color:var(--ok)}
+html.th2 .tc.s3,html.th2 .dot.s3,html.th2 .tg.s3{background:#061b2b}html.th2 .ntip{background:#f3efe3}html.th2 #splash{background:#061b2b}
+html.th2 .ict{display:inline-flex;align-items:center;gap:5px}html.th2 .ict .dci svg{width:16px;height:16px}
 </style>
 </head>
 <body>
@@ -1138,6 +1146,7 @@ const SYNC={u:'https://script.google.com/macros/s/AKfycbz71KO8YyiHU-PNM9xgq-9F03
 const DEV=(()=>{try{if(/[?&]dev=1/.test(location.search))localStorage.setItem('eg1dev','1');return localStorage.getItem('eg1dev')==='1'}catch(e){return /[?&]dev=1/.test(location.search)}})();
 // 先行テスト：新機能は BETA に名前を書き、beta('名前') が true のときだけ動かす。保護者端末(DEV)では先に動く。娘さんに出すときは REL に名前を足す。
 const BETA={note:'30秒ノート',listen:'リスニング',vocab:'単語',portal:'新しいホーム'},REL=['note'];const beta=k=>DEV||REL.includes(k);
+if(beta('portal'))document.documentElement.classList.add('th2');
 const NOSYNC=()=>{try{return localStorage.getItem('eg1nosync')==='1'}catch(e){return false}};
 function ev(y,x){if(NOSYNC())return;S.q=S.q||[];const n=new Date();x=x||{};
  S.q.push({d:+dk(n).replace(/-/g,''),hm:n.getHours()*100+n.getMinutes(),y:y,n:x.n||0,ok:x.ok||0,dk:x.dk||0,ng:x.ng||0,s:x.s||0,a:x.a||0});
@@ -1539,7 +1548,7 @@ function home(){
 
  {const ids=Object.keys(T).sort((a,b)=>(U[a]||0)-(U[b]||0)),nm=k=>T[k][0].split(/[（(]/)[0],LB=0;
   const mc2=h('div','card');mc2.append(h('p','sub','単元マップ（教科書の順）'));
-  const grid=h('div','tmap'),info=h('p','note','マスをタップすると、その単元の特訓ができます。'),tb=h('button','main','');tb.style.cssText='width:100%;margin:10px 0 4px;display:none';const nb2=beta('note')?h('button','ghost','📘 30秒ノートを見る'):null;if(nb2)nb2.style.cssText='width:100%;margin:0 0 4px;display:none';
+  const grid=h('div','tmap'),info=h('p','note','マスをタップすると、その単元の特訓ができます。'),tb=h('button','main','');tb.style.cssText='width:100%;margin:10px 0 4px;display:none';const nb2=beta('note')?h('button','ghost'):null;if(nb2)nb2.append(icT(3,'📘','30秒ノートを見る'));if(nb2)nb2.style.cssText='width:100%;margin:0 0 4px;display:none';
   ids.forEach(k=>{const c=h('button','tc '+tcl(k),SH[k]||nm(k));c.setAttribute('aria-label',nm(k)+'：'+tlbl(k));c.onclick=()=>{grid.querySelectorAll('.tc.sel').forEach(e=>e.classList.remove('sel'));c.classList.add('sel');info.textContent='▼ '+T[k][0]+'（'+T[k][1]+'）：'+tlbl(k);tb.textContent='「'+nm(k)+'」を特訓する（10問）';tb.style.display='block';tb.onclick=()=>start(false,k);if(nb2){nb2.style.display=beta('note')&&NOTE[k]?'block':'none';nb2.onclick=()=>noteOpen(k)}};grid.append(c)});
   const lg=h('p','lg');[['s3','マスター'],['s2','バッチリ'],['s2 sp','学習中'],['s1','伸びしろ']].forEach(([c,t])=>{const d=h('i','dot '+c);lg.append(d,document.createTextNode(t+'　'))});
   const g2=ids.filter(k=>tstate(k)[0]===1).sort((a,b)=>tstate(a)[1]-tstate(b)[1]).slice(0,2);
@@ -1789,7 +1798,7 @@ function lsGuide(after){const pg=h('div','np lgd');const close=()=>{pg.remove();
 function lsOpen(replay,force){const L=lsS();let e=L.e,st=L.s;if(replay){st=L.s-1;if(st<1){e=L.e-1;st=7}}if(force){e=Math.min(force.e||L.e,LEP.length);st=force.st;replay=true}const ep=LEP[e-1];if(!ep)return;let skipFn=null;
  const pg=h('div','lp');let dirty=false,fin=false,vAsked=false;const T0=Date.now();const close0=()=>{lsStop();LPAUSE=null;pg.remove();if(atHome)home()};
  const close=()=>{if(!dirty||fin)return close0();lsStop();setPl(false);const ov=h('div','ov'),sh=h('div','sheet');ov.style.zIndex='30';sh.append(h('h2',0,'ここでやめる？'),h('p',0,'このステップは、次に開いたとき最初からになります。'));const y=h('button','main','やめる');y.onclick=()=>{ov.remove();close0()};const n=h('button','ghost','つづける');n.style.cssText='width:100%;margin-top:8px';n.onclick=()=>ov.remove();sh.append(y,n);ov.append(sh);document.body.append(ov)};
- const hd=h('div','lh'),x=h('button','x','‹');x.onclick=close;const tt=h('div');tt.append(h('div','ep','🎧 第'+ep.id+'話 '+ep.t));
+ const hd=h('div','lh'),x=h('button','x','‹');x.onclick=close;const tt=h('div');{const ed=h('div','ep');ed.append(icT(1,'🎧','第'+ep.id+'話 '+ep.t));tt.append(ed)}
  const h2=h('h2');h2.append(h('span','bd','Step '+st),document.createTextNode(LST[st][0]));tt.append(h2);
  hd.append(x,tt);
  const sb=h('div','sbar');for(let i=1;i<=7;i++)sb.append(h('i',i<st?'d':i===st?'c':''));
@@ -1936,7 +1945,7 @@ function vDraw(){document.querySelectorAll('.vp').forEach(e=>e.remove());const i
   const ov=h('div','ov'),sh=h('div','sheet');ov.style.zIndex='30';sh.append(h('h2',0,'ここでやめる？'),h('p',0,'答えた単語は、記録に残ります。'));
   const y=h('button','main','やめる');y.onclick=()=>{ov.remove();pg.remove();if(atHome)home()};const n=h('button','ghost','つづける');n.style.cssText='width:100%;margin-top:8px';n.onclick=()=>ov.remove();sh.append(y,n);ov.append(sh);document.body.append(ov)};
  const bar=h('div','vbar'),fl=h('i');fl.style.width=Math.round(100*vs.i/vs.q.length)+'%';bar.append(fl);
- const tt=h('div','vtt');tt.append(h('span',0,vs.weak?'📗 にがて単語':'📗 今日の単語'),bar);hd.append(x,tt);
+ const tt=h('div','vtt');{const sp=h('span');sp.append(icT(0,'📗',vs.weak?'にがて単語':'今日の単語'));tt.append(sp,bar)};hd.append(x,tt);
  if(DEV){const sk=h('button','vdev','⏭');sk.title='（テスト用）とばす';sk.onclick=()=>{vs.i++;vDraw()};hd.append(sk)}
  pg.append(hd);const c=h('div','vcard');pg.append(c);document.body.append(pg);
  const v=it.v,next=()=>{vs.i++;vDraw()};
@@ -2001,6 +2010,7 @@ function vSet(){const V=vS(),ov=h('div','ov'),sh=h('div','sheet');ov.style.zInde
  const b=h('button','main','とじる');b.style.marginTop='8px';b.onclick=()=>{ov.remove();if(!document.querySelector('.vp')&&atHome)home()};sh.append(b);ov.append(sh);document.body.append(ov)}
 // ===== ポータル（ベータ）Daily Court（GPデザイン案 A1 をもとに）
 const DCI=['<path d="M3 5h8v15H3zM13 5h8v15h-8zM12 5v15"/>','<path d="M3 14v-3a9 9 0 0 1 18 0v3M3 13h4v7H3zM17 13h4v7h-4z"/>','<path d="m4 16 12-12 4 4L8 20H4zM14 6l4 4"/>','<path d="M5 3h14v18H5zM8 8h8M8 12h8M8 16h5"/>'];
+function icT(i,em,txt){const th=document.documentElement.classList.contains('th2'),e=h('span','ict');if(th){e.append(dcSvg(i))}else e.append(em+' ');e.append(txt);return e}
 function dcSvg(i){const d=h('span','dci');d.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+DCI[i]+'</svg>';return d}
 function portal(o){app.classList.add('dcx');const out=[],W=['SUN','MON','TUE','WED','THU','FRI','SAT'],t=today(),dd=S.d[t]||{},rs=S.rest||{};
  const hd=h('div','dchd');hd.append(h('div','dclogo','Tip-off'),h('small',0,t.slice(5).replace('-','.')+' '+W[new Date(t+'T00:00:00').getDay()]));hd.firstChild.append(h('i',0,'.'));out.push(hd);
@@ -2149,7 +2159,7 @@ function fin(kind,mine){
  {const w=h('div','why');w.append(h('b',0,'考え方　'),document.createTextNode(why(q)));if(why(q))fb.append(w)}
  {const x=TX[q[0]],rc=h('div','rule');if(x){rc.append(h('h3',0,'ルール'),h('p',0,x.r),h('h3',0,'例文'));x.e.forEach(e=>rc.append(h('p',0,'・'+e)));rc.append(h('h3',0,'まちがえやすい点'),h('p',0,x.m),h('h3',0,'覚え方'),h('p',0,x.k));
   if(kind!=='ok'){const mw=h('div','why');mw.append(h('b',0,'まちがえやすい点　'),document.createTextNode(x.m));fb.append(mw)}
-  {rc.style.display='none';const rb=h('button','ghost rb','ルールと例文を見る');rb.onclick=()=>{const o=rc.style.display==='none';rc.style.display=o?'block':'none';if(o){const sc=sess.scq=sess.scq||{},qi=Q.indexOf(q);if(!sc[qi]){sc[qi]=1;mcx().sc=(mcx().sc||0)+1;save()}}rb.textContent=o?'とじる':'ルールと例文を見る'};fb.append(rb);if(beta('note')&&NOTE[q[0]]){const nb=h('button','ghost rb','📘 30秒ノートを見る');nb.onclick=()=>noteOpen(q[0],true);fb.append(nb)}}
+  {rc.style.display='none';const rb=h('button','ghost rb','ルールと例文を見る');rb.onclick=()=>{const o=rc.style.display==='none';rc.style.display=o?'block':'none';if(o){const sc=sess.scq=sess.scq||{},qi=Q.indexOf(q);if(!sc[qi]){sc[qi]=1;mcx().sc=(mcx().sc||0)+1;save()}}rb.textContent=o?'とじる':'ルールと例文を見る'};fb.append(rb);if(beta('note')&&NOTE[q[0]]){const nb=h('button','ghost rb');nb.append(icT(3,'📘','30秒ノートを見る'));nb.onclick=()=>noteOpen(q[0],true);fb.append(nb)}}
   fb.append(rc)}else fb.append(h('p',0,ty[2]))}
  if(kind==='dk')fb.append(h('p',0,'正直に言えるのは、力がつく一歩です。'));
  if(kind!=='ok')fb.append(h('p','note','「'+tname(q[0])+'」は、あとでまた出てきます。'));
@@ -2339,7 +2349,7 @@ function unitShelf(){const me=S.me||{},c=h('div','card shelf');let nb=0,nm=0;UM.
  const tiles=UM.map(u=>{const ms=MDB['unit_'+u[0]+'_master'],bt=MDB['unit_'+u[0]+'_batchiri'],gm=!!me[ms.id],gb=!!me[bt.id],m=gm?ms:bt;return wallTile(m,gm||gb?0:-1,()=>medalSheet(m,0,false,null),44)});
  UCL.forEach(m=>tiles.push(wallTile(m,me[m.id]?0:-1,()=>medalSheet(m,0,false,null),44)));
  c.append(wallBox(tiles,7,1));return c}
-const VER='20261215202513';
+const VER='20261215203003';
 {try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j&&j.v&&j.v!==VER&&sessionStorage.getItem('eg1v')!==j.v){sessionStorage.setItem('eg1v',j.v);location.replace(location.pathname+'?v='+j.v)}}).catch(()=>{})}catch(e){}}
 home();flush();hDay=today();
 {let lastChk=0;document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible'||!atHome||document.querySelector('.ov'))return;
