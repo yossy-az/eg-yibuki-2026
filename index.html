@@ -275,6 +275,8 @@ html.th2 .sheet{border-radius:10px 10px 0 0}
 html.th2 .opt.right{border-color:var(--ok)}
 html.th2 .tc.s3,html.th2 .dot.s3,html.th2 .tg.s3{background:#061b2b}html.th2 .ntip{background:#f3efe3}html.th2 #splash{background:#061b2b}
 html.th2 .ict{display:inline-flex;align-items:center;gap:5px}html.th2 .ict .dci svg{width:16px;height:16px}
+html.th2 .tmap{grid-template-columns:repeat(5,1fr);gap:6px}html.th2 .tc{height:52px;font-size:12px;letter-spacing:-.2px;border-radius:5px}
+html.th2 .fbmb{margin-top:6px}
 </style>
 </head>
 <body>
@@ -1425,7 +1427,7 @@ function wShow(){
   const okb=h('button','main','答え合わせ');
   okb.onclick=()=>{if(wdone||!pk.length)return;const m=cap1(pk.map(dp).join(' '))+(/[.?!]/.test(EP)?EP:'');wCheck(m)};
   const rs=h('button','ghost','やりなおし');rs.onclick=()=>{if(wdone)return;pk.length=0;draw()};
-  const un=h('button','ghost','↩ 1語');un.onclick=()=>{if(wdone)return;pk.pop();draw()};
+  const un=h('button','ghost',beta('portal')?'1語もどす':'↩ 1語');un.onclick=()=>{if(wdone)return;pk.pop();draw()};
   const rw=h('div');rw.style.cssText='display:flex;gap:8px';okb.style.flex='1';rw.append(un,rs,okb);c.append(bt,pl,rw);
  }else wType(c,wCheck,fxm?ws.fixing.prev:'');
  const dkb=h('button','ghost dkb','わからない（模範を見る）');dkb.onclick=()=>{if(!wdone){wFin('dk','');wCoach('dk','')}};if(!fxm)c.append(dkb);
@@ -1470,7 +1472,7 @@ function wFin(kind,mine,self){
  ws.res.push(kind);ws.log.push({q:q,kind:kind,mine:mine});save();
  document.querySelectorAll('.main,.ghost,.key,.tok,input').forEach(e=>e.disabled=true);document.querySelectorAll('.dkb').forEach(e=>e.style.display='none');
  const fb=document.getElementById('fb');fb.dataset.i=String(ws.i);fb.className='fb '+(kind==='ok'?'ok':kind==='dk'?'dk':'ng');fb.innerHTML='';
- {const h2=h('h2',0,kind==='ok'?'○ できた':kind==='near'?'△ おしい':kind==='dk'?'「わからない」と言えました':'× ちがった');h2.append(h('span','tg s'+tstate(q[0])[0],tname(q[0])+'｜'+tlbl(q[0])));fb.append(h2)}
+ {const h2=h('h2',0,kind==='ok'?'○ できた':kind==='near'?'△ おしい':kind==='dk'?'「わからない」と言えました':'× ちがった');h2.append(h('span','tg s'+tstate(q[0])[0],tname(q[0])+(beta('portal')?'':'｜'+tlbl(q[0]))));fb.append(h2)}
  if(kind!=='dk'&&mine)fb.append(h('p',0,'あなたの答え：'+mine));
  if(kind!=='ok')fb.append(h('p',0,'模範解答：'+wmod(q)));
  if(kind==='ok'){const a=wall(q).find(x=>wxn(x)===wxn(mine))||wmod(q),aw=a.replace(/[’‘]/g,"'").split(/\s+/),mw=mine.replace(/[’‘]/g,"'").split(/\s+/),notes=[];
@@ -1802,7 +1804,7 @@ function lsOpen(replay,force){const L=lsS();let e=L.e,st=L.s;if(replay){st=L.s-1
  const h2=h('h2');h2.append(h('span','bd','Step '+st),document.createTextNode(LST[st][0]));tt.append(h2);
  hd.append(x,tt);
  const sb=h('div','sbar');for(let i=1;i<=7;i++)sb.append(h('i',i<st?'d':i===st?'c':''));
- const box=h('div','lbox'),ctl=h('div','lctl'),note=h('p','lnote','');
+ const box=h('div','lbox'),ctl=h('div','lctl'),note=h('p','lnote','');const fst=!(L.hn&&L.hn[st]);if(!replay||force){L.hn=L.hn||{};L.hn[st]=1;save()}const hint=t=>(!beta('portal')||fst)?t:'';
  pg.append(hd,h('p','ld',LST[st][1]),sb,box,ctl,note);document.body.append(pg);
  const tag=()=>st===5?'s':st>=6?'n':(L.sp||'s');
  const fsrc=t=>ep.d+t+'.mp3',csrc=(t,i)=>ep.d+t+String(i+1).padStart(2,'0')+'.mp3';
@@ -1858,7 +1860,7 @@ function lsOpen(replay,force){const L=lsS();let e=L.e,st=L.s;if(replay){st=L.s-1
  const rating=(key,after)=>{lsStop();clearPress();box.innerHTML='';skipFn=()=>{L.r['e'+e]=L.r['e'+e]||{};L.r['e'+e][key]=3;save();ctl.style.visibility='visible';after(3)};const d=h('div','hid');d.append(h('div','qq','どれくらい聞き取れた？'));const r=h('div','rt');
   RATE.forEach((l,i)=>{const b=h('button',0,'★'.repeat(i+1)+'　'+l);b.onclick=()=>{L.r['e'+e]=L.r['e'+e]||{};L.r['e'+e][key]=i+1;save();ctl.style.visibility='visible';after(i+1)};r.append(b)});d.append(r);box.append(d);ctl.style.visibility='hidden'};
  // ===== 各ステップ =====
- if(st===1){note.textContent='分からなくても大丈夫。聞くポイントだけ意識しよう';
+ if(st===1){note.textContent=hint('分からなくても大丈夫。聞くポイントだけ意識しよう');
   const pm=h('div');pm.append(h('div','pqt','🎯 聞くポイント'),h('div','qq',ep.pq||'何の話か、つかもう'));
   const pv0=LEP[e-2];if(pv0){const rb=h('button','ghost','↺ 前の話をおさらい（第'+pv0.id+'話・約1分）');rb.style.cssText='min-height:36px;font-size:13px;margin-top:6px';rb.onpointerdown=ev=>ev.stopPropagation();let on=false;rb.onclick=async()=>{if(on){lsStop();on=false;rb.textContent='↺ 前の話をおさらい（第'+pv0.id+'話・約1分）';return}lsStop();setPl(false);on=true;rb.textContent='■ おさらいを止める';await lsPlay(pv0.d+'n.mp3');on=false;rb.textContent='↺ 前の話をおさらい（第'+pv0.id+'話・約1分）'};pm.append(rb)}
   fullRuns(2,'hide',()=>quiz('q1',false,()=>rating('1',()=>{let pi=0;note.textContent='分からない文をタップすると訳が出ます。点線の単語は意味が出ます';
@@ -1871,15 +1873,15 @@ function lsOpen(replay,force){const L=lsS();let e=L.e,st=L.s;if(replay){st=L.s-1
   // 音のポイント → 目で追って聞く → 音読3回
   const intro=()=>{box.innerHTML='';const d=h('div','lsp');d.append(h('p','pqt','🔊 今回の音のポイント'),h('p','nw','英語は、単語と単語がつながったり（‿ の所）、音が消えたりします。カタカナは目安。▶ で本物の音をまねしよう。'));
    (ep.sp||[]).forEach(z=>{const c=h('div','lspi');const top=h('div','lspw');top.append(h('b',0,z.m||z.w));const b=h('button','ghost','▶ 聞く');b.onclick=async()=>{lsStop();b.textContent='♪';await lsPlay(csrc('s',z.i));b.textContent='▶ 聞く'};top.append(b);c.append(top,h('p','lspk','カタカナの目安：「'+z.k+'」'),h('p','nw',z.d));const ex=h('p','lspe');ex.append(sent(z.i));c.append(ex);d.append(c)});
-   box.append(d);dots(1,0);note.textContent='確かめたら ▶ で、英文を目で追って聞こう'};
-  const main2=()=>fullRuns(1,'show',()=>{let k=0;showAll(-1);note.textContent='音声をまねして、3回声に出して読もう（下線は音のポイント）';dots(3,0);pl.textContent='🗣';
+   box.append(d);dots(1,0);note.textContent=hint('確かめたら ▶ で、英文を目で追って聞こう')};
+  const main2=()=>fullRuns(1,'show',()=>{let k=0;showAll(-1);note.textContent=hint('音声をまねして、3回声に出して読もう（下線は音のポイント）');dots(3,0);pl.textContent='🗣';
    pl.onclick=()=>{k=Math.min(3,k+1);dots(3,k);if(k===3){pl.disabled=true;finishBtn('Step 2 完了',complete)}};skipFn=complete;
    const mb=h('button','ghost','🔊 お手本');mb.style.cssText='min-height:40px;padding:4px 10px;font-size:13px';let mOn=false;const set2=showAll(-1);
    mb.onclick=async()=>{if(mOn){lsStop();mOn=false;mb.textContent='🔊 お手本';set2(-1);return}mOn=true;mb.textContent='■ 止める';const t=tag();await lsPlay(fsrc(t),tm=>set2(curAt(t,tm)));mOn=false;mb.textContent='🔊 お手本';set2(-1)};spw.after(mb);dt.prepend(document.createTextNode('読んだらタップ　'))});
-  intro();skipFn=()=>{note.textContent='今読まれている文が黄色くなります';main2()};pl.onclick=()=>{note.textContent='今読まれている文が黄色くなります';main2();pl.onclick()}}
+  intro();skipFn=()=>{note.textContent=hint('今読まれている文が黄色くなります');main2()};pl.onclick=()=>{note.textContent=hint('今読まれている文が黄色くなります');main2();pl.onclick()}}
  else if(st===3){let i=0;const items=[];const t0g=tag();
   (ep.rp&&ep.rp[t0g]?ep.rp[t0g]:ep.u.map((u,k)=>['',k,u[0],ep.tm[t0g][k][1]-ep.tm[t0g][k][0]])).forEach((it,k,arr)=>{items.push({it:it,ag:false});const last=!arr[k+1]||arr[k+1][1]!==it[1];if(last&&spOf(it[1])){arr.filter(y=>y[1]===it[1]).forEach(y=>items.push({it:y,ag:true}))}});
-  const n=items.length;const hid=showHidden('▶ を押すと始まります');note.textContent='画面にさわらなくても最後まで進みます';
+  const n=items.length;const hid=showHidden('▶ を押すと始まります');note.textContent=hint('画面にさわらなくても最後まで進みます');
   const ring=h('div','ring'),inner=h('div'),bb=h('b','', '🗣');inner.append(bb,h('span',0,''));ring.append(inner);const say=h('div','say',''),cnt=h('div',0,''),tagl=h('div','lspk','');
   hid.innerHTML='';hid.append(ring,say,tagl,cnt,h('span','lp2','👆 長押しの間だけ英文が見える'));
   const paint=(f,lab)=>{ring.style.background='conic-gradient(#e8772e 0 '+Math.round(f*100)+'%, var(--chip) '+Math.round(f*100)+'% 100%)';inner.lastChild.textContent=lab};paint(0,'');
@@ -1894,9 +1896,9 @@ function lsOpen(replay,force){const L=lsS();let e=L.e,st=L.s;if(replay){st=L.s-1
     if(!ok){setPl(false);return}i++}
    setPl(false);rtxt=null;say.textContent='最後まで言えた！';tagl.textContent='';paint(1,'');finishBtn('Step 3 完了',complete)};
   const again=h('button','ghost','↺ 1つ前から');again.style.cssText='min-height:34px;padding:2px 12px;font-size:12.5px';again.onpointerdown=e=>e.stopPropagation();again.onclick=()=>{lsStop();setPl(false);i=Math.max(0,i-1);cnt.textContent=(i+1)+' / '+n;say.textContent='▶ で再開'};hid.append(again)}
- else if(st===4){note.textContent='英文は自動で送られます。意味を思い浮かべて、3回重ねて読もう';fullRuns(3,'show',()=>finishBtn('Step 4 完了',complete))}
+ else if(st===4){note.textContent=hint('英文は自動で送られます。意味を思い浮かべて、3回重ねて読もう');fullRuns(3,'show',()=>finishBtn('Step 4 完了',complete))}
  else if(st===5||st===6){note.textContent='詰まったら、画面を長押しすると今の文が見えます';fullRuns(3,'hide',()=>finishBtn('Step '+st+' 完了',complete))}
- else if(st===7){note.textContent='最後にもう一度、英文を見ずに聞こう';
+ else if(st===7){note.textContent=hint('最後にもう一度、英文を見ずに聞こう');
   fullRuns(1,'hide',()=>rating('7',v=>quiz('q7',true,s7=>cloze(cz=>{const R=L.r['e'+e]||{},r1=R['1'],q1=R.q1;box.innerHTML='';ctl.style.visibility='hidden';const d=h('div','hid');d.append(h('div','qq','Step 1 からの伸び'));
    const Q7=ep.qz7||ep.qz;if(q1!=null)d.append(h('div',0,'内容チェック　Step 1：'+q1+' / '+ep.qz.length+'問'));d.append(h('div','say','いま：'+s7+' / '+Q7.length+'問（はじめて見る問題）'));if((ep.cz||[]).length)d.append(h('div',0,'音の聞き取り：'+cz+' / '+ep.cz.length+'問'));
    if(r1)d.append(h('div',0,'聞き取れた感じ　'+'★'.repeat(r1)+'☆'.repeat(5-r1)+' → '+'★'.repeat(v)+'☆'.repeat(5-v)));
@@ -1952,7 +1954,7 @@ function vDraw(){document.querySelectorAll('.vp').forEach(e=>e.remove());const i
  const lab=t=>h('p','vlab',t),mean=()=>{const m=h('p','vm',v[1]);m.append(h('span','vpos',v[2]||'連'));return m};
  const sayb=(big)=>{const b=h('button','vsay'+(big?' big':''),'🔊');b.setAttribute('aria-label','発音を聞く');b.onclick=()=>vSay(v[0]);return b};
  const src=h('p','vsrc',v[3]+'年　p.'+(v[4]||'巻頭'));
- if(it.m==='card'){c.append(lab('新しい単語'),h('p','vw',v[0]),sayb(1),mean(),src,h('p','vtip','声に出して2回読もう → つぎは意味、そのあとスペル'));
+ if(it.m==='card'){c.append(lab('新しい単語'),h('p','vw',v[0]),sayb(1),mean(),...beta('portal')?[]:[src],h('p','vtip','声に出して2回読もう → つぎは意味、そのあとスペル'));
   const b=h('button','main','読んだ！ 次へ');b.onclick=next;pg.append(b);setTimeout(()=>vSay(v[0]),250);return}
  if(it.m==='mc'){c.append(lab('意味はどれ？'),h('p','vw',v[0]),sayb(0));const o=h('div','opts');
   const ds=vShuf(WDS.filter(w=>w[1]!==v[1]&&w[0]!==v[0]&&(w[2]===v[2]||!v[2]))).slice(0,3),ch=vShuf([v].concat(ds));
@@ -1980,7 +1982,7 @@ function vDraw(){document.querySelectorAll('.vp').forEach(e=>e.remove());const i
   c.append(fb);vSay(W);kb.remove();if(tl)tl.remove();if(tools)tools.remove();const nb=h('button','main','次へ');nb.onclick=next;pg.append(nb);nb.scrollIntoView({block:'end'})};
  let tl=null,tools=null,vUpd=null;const kb=h('div','kb vkb');
  if(it.m==='tile'){tl=h('div','vtiles');const L=cells.filter(e=>e.c).map(e=>e.c),abc='abcdefghijklmnopqrstuvwxyz';
-  if(box>=2||it.r)for(let k=0;k<2;k++)L.push(abc[Math.floor(Math.random()*26)]);
+  let dec=0;if(box>=2||it.r){dec=1;for(let k=0;k<2;k++)L.push(abc[Math.floor(Math.random()*26)])}if(dec&&beta('portal'))c.append(h('p','vtip','使わない文字も まざっているよ'));
   vShuf(L).forEach(ch=>{const t=h('button','vt',ch);t.onclick=()=>{const e=empty();if(!e||done)return;e.v=ch;e.t=t;t.disabled=true;drawS();upd()};tl.append(t)});pg.append(tl);tools=h('div','vtools');const ub=h('button','ghost','⌫ 1つ戻す'),cb=h('button','main','答え合わせ');const upd=()=>{cb.disabled=!full();ub.disabled=!cells.some(e=>e.c&&e.v)};ub.onclick=()=>{if(done)return;const f=cells.filter(e=>e.c&&e.v),e=f[f.length-1];if(e){if(e.t)e.t.disabled=false;e.v='';e.t=null;drawS();upd()}};cb.onclick=()=>{if(!done&&full())judge()};tools.append(ub,cb);pg.append(tools);vUpd=upd;upd()}
  else{const press=(ch,kb0)=>{if(done)return;const e=empty();if(!e)return;if(it.m==='copy'&&ch!==e.c.toLowerCase()){if(kb0){kb0.classList.add('vno');setTimeout(()=>kb0.classList.remove('vno'),350)}return}e.v=it.m==='copy'?e.c:ch;drawS();if(full()&&it.m==='copy')judge()};
   const bs=()=>{if(done)return;const f=cells.filter(e=>e.c&&e.v&&!e.h);const e=f[f.length-1];if(e){e.v='';drawS()}};
@@ -2088,7 +2090,7 @@ function show(){
   const okb=h('button','main','答え合わせ');
   okb.onclick=()=>{if(done||!pk.length)return;const m=cap1(pk.map(dp).join(' '))+(/[.?!]/.test(EP)?EP:'');fin(okAns(q,m)?'ok':'ng',m)};
   const rs=h('button','ghost','やりなおし');rs.onclick=()=>{if(done)return;pk.length=0;draw()};
-  const un=h('button','ghost','↩ 1語');un.setAttribute('aria-label','1語もどす');un.onclick=()=>{if(done)return;pk.pop();draw()};
+  const un=h('button','ghost',beta('portal')?'1語もどす':'↩ 1語');un.setAttribute('aria-label','1語もどす');un.onclick=()=>{if(done)return;pk.pop();draw()};
   const rw=h('div');rw.style.cssText='display:flex;gap:8px';okb.style.flex='1';rw.append(un,rs,okb);
   c.append(bt,pl,rw);
  }else{
@@ -2147,9 +2149,9 @@ function fin(kind,mine){
  else{if(kind==='dk'&&!sess.tr)sess.earn+=add(3,'q');t.rev=1;t.s=0;t.l=''}
  if(sess.mbonus){sess.mbonus=0;sess.earn+=add(200,'m')}
  sess.res.push(kind);save();
- document.querySelectorAll('.opt,.main,.ghost,.tok,.key,input').forEach(e=>e.disabled=true);document.querySelectorAll('.dkb,.hbtn,.kb,.pool').forEach(e=>e.style.display='none');[...document.querySelectorAll('button')].filter(b=>/^(答え合わせ|やりなおし|↩ 1語)$/.test(b.textContent.trim())&&!b.closest('#fb')).forEach(b=>b.style.display='none');
+ document.querySelectorAll('.opt,.main,.ghost,.tok,.key,input').forEach(e=>e.disabled=true);document.querySelectorAll('.dkb,.hbtn,.kb,.pool').forEach(e=>e.style.display='none');[...document.querySelectorAll('button')].filter(b=>/^(答え合わせ|やりなおし|↩ 1語|1語もどす)$/.test(b.textContent.trim())&&!b.closest('#fb')).forEach(b=>b.style.display='none');
  const fb=document.getElementById('fb');fb.className='fb '+kind;
- {const h2=h('h2',0,kind==='ok'?'○ 正解':kind==='dk'?'「わからない」と言えました':'× 不正解');h2.append(h('span','tg s'+tstate(q[0])[0],tname(q[0])+'｜'+tlbl(q[0])));fb.append(h2)}
+ {const h2=h('h2',0,kind==='ok'?'○ 正解':kind==='dk'?'「わからない」と言えました':'× 不正解');h2.append(h('span','tg s'+tstate(q[0])[0],tname(q[0])+(beta('portal')?'':'｜'+tlbl(q[0]))));fb.append(h2)}
  if(kind==='ng'&&mine)fb.append(h('p',0,'あなたの答え：'+mine));
  if(kind!=='ok')fb.append(h('p',0,'正解：'+q[3]));
  if(kind==='ok'&&q[1]==='t'&&mine){const al=[q[3]].concat(q[5]||[]).find(a=>norm(a)===norm(mine));if(al){const aw=al.replace(/[’‘]/g,"'").split(/\s+/),mw=mine.replace(/[’‘]/g,"'").split(/\s+/),miss=[];let tot=0;
@@ -2158,11 +2160,13 @@ function fin(kind,mine){
   if(miss.length)fb.append(h('p','note','大文字にしよう：'+miss.join('、')+'（文のはじめ・I・国名や人名は大文字）'))}}
  {const w=h('div','why');w.append(h('b',0,'考え方　'),document.createTextNode(why(q)));if(why(q))fb.append(w)}
  {const x=TX[q[0]],rc=h('div','rule');if(x){rc.append(h('h3',0,'ルール'),h('p',0,x.r),h('h3',0,'例文'));x.e.forEach(e=>rc.append(h('p',0,'・'+e)));rc.append(h('h3',0,'まちがえやすい点'),h('p',0,x.m),h('h3',0,'覚え方'),h('p',0,x.k));
-  if(kind!=='ok'){const mw=h('div','why');mw.append(h('b',0,'まちがえやすい点　'),document.createTextNode(x.m));fb.append(mw)}
-  {rc.style.display='none';const rb=h('button','ghost rb','ルールと例文を見る');rb.onclick=()=>{const o=rc.style.display==='none';rc.style.display=o?'block':'none';if(o){const sc=sess.scq=sess.scq||{},qi=Q.indexOf(q);if(!sc[qi]){sc[qi]=1;mcx().sc=(mcx().sc||0)+1;save()}}rb.textContent=o?'とじる':'ルールと例文を見る'};fb.append(rb);if(beta('note')&&NOTE[q[0]]){const nb=h('button','ghost rb');nb.append(icT(3,'📘','30秒ノートを見る'));nb.onclick=()=>noteOpen(q[0],true);fb.append(nb)}}
-  fb.append(rc)}else fb.append(h('p',0,ty[2]))}
- if(kind==='dk')fb.append(h('p',0,'正直に言えるのは、力がつく一歩です。'));
- if(kind!=='ok')fb.append(h('p','note','「'+tname(q[0])+'」は、あとでまた出てきます。'));
+  const fm=h('div','fbmore'),fbx=fb;let fb2=fb;if(beta('portal')){fm.style.display='none';const mb=h('button','ghost rb fbmb','くわしく見る ▼');mb.onclick=()=>{const o=fm.style.display==='none';fm.style.display=o?'block':'none';mb.textContent=o?'とじる ▲':'くわしく見る ▼'};fbx.append(mb,fm);fb2=fm}
+  if(kind!=='ok'){const mw=h('div','why');mw.append(h('b',0,'まちがえやすい点　'),document.createTextNode(x.m));fb2.append(mw)}
+  {rc.style.display='none';const rb=h('button','ghost rb','ルールと例文を見る');rb.onclick=()=>{const o=rc.style.display==='none';rc.style.display=o?'block':'none';if(o){const sc=sess.scq=sess.scq||{},qi=Q.indexOf(q);if(!sc[qi]){sc[qi]=1;mcx().sc=(mcx().sc||0)+1;save()}}rb.textContent=o?'とじる':'ルールと例文を見る'};fb2.append(rb);if(beta('note')&&NOTE[q[0]]){const nb=h('button','ghost rb');nb.append(icT(3,'📘','30秒ノートを見る'));nb.onclick=()=>noteOpen(q[0],true);fb2.append(nb)}}
+  fb2.append(rc)}else fb.append(h('p',0,ty[2]))}
+ if(beta('portal')){if(kind!=='ok')fb.append(h('p','note',kind==='dk'?'正直に言えたのは、一歩前進。この問題は、あとでまた出るよ':'この問題は、あとでまた出るよ'))}
+ else{if(kind==='dk')fb.append(h('p',0,'正直に言えるのは、力がつく一歩です。'));
+ if(kind!=='ok')fb.append(h('p','note','「'+tname(q[0])+'」は、あとでまた出てきます。'))}
  const n=h('button','main',sess.i===sess.qs.length-1?'結果を見る':'次へ');n.style.marginTop='8px';
  n.onclick=()=>{sess.i++;show();scrollTo(0,0)};fb.append(n);n.focus();
 }
@@ -2349,7 +2353,7 @@ function unitShelf(){const me=S.me||{},c=h('div','card shelf');let nb=0,nm=0;UM.
  const tiles=UM.map(u=>{const ms=MDB['unit_'+u[0]+'_master'],bt=MDB['unit_'+u[0]+'_batchiri'],gm=!!me[ms.id],gb=!!me[bt.id],m=gm?ms:bt;return wallTile(m,gm||gb?0:-1,()=>medalSheet(m,0,false,null),44)});
  UCL.forEach(m=>tiles.push(wallTile(m,me[m.id]?0:-1,()=>medalSheet(m,0,false,null),44)));
  c.append(wallBox(tiles,7,1));return c}
-const VER='20261215203856';
+const VER='20261215210711';
 {try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j&&j.v&&j.v!==VER&&sessionStorage.getItem('eg1v')!==j.v){sessionStorage.setItem('eg1v',j.v);location.replace(location.pathname+'?v='+j.v)}}).catch(()=>{})}catch(e){}}
 home();flush();hDay=today();
 {let lastChk=0;document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible'||!atHome||document.querySelector('.ov'))return;
