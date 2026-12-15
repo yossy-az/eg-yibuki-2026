@@ -257,6 +257,11 @@ body:has(#app.dcx){background:#f8f8f5}#app.dcx{color:#14283a}
 .dcmenu button:nth-child(even){padding-left:12px;border-left:1px solid #d8dddf}.dcmenu b{font-size:14px;display:block}.dcmenu small{display:block;font-size:11.5px;color:#596675;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dcmenu .ok small{color:#16794a}.dcmenu button>span:last-child{min-width:0}
 .dci svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;display:block}
 body:has(#app.dcx) #tb button.on{color:#061b2b;position:relative}body:has(#app.dcx) #tb button.on::before{content:'';position:absolute;top:-7px;left:50%;width:24px;height:3px;margin-left:-12px;background:#b58b42}
+.dcwr{position:relative;display:flex;justify-content:space-between;margin:14px 0 0}.dcd{display:flex;flex-direction:column;align-items:center;gap:3px}
+.dcd span{width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:#061b2b}
+.dcd small{font-size:10px;color:#9fb0bd}.dcd.pl span{background:#fff0c5}.dcd.ex span{background:#e8c985}.dcd.re span{background:none;border:1.5px dashed #82919c;color:#c9d4dc}.dcd.fu span{background:rgba(255,255,255,.05)}
+.dcd.td span{outline:2px solid #e8c985;outline-offset:2px}.dcd.td small{color:#e8c985;font-weight:700}
+.dchero .dcft{position:relative;color:#9fb0bd;margin-top:4px;min-height:30px}.dchero .dcrest{color:#c9d4dc;min-height:30px}
 </style>
 </head>
 <body>
@@ -2006,17 +2011,14 @@ function portal(o){app.classList.add('dcx');const out=[],W=['SUN','MON','TUE','W
  hero.innerHTML='<svg class="dccourt" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="10" y="10" width="180" height="180"/><circle cx="100" cy="100" r="76"/><circle cx="100" cy="100" r="27"/><path d="M100 10V190M10 72H48V128H10M190 72H152V128H190"/></svg>';
  const D=ex?['EXTRA COMPLETE','✓ 延長戦クリア','今日の学習 完了','もう一度挑む']:o.dn?['GAME COMPLETE','✓ 今日の目標クリア','10問 完了','延長戦に挑む ★']:rt?['REST DAY','今日は休養日','お休み中。やってもOK','学習を始める']:o.we?['WEEKEND GAME','週末の振り返り','今週の学習・約5分','スタート']:["TODAY'S GAME",'今日の10問','英文法　約5分','スタート'];
  const go=h('button','dcstart');go.append(D[3],h('span',0,'→'));go.onclick=()=>o.we&&!o.dn?start(false,null,true):start(!!o.dn);
- hero.append(h('div','dck',D[0]),h('h1',0,D[1]),h('p',0,D[2]),go);out.push(hero);
- // 積み重ねた日々（直近28日・古い順・7日ずつ）
- const hs=h('section','dchis'),w0=addDays(t,-27),wk2=h('div','dcweeks');let n=0;
- for(let w=0;w<4;w++){const r=h('div','dcwk');for(let j=0;j<7;j++){const k=addDays(w0,w*7+j),x=S.d[k],dn=x&&x.done,st=dn&&x.star,re=!dn&&rs[k];if(dn)n++;
-  const c=h('span',(st?'ex':dn?'pl':re?'re':'')+(k===t?' td':''),st?'★':dn?'✓':re?'−':'');c.setAttribute('aria-label',k+(st?' 延長':dn?' 学習':re?' 休み':' 未学習'));r.append(c)}wk2.append(r)}
- const sh=h('div','dcsh'),cn=h('div','dccnt');cn.append(String(n),h('small',0,' / 28日'));sh.append(h('b',0,'積み重ねた日々'),cn);
- const ft=h('div','dcft');ft.append(h('span',0,'✓ 学習　★ 延長　− 休み'));
+ // 今週の7マス（月〜日）
+ const wr=h('div','dcwr'),w0=wk();let nw=0;['月','火','水','木','金','土','日'].forEach((l,i)=>{const k=addDays(w0,i),x=S.d[k],dn=x&&x.done,st=dn&&x.star,re=!dn&&rs[k];if(dn)nw++;
+  const c=h('div','dcd'+(st?' ex':dn?' pl':re?' re':'')+(k===t?' td':'')+(k>t?' fu':''));c.append(h('span',0,st?'★':dn?'✓':re?'−':''),h('small',0,l));c.setAttribute('aria-label',l+'曜'+(st?' 延長':dn?' 学習':re?' 休み':''));wr.append(c)});
+ const ft=h('div','dcft');ft.append(h('span',0,'今週 '+nw+' 日'));
  if(!o.dn&&rs[t])ft.append(h('span',0,'休み使用済み'));else if(!o.dn&&restUsedThisWeek()<1){const rb=h('button','dcrest','今日はお休み');rb.onclick=()=>{const ov=h('div','ov'),sh2=h('div','sheet');
   sh2.append(h('h2',0,'今日はお休みにする？'),h('p',0,'お休みは、週に1回までです。連続日数は切れません。'));const k=h('button','main','お休みにする'),e=h('button','ghost','やめておく');e.style.cssText='width:100%;margin-top:8px';
   k.onclick=()=>{S.rest=S.rest||{};S.rest[t]=1;save();ev('rest');ov.remove();home()};e.onclick=()=>ov.remove();sh2.append(k,e);ov.append(sh2);document.body.append(ov)};ft.append(rb)}
- hs.append(sh,wk2,ft);out.push(hs);
+ hero.append(h('div','dck',D[0]),h('h1',0,D[1]),h('p',0,D[2]),go,wr,ft);out.push(hero);
  // トレーニング
  const tg=h('section','dctrain'),mn=h('div','dcmenu');tg.append(h('h2',0,'TRAINING / トレーニング'),mn);
  const item=(i,tt,sub,ok,fn)=>{const b=h('button',ok?'ok':''),tx=h('span');tx.append(h('b',0,tt),h('small',0,sub));b.append(dcSvg(i),tx);b.onclick=fn;mn.append(b)};
@@ -2331,7 +2333,7 @@ function unitShelf(){const me=S.me||{},c=h('div','card shelf');let nb=0,nm=0;UM.
  const tiles=UM.map(u=>{const ms=MDB['unit_'+u[0]+'_master'],bt=MDB['unit_'+u[0]+'_batchiri'],gm=!!me[ms.id],gb=!!me[bt.id],m=gm?ms:bt;return wallTile(m,gm||gb?0:-1,()=>medalSheet(m,0,false,null),44)});
  UCL.forEach(m=>tiles.push(wallTile(m,me[m.id]?0:-1,()=>medalSheet(m,0,false,null),44)));
  c.append(wallBox(tiles,7,1));return c}
-const VER='20261215200446';
+const VER='20261215200954';
 {try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j&&j.v&&j.v!==VER&&sessionStorage.getItem('eg1v')!==j.v){sessionStorage.setItem('eg1v',j.v);location.replace(location.pathname+'?v='+j.v)}}).catch(()=>{})}catch(e){}}
 home();flush();hDay=today();
 {let lastChk=0;document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible'||!atHome||document.querySelector('.ov'))return;
