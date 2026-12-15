@@ -236,6 +236,19 @@ html.fsL .lbox .lpp,html.fsL .lbox .ls.lbg,html.fsL .lbox .rev .ls{font-size:22p
 .pr .pck{flex:none;font-size:22px;color:var(--sub);width:28px;text-align:center}
 .pr.dn .pck{height:28px;border-radius:50%;background:var(--ok);color:#fff;font-size:15px;font-weight:700;line-height:28px}
 .pr.pmain{background:var(--ac);color:var(--on)}.pr.pmain small,.pr.pmain .pck{color:var(--on);opacity:.85}.pr.pmain .pic{background:rgba(255,255,255,.2)}.pr.pmain b{font-size:17px}
+.phero{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--ac);color:var(--on);border:0;border-radius:18px;padding:16px 16px;margin:0 0 12px;min-height:84px;box-shadow:0 4px 14px rgba(30,58,138,.22)}
+.phero .phi{flex:none;width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;font-size:28px}
+.phero .pht{flex:1}.phero b{display:block;font-size:22px;line-height:1.3}.phero small{display:block;font-size:13px;opacity:.85}.phero .phg{font-size:30px;opacity:.8}
+.phero.dn .phi{background:var(--ok);font-size:24px;font-weight:800}
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.ptile{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:2px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;text-align:left;color:var(--ink);min-height:84px}
+.ptile .pti{font-size:22px;line-height:1.2}.ptile b{font-size:15px}.ptile small{font-size:12px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.ptile .ptk{position:absolute;top:8px;right:8px;width:22px;height:22px;border-radius:50%;background:var(--ok);color:#fff;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.prec{padding:10px 14px}.pcal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:4px 0 8px}
+.pcal .pwd{font-style:normal;font-size:10.5px;color:var(--sub);text-align:center}
+.pc{aspect-ratio:1/1;max-height:30px;border-radius:7px;background:var(--line);opacity:.55;display:flex;align-items:center;justify-content:center;font-size:11px;color:#fff;font-weight:800}
+.pc.cw{opacity:1}.pc.on{background:var(--ok);opacity:1}.pc.rest{background:none;border:1.5px dashed var(--sub);opacity:.7}.pc.t{outline:2.5px solid var(--ac);outline-offset:1px}.pc.f{background:none;border:1px solid var(--line)}
+.pft{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--sub)}.pft .link{font-size:13px;padding:0}
 </style>
 </head>
 <body>
@@ -1969,17 +1982,29 @@ function vSet(){const V=vS(),ov=h('div','ov'),sh=h('div','sheet');ov.style.zInde
  sh.append(h('p','note','ポイント：正しく書けた単語 1語 1pt（1日20ptまで）、最後までやると +10pt、「覚えた」になった単語 1語 +5pt'));const rg=vRange();sh.append(h('p','note','この範囲：'+rg.length+' 語　はじめた '+rg.filter(v=>V.s[vKey(v)]).length+' 語　覚えた '+vKnown(rg)+' 語'));
  const b=h('button','main','とじる');b.style.marginTop='8px';b.onclick=()=>{ov.remove();if(!document.querySelector('.vp')&&atHome)home()};sh.append(b);ov.append(sh);document.body.append(ov)}
 // ===== ポータル（ベータ）
-function portal(o){const out=[];const cb=campBanner();if(cb)out.push(cb);
- const mc=h('div','card pm');mc.append(h('p','pmt','今日のメニュー'));
- const row=(ic,t,s,dn,fn,main)=>{const b=h('button','pr'+(main?' pmain':'')+(dn?' dn':''));const tx=h('span','ptx');tx.append(h('b',0,t),h('small',0,s));b.append(h('span','pic',ic),tx,h('span','pck',dn?'✓':'›'));b.onclick=fn;mc.append(b);return b};
- row('🏀','文法　10問',o.dn?'今日の10問は完了！ 延長戦で ★ を集めよう':o.we?'週末は「振り返り」セット・約5分':'1日10問・約5分',o.dn,()=>o.we&&!o.dn?start(false,null,true):start(!!o.dn),!o.dn);
- if(beta('vocab')){const [t,d]=vStatus();row('📗','単語',t,!!d,()=>vOpen())}
- if(beta('listen')){const L=lsS(),ep=LEP[L.e-1],d=L.dd===today();row('🎧','リスニング',!ep?(L.e>12?'シーズン1 完走！ 続きは準備中':'次の話は準備中'):d?'今日のステップは完了（もう一度聞ける）':'第'+ep.id+'話・Step '+L.s+'　'+LST[L.s][0],d,()=>{if(ep)lsOpen(d)})}
- row('✍','作文チャレンジ','日本語を英語に。Lv を選んで5問',false,wChoose);
- if(beta('note')){const ids=Object.keys(T).filter(k=>NOTE[k]),wk2=ids.filter(k=>tstate(k)[0]===1).sort((a,b)=>tstate(a)[1]-tstate(b)[1]),k=wk2[0];
-  row('📘','30秒ノート',k?'伸ばしどころ：「'+(SH[k]||T[k][0]).replace(/\n/g,'')+'」を読む':'単元のポイントを30秒で',false,()=>k?noteOpen(k):(curTab='log',home(),scrollTo(0,0)))}
- if(o.dn){const l=h('button','link','単元を選んで特訓する ›');l.style.cssText='display:block;margin:2px auto 4px';l.onclick=()=>choose(true);mc.append(l)}
- out.push(mc,o.cm,o.nc,o.st);return out}
+function portal(o){const out=[];const cb=campBanner();if(cb)out.push(cb);out.push(o.nc);
+ // メイン：今日の10問
+ const hero=h('button','phero'+(o.dn?' dn':''));const ht=h('span','pht');
+ ht.append(h('b',0,o.dn?'延長戦に挑む ★':o.we?'週末の振り返り':'今日の10問'),h('small',0,o.dn?'今日の10問は完了！':'文法・約5分'));
+ hero.append(h('span','phi',o.dn?'✓':'🏀'),ht,h('span','phg','›'));hero.onclick=()=>o.we&&!o.dn?start(false,null,true):start(!!o.dn);out.push(hero);
+ // サブ：ほかのメニュー
+ const g=h('div','pgrid');const tile=(ic,t,s,dn,fn)=>{const b=h('button','ptile'+(dn?' dn':''));b.append(h('span','pti',ic),h('b',0,t),h('small',0,s));if(dn)b.append(h('span','ptk','✓'));b.onclick=fn;g.append(b)};
+ if(beta('vocab')){const V=vS(),d=vDue().length,n=Math.min(vNewLeft(),vNew(99).length),dn=V.dd===today()&&!d;tile('📗','単語',dn?'完了':d+n?(d+n)+' 語':'にがて練習',dn,()=>vOpen())}
+ if(beta('listen')){const L=lsS(),ep=LEP[L.e-1],dn=L.dd===today();tile('🎧','リスニング',!ep?(L.e>12?'完走！':'準備中'):'第'+ep.id+'話 Step '+L.s,dn,()=>{if(ep)lsOpen(dn)})}
+ tile('✍','作文','5問',false,wChoose);
+ if(beta('note')){const ids=Object.keys(T).filter(k=>NOTE[k]),k=ids.filter(k=>tstate(k)[0]===1).sort((a,b)=>tstate(a)[1]-tstate(b)[1])[0];
+  tile('📘','30秒ノート',k?(SH[k]||T[k][0]).replace(/\n/g,'').slice(0,8):'ポイント',false,()=>k?noteOpen(k):(curTab='log',home(),scrollTo(0,0)))}
+ out.push(g);
+ // 続けている記録：4週間のマス
+ const rc=h('div','card prec'),rs=S.rest||{},w0=addDays(wk(),-21),gr=h('div','pcal');
+ ['月','火','水','木','金','土','日'].forEach(x=>gr.append(h('i','pwd',x)));
+ for(let i=0;i<28;i++){const k=addDays(w0,i),r=S.d[k],dn=r&&r.done;gr.append(h('span','pc'+(dn?' on':rs[k]?' rest':'')+(k===today()?' t':'')+(k>today()?' f':'')+(i>=21?' cw':''),dn&&r.star?'★':''))}
+ const days=Object.keys(S.d).filter(k=>k>=w0&&S.d[k].done).length,ft=h('div','pft');ft.append(h('span',0,'今月 '+mon().t.toLocaleString()+' pt'));
+ const dnT=o.dn,rT=rs[today()];
+ if(!dnT&&rT)ft.append(h('span','note','今日はお休み'));else if(!dnT&&restUsedThisWeek()<1){const rb=h('button','link','今日はお休み');rb.onclick=()=>{const ov=h('div','ov'),sh=h('div','sheet');
+  sh.append(h('h2',0,'今日はお休みにする？'),h('p',0,'お休みは、週に1回までです。連続日数は切れません。'));const k=h('button','main','お休みにする'),e=h('button','ghost','やめておく');e.style.cssText='width:100%;margin-top:8px';
+  k.onclick=()=>{S.rest=S.rest||{};S.rest[today()]=1;save();ev('rest');ov.remove();home()};e.onclick=()=>ov.remove();sh.append(k,e);ov.append(sh);document.body.append(ov)};ft.append(rb)}
+ rc.append(h('p','pmt','がんばりの記録　4週間で '+days+' 日'),gr,ft);out.push(rc);return out}
 
 function tstate(k){const x=S.t[k]||{},hh=x.h||'';if(hh.length<3)return[0,0,0];const r=hh.slice(-8),o=r.split('o').length-1,a=(o+1)/(r.length+2);
  if(a<.75)return[1,a,0];if(x.ms)return[3,a,0];return[2,a,((x.n||0)>=5&&(x.dd||2)>=2)?0:1]}
@@ -2285,7 +2310,7 @@ function unitShelf(){const me=S.me||{},c=h('div','card shelf');let nb=0,nm=0;UM.
  const tiles=UM.map(u=>{const ms=MDB['unit_'+u[0]+'_master'],bt=MDB['unit_'+u[0]+'_batchiri'],gm=!!me[ms.id],gb=!!me[bt.id],m=gm?ms:bt;return wallTile(m,gm||gb?0:-1,()=>medalSheet(m,0,false,null),44)});
  UCL.forEach(m=>tiles.push(wallTile(m,me[m.id]?0:-1,()=>medalSheet(m,0,false,null),44)));
  c.append(wallBox(tiles,7,1));return c}
-const VER='20261215190000';
+const VER='20261215191702';
 {try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j&&j.v&&j.v!==VER&&sessionStorage.getItem('eg1v')!==j.v){sessionStorage.setItem('eg1v',j.v);location.replace(location.pathname+'?v='+j.v)}}).catch(()=>{})}catch(e){}}
 home();flush();hDay=today();
 {let lastChk=0;document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible'||!atHome||document.querySelector('.ov'))return;
