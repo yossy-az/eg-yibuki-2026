@@ -1936,6 +1936,7 @@ function vStatus(){const V=vS(),d=vDue().length,n=Math.min(vNewLeft(),vNew(99).l
  if(!d&&!n)return[vWeak().length?'にがて単語を練習できます':'この範囲は全部はじめました',0];
  return[(d?'復習 '+d+' 語':'')+(d&&n?'・':'')+(n?'新しい単語 '+n+' 語':'')+'　約5分',0]}
 let DCJ='';
+function nPick(ids){const st=ids.filter(k=>tstate(k)[0]>0&&tstate(k)[0]<3).sort((a,b)=>tstate(a)[1]-tstate(b)[1]);if(st.length)return st[0];const n=Math.floor(Date.now()/864e5);return ids[n%ids.length]}
 function vIntro(){const V=vS(),t=today(),d=vDue().length,nn=Math.min(vNewToday(),vNew(99).length),thr=vNewToday()<vNewLeft();
  const ov=h('div','ov'),sh=h('div','sheet');ov.onclick=e=>{if(e.target===ov)ov.remove()};
  if(!d&&!nn){const wk=vWeak().length,st=WDS.filter(v=>{const x=V.s[vKey(v)];return x&&x[0]>=1}).length,more=vNew(4).length;
@@ -2075,15 +2076,15 @@ function portal(o){app.classList.add('dcx');const out=[],W=['SUN','MON','TUE','W
  tl.append(h('div','dck','AND ONE'),h('h2',0,o.dn?'ナイスショット！ もう1本いける？':'10問のあとに、もう1本'));th.append(h('span','dcp1','+1'),tl);tg.append(th,mn);
  const JK=DCJ;DCJ='';const gl=(b,k)=>{if(JK===k)b.classList.add('dcglow')};
  const item=(i,tt,sub,tm,ok,fn,k)=>{const b=h('button',ok?'ok':''),tx=h('span','dctx');tx.append(h('b',0,tt),h('small',0,sub));b.append(dcSvg(i),tx,h('span','dctm',ok?'✓':tm));b.onclick=fn;gl(b,k);mn.append(b)};
- if(beta('vocab')){const V=vS(),d=vDue().length,nn=Math.min(vNewToday(),vNew(99).length),ok=V.dd===t&&!d;item(0,'単語',ok?'今日の分 完了':d?'復習 '+d+'語'+(nn?'・新 '+nn:''):nn?'新しい単語 '+nn+'語':'にがて練習','5分',ok,()=>vIntro(),'v')}
- {const wd=(WR().d[t]||{}).done;item(2,'作文',wd?'★ ゲット済み':'3問で ★1つ','3分',!!wd,wChoose,'w')}
+ if(beta('vocab')){const V=vS(),d=vDue().length,nn=Math.min(vNewToday(),vNew(99).length),ok=V.dd===t&&!d,rv=Math.min(d,15),nw=Math.min(nn,12),mi=Math.max(1,Math.round((rv*15+nw*50)/60));item(0,'単語',ok||(!d&&!nn)?'今日の分 完了':[rv?'復習 '+rv:'',nw?'新しい '+nw:''].filter(Boolean).join('・')+' 語','約'+mi+'分',ok||(!d&&!nn),()=>(d||nn)?vOpen():vIntro(),'v')}
+ {const wd=(WR().d[t]||{}).done,rl=wRec();item(2,'作文',wd?'★ ゲット済み':'Lv'+rl+' '+WLB[rl-1]+'・3問で★','3分',!!wd,()=>wd?wChoose():wStart(rl),'w')}
  if(beta('listen')){const L=lsS(),ep=LEP[L.e-1],ok=L.dd===t,b=h('button','dcls'+(ok?' ok':'')),tx=h('span','dctx');
-  tx.append(h('b',0,'リスニング'),h('small',0,!ep?(L.e>12?'シーズン1 完走！':'準備中'):'第'+ep.id+'話 '+ep.t));
+  tx.append(h('b',0,'リスニング'),h('small',0,!ep?(L.e>12?'シーズン1 完走！':'準備中'):'第'+ep.id+'話 '+ep.t+(ok?'・聞き直す':'・つづきから')));
   const sd=h('span','dcsd');for(let n=1;n<=7;n++)sd.append(h('i',!ep||n<L.s?'d':n===L.s&&!ok?'c':''));if(ep)tx.append(sd);
   b.append(dcSvg(1),tx,h('span','dctm',ok?'✓':'5分'));b.onclick=()=>{if(ok||!ep)lsPick();else lsOpen(false)};gl(b,'l');tg.append(b)}
  if(beta('note')){const ids=Object.keys(T).filter(k=>NOTE[k]),k=ids.filter(k=>tstate(k)[0]===1).sort((a,b)=>tstate(a)[1]-tstate(b)[1])[0],rd=S.nd===t,b=h('button','dcnt'+(rd?' ok':''));
-  b.append(icT(3,'📘',''),h('span',0,'今日のノート：'+(k?(SH[k]||T[k][0]).replace(/\n/g,''):'単元のポイント')),h('span','dctm',rd?'✓ 読んだ':'30秒 ›'));
-  b.onclick=()=>k?noteOpen(k):(curTab='log',home(),scrollTo(0,0));gl(b,'n');tg.append(b)}
+  const kk=k||nPick(ids);b.append(icT(3,'📘',''),h('span',0,'今日のノート：'+(SH[kk]||T[kk][0]).replace(/\n/g,'')),h('span','dctm',rd?'✓ 読んだ':'30秒 ›'));
+  b.onclick=()=>noteOpen(k||nPick(ids));gl(b,'n');tg.append(b)}
  out.push(tg);return out}
 
 function tstate(k){const x=S.t[k]||{},hh=x.h||'';if(hh.length<3)return[0,0,0];const r=hh.slice(-8),o=r.split('o').length-1,a=(o+1)/(r.length+2);
@@ -2392,7 +2393,7 @@ function unitShelf(){const me=S.me||{},c=h('div','card shelf');let nb=0,nm=0;UM.
  const tiles=UM.map(u=>{const ms=MDB['unit_'+u[0]+'_master'],bt=MDB['unit_'+u[0]+'_batchiri'],gm=!!me[ms.id],gb=!!me[bt.id],m=gm?ms:bt;return wallTile(m,gm||gb?0:-1,()=>medalSheet(m,0,false,null),44)});
  UCL.forEach(m=>tiles.push(wallTile(m,me[m.id]?0:-1,()=>medalSheet(m,0,false,null),44)));
  c.append(wallBox(tiles,7,1));return c}
-const VER='20261215213832';
+const VER='20261215214205';
 {try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j&&j.v&&j.v!==VER&&sessionStorage.getItem('eg1v')!==j.v){sessionStorage.setItem('eg1v',j.v);location.replace(location.pathname+'?v='+j.v)}}).catch(()=>{})}catch(e){}}
 home();flush();hDay=today();
 {let lastChk=0;document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible'||!atHome||document.querySelector('.ov'))return;
