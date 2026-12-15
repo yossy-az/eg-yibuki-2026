@@ -2040,7 +2040,7 @@ function portal(o){app.classList.add('dcx');const out=[],W=['SUN','MON','TUE','W
  const item=(i,tt,sub,tm,ok,fn)=>{const b=h('button',ok?'ok':''),tx=h('span','dctx');tx.append(h('b',0,tt),h('small',0,sub));b.append(dcSvg(i),tx,h('span','dctm',ok?'✓':tm));b.onclick=fn;mn.append(b)};
  if(beta('vocab')){const V=vS(),d=vDue().length,nn=Math.min(vNewLeft(),vNew(99).length),ok=V.dd===t&&!d;item(0,'単語',ok?'今日の分 完了':d?'復習 '+d+'語'+(nn?'・新 '+nn:''):nn?'新しい単語 '+nn+'語':'にがて練習','5分',ok,()=>vOpen())}
  if(beta('listen')){const L=lsS(),ep=LEP[L.e-1],ok=L.dd===t;item(1,'リスニング',!ep?(L.e>12?'シーズン1 完走':'準備中'):ok?'今日の分 完了':'第'+ep.id+'話・Step '+L.s,'5分',ok,()=>{if(ep)lsOpen(ok)})}
- item(2,'作文','日本語→英語 5問','5分',false,wChoose);
+ item(2,'作文','3問で ★1つ','3分',false,wChoose);
  if(beta('note')){const ids=Object.keys(T).filter(k=>NOTE[k]),k=ids.filter(k=>tstate(k)[0]===1).sort((a,b)=>tstate(a)[1]-tstate(b)[1])[0];
   item(3,'30秒ノート',k?(SH[k]||T[k][0]).replace(/\n/g,''):'単元のポイント','30秒',false,()=>k?noteOpen(k):(curTab='log',home(),scrollTo(0,0)))}
  out.push(tg);return out}
@@ -2349,7 +2349,7 @@ function unitShelf(){const me=S.me||{},c=h('div','card shelf');let nb=0,nm=0;UM.
  const tiles=UM.map(u=>{const ms=MDB['unit_'+u[0]+'_master'],bt=MDB['unit_'+u[0]+'_batchiri'],gm=!!me[ms.id],gb=!!me[bt.id],m=gm?ms:bt;return wallTile(m,gm||gb?0:-1,()=>medalSheet(m,0,false,null),44)});
  UCL.forEach(m=>tiles.push(wallTile(m,me[m.id]?0:-1,()=>medalSheet(m,0,false,null),44)));
  c.append(wallBox(tiles,7,1));return c}
-const VER='20261215203003';
+const VER='20261215203856';
 {try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j&&j.v&&j.v!==VER&&sessionStorage.getItem('eg1v')!==j.v){sessionStorage.setItem('eg1v',j.v);location.replace(location.pathname+'?v='+j.v)}}).catch(()=>{})}catch(e){}}
 home();flush();hDay=today();
 {let lastChk=0;document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible'||!atHome||document.querySelector('.ov'))return;
