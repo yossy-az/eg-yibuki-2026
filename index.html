@@ -252,9 +252,14 @@ body:has(#app.dcx){background:#f8f8f5}#app.dcx{color:#14283a}
 .dcwk span{height:23px;background:#e1e5e7;border-radius:2px;display:grid;place-items:center;font-size:10px;color:#fff;font-weight:700}
 .dcwk .pl{background:#21465a}.dcwk .ex{background:#21465a;color:#ffe1a0}.dcwk .re{background:transparent;border:1px dashed #82919c;color:#596675}.dcwk .td{outline:2px solid #b58b42;outline-offset:1px}
 .dcft{display:flex;align-items:center;justify-content:space-between;font-size:10.5px;color:#596675;min-height:34px}.dcrest{border:0;background:none;text-decoration:underline;font-size:11.5px;color:#596675;padding:6px 3px;min-height:34px}
-.dctrain{border-top:1px solid #cdd4d8}.dctrain h2{font-size:10px;letter-spacing:1.6px;margin:9px 0 2px;color:#596675}
-.dcmenu{display:grid;grid-template-columns:1fr 1fr}.dcmenu button{display:flex;align-items:center;gap:9px;min-height:62px;background:none;border:0;border-bottom:1px solid #d8dddf;text-align:left;padding:5px 8px 5px 0;color:inherit}
-.dcmenu button:nth-child(even){padding-left:12px;border-left:1px solid #d8dddf}.dcmenu b{font-size:14px;display:block}.dcmenu small{display:block;font-size:11.5px;color:#596675;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dcmenu .ok small{color:#16794a}.dcmenu button>span:last-child{min-width:0}
+.dctrain{margin-top:4px}.dcth{display:flex;align-items:center;gap:10px;margin:0 2px 9px}.dcth h2{font-size:15px;margin:1px 0 0;letter-spacing:0}
+.dcp1{flex:none;width:38px;height:38px;border-radius:50%;background:#c51d30;color:#fff;font-weight:900;font-size:17px;font-style:italic;display:flex;align-items:center;justify-content:center;letter-spacing:-.5px}
+.dcmenu{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.dcmenu button{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-height:92px;background:#fff;border:1px solid #e1ddd0;border-radius:4px;text-align:left;padding:11px 12px 10px;color:inherit;box-shadow:0 1px 0 #e1ddd0}
+.dcmenu .dctx{min-width:0;max-width:100%}.dcmenu b{font-size:15px;display:block;line-height:1.3}.dcmenu small{display:block;font-size:11.5px;color:#596675;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dcmenu .dctm{position:absolute;top:9px;right:9px;font-size:10.5px;font-weight:700;color:#795a24;background:#f3ecd9;border-radius:99px;padding:1px 7px}
+.dcmenu .ok{background:#f1f6f2;border-color:#cfe3d6}.dcmenu .ok small{color:#16794a}.dcmenu .ok .dctm{background:#16794a;color:#fff;width:22px;height:22px;padding:0;display:flex;align-items:center;justify-content:center;font-size:12px}
+.dcmenu .dci{color:#061b2b}
 .dci svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;display:block}
 body:has(#app.dcx) #tb button.on{color:#061b2b;position:relative}body:has(#app.dcx) #tb button.on::before{content:'';position:absolute;top:-7px;left:50%;width:24px;height:3px;margin-left:-12px;background:#b58b42}
 .dcwr{position:relative;display:flex;justify-content:space-between;margin:14px 0 0}.dcd{display:flex;flex-direction:column;align-items:center;gap:3px}
@@ -2019,14 +2024,15 @@ function portal(o){app.classList.add('dcx');const out=[],W=['SUN','MON','TUE','W
   sh2.append(h('h2',0,'今日はお休みにする？'),h('p',0,'お休みは、週に1回までです。連続日数は切れません。'));const k=h('button','main','お休みにする'),e=h('button','ghost','やめておく');e.style.cssText='width:100%;margin-top:8px';
   k.onclick=()=>{S.rest=S.rest||{};S.rest[t]=1;save();ev('rest');ov.remove();home()};e.onclick=()=>ov.remove();sh2.append(k,e);ov.append(sh2);document.body.append(ov)};ft.append(rb)}
  hero.append(h('div','dck',D[0]),h('h1',0,D[1]),h('p',0,D[2]),go,wr,ft);out.push(hero);
- // トレーニング
- const tg=h('section','dctrain'),mn=h('div','dcmenu');tg.append(h('h2',0,'TRAINING / トレーニング'),mn);
- const item=(i,tt,sub,ok,fn)=>{const b=h('button',ok?'ok':''),tx=h('span');tx.append(h('b',0,tt),h('small',0,sub));b.append(dcSvg(i),tx);b.onclick=fn;mn.append(b)};
- if(beta('vocab')){const V=vS(),d=vDue().length,nn=Math.min(vNewLeft(),vNew(99).length),ok=V.dd===t&&!d;item(0,'単語',ok?'✓ 今日の分完了':d?'復習 '+d+'語'+(nn?'・新 '+nn:''):nn?'新しい単語 '+nn+'語':'にがて練習',ok,()=>vOpen())}
- if(beta('listen')){const L=lsS(),ep=LEP[L.e-1],ok=L.dd===t;item(1,'リスニング',!ep?(L.e>12?'✓ シーズン1完走':'準備中'):ok?'✓ 今日の分完了':'第'+ep.id+'話・Step '+L.s,ok,()=>{if(ep)lsOpen(ok)})}
- item(2,'作文','5問',false,wChoose);
+ // AND ONE（10問のあとの＋1）
+ const tg=h('section','dctrain'),mn=h('div','dcmenu'),th=h('div','dcth'),tl=h('div');
+ tl.append(h('div','dck','AND ONE'),h('h2',0,o.dn?'ナイスショット！ もう1本いける？':'10問のあとに、もう1本'));th.append(h('span','dcp1','+1'),tl);tg.append(th,mn);
+ const item=(i,tt,sub,tm,ok,fn)=>{const b=h('button',ok?'ok':''),tx=h('span','dctx');tx.append(h('b',0,tt),h('small',0,sub));b.append(dcSvg(i),tx,h('span','dctm',ok?'✓':tm));b.onclick=fn;mn.append(b)};
+ if(beta('vocab')){const V=vS(),d=vDue().length,nn=Math.min(vNewLeft(),vNew(99).length),ok=V.dd===t&&!d;item(0,'単語',ok?'今日の分 完了':d?'復習 '+d+'語'+(nn?'・新 '+nn:''):nn?'新しい単語 '+nn+'語':'にがて練習','5分',ok,()=>vOpen())}
+ if(beta('listen')){const L=lsS(),ep=LEP[L.e-1],ok=L.dd===t;item(1,'リスニング',!ep?(L.e>12?'シーズン1 完走':'準備中'):ok?'今日の分 完了':'第'+ep.id+'話・Step '+L.s,'5分',ok,()=>{if(ep)lsOpen(ok)})}
+ item(2,'作文','日本語→英語 5問','5分',false,wChoose);
  if(beta('note')){const ids=Object.keys(T).filter(k=>NOTE[k]),k=ids.filter(k=>tstate(k)[0]===1).sort((a,b)=>tstate(a)[1]-tstate(b)[1])[0];
-  item(3,'30秒ノート',k?(SH[k]||T[k][0]).replace(/\n/g,''):'単元のポイント',false,()=>k?noteOpen(k):(curTab='log',home(),scrollTo(0,0)))}
+  item(3,'30秒ノート',k?(SH[k]||T[k][0]).replace(/\n/g,''):'単元のポイント','30秒',false,()=>k?noteOpen(k):(curTab='log',home(),scrollTo(0,0)))}
  out.push(tg);return out}
 
 function tstate(k){const x=S.t[k]||{},hh=x.h||'';if(hh.length<3)return[0,0,0];const r=hh.slice(-8),o=r.split('o').length-1,a=(o+1)/(r.length+2);
@@ -2333,7 +2339,7 @@ function unitShelf(){const me=S.me||{},c=h('div','card shelf');let nb=0,nm=0;UM.
  const tiles=UM.map(u=>{const ms=MDB['unit_'+u[0]+'_master'],bt=MDB['unit_'+u[0]+'_batchiri'],gm=!!me[ms.id],gb=!!me[bt.id],m=gm?ms:bt;return wallTile(m,gm||gb?0:-1,()=>medalSheet(m,0,false,null),44)});
  UCL.forEach(m=>tiles.push(wallTile(m,me[m.id]?0:-1,()=>medalSheet(m,0,false,null),44)));
  c.append(wallBox(tiles,7,1));return c}
-const VER='20261215202207';
+const VER='20261215202513';
 {try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j&&j.v&&j.v!==VER&&sessionStorage.getItem('eg1v')!==j.v){sessionStorage.setItem('eg1v',j.v);location.replace(location.pathname+'?v='+j.v)}}).catch(()=>{})}catch(e){}}
 home();flush();hDay=today();
 {let lastChk=0;document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible'||!atHome||document.querySelector('.ov'))return;
