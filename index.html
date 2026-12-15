@@ -236,19 +236,27 @@ html.fsL .lbox .lpp,html.fsL .lbox .ls.lbg,html.fsL .lbox .rev .ls{font-size:22p
 .pr .pck{flex:none;font-size:22px;color:var(--sub);width:28px;text-align:center}
 .pr.dn .pck{height:28px;border-radius:50%;background:var(--ok);color:#fff;font-size:15px;font-weight:700;line-height:28px}
 .pr.pmain{background:var(--ac);color:var(--on)}.pr.pmain small,.pr.pmain .pck{color:var(--on);opacity:.85}.pr.pmain .pic{background:rgba(255,255,255,.2)}.pr.pmain b{font-size:17px}
-.phero{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--ac);color:var(--on);border:0;border-radius:18px;padding:16px 16px;margin:0 0 12px;min-height:84px;box-shadow:0 4px 14px rgba(30,58,138,.22)}
-.phero .phi{flex:none;width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;font-size:28px}
-.phero .pht{flex:1}.phero b{display:block;font-size:22px;line-height:1.3}.phero small{display:block;font-size:13px;opacity:.85}.phero .phg{font-size:30px;opacity:.8}
-.phero.dn .phi{background:var(--ok);font-size:24px;font-weight:800}
-.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
-.ptile{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:2px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;text-align:left;color:var(--ink);min-height:84px}
-.ptile .pti{font-size:22px;line-height:1.2}.ptile b{font-size:15px}.ptile small{font-size:12px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-.ptile .ptk{position:absolute;top:8px;right:8px;width:22px;height:22px;border-radius:50%;background:var(--ok);color:#fff;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center}
-.prec{padding:10px 14px}.pcal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:4px 0 8px}
-.pcal .pwd{font-style:normal;font-size:10.5px;color:var(--sub);text-align:center}
-.pc{aspect-ratio:1/1;max-height:30px;border-radius:7px;background:var(--line);opacity:.55;display:flex;align-items:center;justify-content:center;font-size:11px;color:#fff;font-weight:800}
-.pc.cw{opacity:1}.pc.on{background:var(--ok);opacity:1}.pc.rest{background:none;border:1.5px dashed var(--sub);opacity:.7}.pc.t{outline:2.5px solid var(--ac);outline-offset:1px}.pc.f{background:none;border:1px solid var(--line)}
-.pft{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--sub)}.pft .link{font-size:13px;padding:0}
+
+body:has(#app.dcx){background:#f8f8f5}#app.dcx{color:#14283a}
+.dchd{display:flex;align-items:center;justify-content:space-between;margin:-4px 2px 8px}.dclogo{font-size:27px;font-weight:900;font-style:italic;letter-spacing:-1.8px;line-height:1.2}.dclogo i{color:#c51d30;font-style:inherit}.dchd small{font-size:11px;color:#596675;letter-spacing:.5px}
+.dck{font-size:10px;letter-spacing:2px;font-weight:800;color:#795a24}
+.dcmd{display:flex;align-items:center;gap:12px;width:100%;background:#eae9e1;border:0;border-radius:3px;padding:8px 13px 8px 9px;margin:0 0 12px;text-align:left;color:inherit;min-height:82px}
+.dcmd img{flex:none;margin:0!important}.dcmt{flex:1;min-width:0}.dcmn{font-size:14px;font-weight:800;margin:2px 0 1px}.dcrm{font-size:12px}.dcrm strong{font-size:21px;line-height:1}.dctr{height:4px;background:#d1d0c6;margin-top:6px}.dctr i{display:block;height:100%;background:#9b762f}.dcgo{font-size:22px;color:#795a24}
+.dchero{position:relative;overflow:hidden;background:#061b2b;color:#fff;border-radius:5px 5px 22px 5px;padding:17px 18px 15px;margin:0 0 14px;min-height:170px;display:flex;flex-direction:column;justify-content:center}
+.dccourt{position:absolute;right:-44px;top:-17px;width:220px;height:220px;opacity:.18;pointer-events:none}
+.dchero .dck{color:#e8c985;position:relative}.dchero.done .dck{color:#b5e4c7}
+.dchero h1{font-size:31px;letter-spacing:-1.2px;margin:5px 0 2px;line-height:1.2;position:relative}.dchero p{font-size:12px;color:#c9d4dc;margin:0 0 13px;position:relative}
+.dcstart{position:relative;display:flex;align-items:center;justify-content:space-between;width:100%;min-height:46px;border:0;border-radius:3px;background:#fff0c5;color:#061b2b;font-weight:800;font-size:16px;padding:0 14px}.dchero.done .dcstart{background:#20394b;color:#fff}
+.dchis{padding:0 2px;margin:0 0 6px}.dcsh{display:flex;align-items:baseline;justify-content:space-between}.dcsh b{font-size:14px}.dccnt{font-size:24px;font-weight:900;letter-spacing:-1px}.dccnt small{font-size:11px;letter-spacing:0;font-weight:500}
+.dcweeks{display:grid;grid-template-columns:1fr 1fr;gap:7px 12px;margin:6px 0}.dcwk{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
+.dcwk span{height:23px;background:#e1e5e7;border-radius:2px;display:grid;place-items:center;font-size:10px;color:#fff;font-weight:700}
+.dcwk .pl{background:#21465a}.dcwk .ex{background:#21465a;color:#ffe1a0}.dcwk .re{background:transparent;border:1px dashed #82919c;color:#596675}.dcwk .td{outline:2px solid #b58b42;outline-offset:1px}
+.dcft{display:flex;align-items:center;justify-content:space-between;font-size:10.5px;color:#596675;min-height:34px}.dcrest{border:0;background:none;text-decoration:underline;font-size:11.5px;color:#596675;padding:6px 3px;min-height:34px}
+.dctrain{border-top:1px solid #cdd4d8}.dctrain h2{font-size:10px;letter-spacing:1.6px;margin:9px 0 2px;color:#596675}
+.dcmenu{display:grid;grid-template-columns:1fr 1fr}.dcmenu button{display:flex;align-items:center;gap:9px;min-height:62px;background:none;border:0;border-bottom:1px solid #d8dddf;text-align:left;padding:5px 8px 5px 0;color:inherit}
+.dcmenu button:nth-child(even){padding-left:12px;border-left:1px solid #d8dddf}.dcmenu b{font-size:14px;display:block}.dcmenu small{display:block;font-size:11.5px;color:#596675;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dcmenu .ok small{color:#16794a}.dcmenu button>span:last-child{min-width:0}
+.dci svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;display:block}
+body:has(#app.dcx) #tb button.on{color:#061b2b;position:relative}body:has(#app.dcx) #tb button.on::before{content:'';position:absolute;top:-7px;left:50%;width:24px;height:3px;margin-left:-12px;background:#b58b42}
 </style>
 </head>
 <body>
@@ -1981,30 +1989,43 @@ function vSet(){const V=vS(),ov=h('div','ov'),sh=h('div','sheet');ov.style.zInde
  seg('1日の新しい単語',[[5,'5語'],[8,'8語'],[12,'12語']],V.nn,v=>V.nn=+v);
  sh.append(h('p','note','ポイント：正しく書けた単語 1語 1pt（1日20ptまで）、最後までやると +10pt、「覚えた」になった単語 1語 +5pt'));const rg=vRange();sh.append(h('p','note','この範囲：'+rg.length+' 語　はじめた '+rg.filter(v=>V.s[vKey(v)]).length+' 語　覚えた '+vKnown(rg)+' 語'));
  const b=h('button','main','とじる');b.style.marginTop='8px';b.onclick=()=>{ov.remove();if(!document.querySelector('.vp')&&atHome)home()};sh.append(b);ov.append(sh);document.body.append(ov)}
-// ===== ポータル（ベータ）
-function portal(o){const out=[];const cb=campBanner();if(cb)out.push(cb);out.push(o.nc);
- // メイン：今日の10問
- const hero=h('button','phero'+(o.dn?' dn':''));const ht=h('span','pht');
- ht.append(h('b',0,o.dn?'延長戦に挑む ★':o.we?'週末の振り返り':'今日の10問'),h('small',0,o.dn?'今日の10問は完了！':'文法・約5分'));
- hero.append(h('span','phi',o.dn?'✓':'🏀'),ht,h('span','phg','›'));hero.onclick=()=>o.we&&!o.dn?start(false,null,true):start(!!o.dn);out.push(hero);
- // サブ：ほかのメニュー
- const g=h('div','pgrid');const tile=(ic,t,s,dn,fn)=>{const b=h('button','ptile'+(dn?' dn':''));b.append(h('span','pti',ic),h('b',0,t),h('small',0,s));if(dn)b.append(h('span','ptk','✓'));b.onclick=fn;g.append(b)};
- if(beta('vocab')){const V=vS(),d=vDue().length,n=Math.min(vNewLeft(),vNew(99).length),dn=V.dd===today()&&!d;tile('📗','単語',dn?'完了':d+n?(d+n)+' 語':'にがて練習',dn,()=>vOpen())}
- if(beta('listen')){const L=lsS(),ep=LEP[L.e-1],dn=L.dd===today();tile('🎧','リスニング',!ep?(L.e>12?'完走！':'準備中'):'第'+ep.id+'話 Step '+L.s,dn,()=>{if(ep)lsOpen(dn)})}
- tile('✍','作文','5問',false,wChoose);
+// ===== ポータル（ベータ）Daily Court（GPデザイン案 A1 をもとに）
+const DCI=['<path d="M3 5h8v15H3zM13 5h8v15h-8zM12 5v15"/>','<path d="M3 14v-3a9 9 0 0 1 18 0v3M3 13h4v7H3zM17 13h4v7h-4z"/>','<path d="m4 16 12-12 4 4L8 20H4zM14 6l4 4"/>','<path d="M5 3h14v18H5zM8 8h8M8 12h8M8 16h5"/>'];
+function dcSvg(i){const d=h('span','dci');d.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+DCI[i]+'</svg>';return d}
+function portal(o){app.classList.add('dcx');const out=[],W=['SUN','MON','TUE','WED','THU','FRI','SAT'],t=today(),dd=S.d[t]||{},rs=S.rest||{};
+ const hd=h('div','dchd');hd.append(h('div','dclogo','Tip-off'),h('small',0,t.slice(5).replace('-','.')+' '+W[new Date(t+'T00:00:00').getDay()]));hd.firstChild.append(h('i',0,'.'));out.push(hd);
+ const cb=campBanner();if(cb)out.push(cb);
+ // 次のメダル（いちばん上）
+ const nm=nextMedal(),md=h('button','dcmd');md.onclick=()=>{curTab='med';home();scrollTo(0,0)};
+ if(nm){const tx=h('div','dcmt'),rm=h('div','dcrm'),tr=h('div','dctr'),fi=h('i');fi.style.width=Math.max(4,Math.round(nm.pr*100))+'%';tr.append(fi);
+  rm.append('あと ',h('strong',0,String(nm.rem)),' '+nm.m.u);tx.append(h('div','dck','NEXT MEDAL'),h('div','dcmn',nm.m.n+' '+TL[nm.i]),rm,tr);md.append(medalImg(nm.m,nm.i,54),tx,h('span','dcgo','›'))}
+ else md.append(h('div','dcmt',''));if(!nm)md.lastChild.append(h('div','dck','NEXT MEDAL'),h('div','dcmn','すべての段階を達成！'));
+ out.push(md);
+ // 今日の試合（メイン）
+ const ex=o.dn&&(dd.star||dd.x),rt=rs[t]&&!o.dn,hero=h('section','dchero'+(o.dn?' done':''));
+ hero.innerHTML='<svg class="dccourt" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="10" y="10" width="180" height="180"/><circle cx="100" cy="100" r="76"/><circle cx="100" cy="100" r="27"/><path d="M100 10V190M10 72H48V128H10M190 72H152V128H190"/></svg>';
+ const D=ex?['EXTRA COMPLETE','✓ 延長戦クリア','今日の学習 完了','もう一度挑む']:o.dn?['GAME COMPLETE','✓ 今日の目標クリア','10問 完了','延長戦に挑む ★']:rt?['REST DAY','今日は休養日','お休み中。やってもOK','学習を始める']:o.we?['WEEKEND GAME','週末の振り返り','今週の学習・約5分','スタート']:["TODAY'S GAME",'今日の10問','英文法　約5分','スタート'];
+ const go=h('button','dcstart');go.append(D[3],h('span',0,'→'));go.onclick=()=>o.we&&!o.dn?start(false,null,true):start(!!o.dn);
+ hero.append(h('div','dck',D[0]),h('h1',0,D[1]),h('p',0,D[2]),go);out.push(hero);
+ // 積み重ねた日々（直近28日・古い順・7日ずつ）
+ const hs=h('section','dchis'),w0=addDays(t,-27),wk2=h('div','dcweeks');let n=0;
+ for(let w=0;w<4;w++){const r=h('div','dcwk');for(let j=0;j<7;j++){const k=addDays(w0,w*7+j),x=S.d[k],dn=x&&x.done,st=dn&&x.star,re=!dn&&rs[k];if(dn)n++;
+  const c=h('span',(st?'ex':dn?'pl':re?'re':'')+(k===t?' td':''),st?'★':dn?'✓':re?'−':'');c.setAttribute('aria-label',k+(st?' 延長':dn?' 学習':re?' 休み':' 未学習'));r.append(c)}wk2.append(r)}
+ const sh=h('div','dcsh'),cn=h('div','dccnt');cn.append(String(n),h('small',0,' / 28日'));sh.append(h('b',0,'積み重ねた日々'),cn);
+ const ft=h('div','dcft');ft.append(h('span',0,'✓ 学習　★ 延長　− 休み'));
+ if(!o.dn&&rs[t])ft.append(h('span',0,'休み使用済み'));else if(!o.dn&&restUsedThisWeek()<1){const rb=h('button','dcrest','今日はお休み');rb.onclick=()=>{const ov=h('div','ov'),sh2=h('div','sheet');
+  sh2.append(h('h2',0,'今日はお休みにする？'),h('p',0,'お休みは、週に1回までです。連続日数は切れません。'));const k=h('button','main','お休みにする'),e=h('button','ghost','やめておく');e.style.cssText='width:100%;margin-top:8px';
+  k.onclick=()=>{S.rest=S.rest||{};S.rest[t]=1;save();ev('rest');ov.remove();home()};e.onclick=()=>ov.remove();sh2.append(k,e);ov.append(sh2);document.body.append(ov)};ft.append(rb)}
+ hs.append(sh,wk2,ft);out.push(hs);
+ // トレーニング
+ const tg=h('section','dctrain'),mn=h('div','dcmenu');tg.append(h('h2',0,'TRAINING / トレーニング'),mn);
+ const item=(i,tt,sub,ok,fn)=>{const b=h('button',ok?'ok':''),tx=h('span');tx.append(h('b',0,tt),h('small',0,sub));b.append(dcSvg(i),tx);b.onclick=fn;mn.append(b)};
+ if(beta('vocab')){const V=vS(),d=vDue().length,nn=Math.min(vNewLeft(),vNew(99).length),ok=V.dd===t&&!d;item(0,'単語',ok?'✓ 今日の分完了':d?'復習 '+d+'語'+(nn?'・新 '+nn:''):nn?'新しい単語 '+nn+'語':'にがて練習',ok,()=>vOpen())}
+ if(beta('listen')){const L=lsS(),ep=LEP[L.e-1],ok=L.dd===t;item(1,'リスニング',!ep?(L.e>12?'✓ シーズン1完走':'準備中'):ok?'✓ 今日の分完了':'第'+ep.id+'話・Step '+L.s,ok,()=>{if(ep)lsOpen(ok)})}
+ item(2,'作文','5問',false,wChoose);
  if(beta('note')){const ids=Object.keys(T).filter(k=>NOTE[k]),k=ids.filter(k=>tstate(k)[0]===1).sort((a,b)=>tstate(a)[1]-tstate(b)[1])[0];
-  tile('📘','30秒ノート',k?(SH[k]||T[k][0]).replace(/\n/g,'').slice(0,8):'ポイント',false,()=>k?noteOpen(k):(curTab='log',home(),scrollTo(0,0)))}
- out.push(g);
- // 続けている記録：4週間のマス
- const rc=h('div','card prec'),rs=S.rest||{},w0=addDays(wk(),-21),gr=h('div','pcal');
- ['月','火','水','木','金','土','日'].forEach(x=>gr.append(h('i','pwd',x)));
- for(let i=0;i<28;i++){const k=addDays(w0,i),r=S.d[k],dn=r&&r.done;gr.append(h('span','pc'+(dn?' on':rs[k]?' rest':'')+(k===today()?' t':'')+(k>today()?' f':'')+(i>=21?' cw':''),dn&&r.star?'★':''))}
- const days=Object.keys(S.d).filter(k=>k>=w0&&S.d[k].done).length,ft=h('div','pft');ft.append(h('span',0,'今月 '+mon().t.toLocaleString()+' pt'));
- const dnT=o.dn,rT=rs[today()];
- if(!dnT&&rT)ft.append(h('span','note','今日はお休み'));else if(!dnT&&restUsedThisWeek()<1){const rb=h('button','link','今日はお休み');rb.onclick=()=>{const ov=h('div','ov'),sh=h('div','sheet');
-  sh.append(h('h2',0,'今日はお休みにする？'),h('p',0,'お休みは、週に1回までです。連続日数は切れません。'));const k=h('button','main','お休みにする'),e=h('button','ghost','やめておく');e.style.cssText='width:100%;margin-top:8px';
-  k.onclick=()=>{S.rest=S.rest||{};S.rest[today()]=1;save();ev('rest');ov.remove();home()};e.onclick=()=>ov.remove();sh.append(k,e);ov.append(sh);document.body.append(ov)};ft.append(rb)}
- rc.append(h('p','pmt','がんばりの記録　4週間で '+days+' 日'),gr,ft);out.push(rc);return out}
+  item(3,'30秒ノート',k?(SH[k]||T[k][0]).replace(/\n/g,''):'単元のポイント',false,()=>k?noteOpen(k):(curTab='log',home(),scrollTo(0,0)))}
+ out.push(tg);return out}
 
 function tstate(k){const x=S.t[k]||{},hh=x.h||'';if(hh.length<3)return[0,0,0];const r=hh.slice(-8),o=r.split('o').length-1,a=(o+1)/(r.length+2);
  if(a<.75)return[1,a,0];if(x.ms)return[3,a,0];return[2,a,((x.n||0)>=5&&(x.dd||2)>=2)?0:1]}
@@ -2310,7 +2331,7 @@ function unitShelf(){const me=S.me||{},c=h('div','card shelf');let nb=0,nm=0;UM.
  const tiles=UM.map(u=>{const ms=MDB['unit_'+u[0]+'_master'],bt=MDB['unit_'+u[0]+'_batchiri'],gm=!!me[ms.id],gb=!!me[bt.id],m=gm?ms:bt;return wallTile(m,gm||gb?0:-1,()=>medalSheet(m,0,false,null),44)});
  UCL.forEach(m=>tiles.push(wallTile(m,me[m.id]?0:-1,()=>medalSheet(m,0,false,null),44)));
  c.append(wallBox(tiles,7,1));return c}
-const VER='20261215191702';
+const VER='20261215200446';
 {try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j&&j.v&&j.v!==VER&&sessionStorage.getItem('eg1v')!==j.v){sessionStorage.setItem('eg1v',j.v);location.replace(location.pathname+'?v='+j.v)}}).catch(()=>{})}catch(e){}}
 home();flush();hDay=today();
 {let lastChk=0;document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible'||!atHome||document.querySelector('.ov'))return;
