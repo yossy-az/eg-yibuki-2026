@@ -1,0 +1,75 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Tip-off アンケート</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{background:#f8f8f5;color:#14283a;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif}
+body{min-height:100dvh;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top) + 14px) 18px calc(env(safe-area-inset-bottom) + 18px)}
+.top{display:flex;align-items:center;gap:12px}
+.logo{font-weight:900;font-style:italic;font-size:20px}.logo i{color:#c8102e}
+.bar{flex:1;height:6px;background:#e7e3d8;border-radius:3px;overflow:hidden}.bar i{display:block;height:100%;background:#c9a24a;transition:width .3s}
+.back{border:0;background:none;font-size:14px;color:#596675;padding:6px 2px;min-width:44px;text-align:left}
+main{flex:1;display:flex;flex-direction:column;margin-top:22px}
+.k{font-size:12px;font-weight:800;letter-spacing:.2em;color:#795a24}
+h1{font-size:23px;line-height:1.4;font-weight:900;margin:6px 0 4px}
+.sub{font-size:13px;color:#596675;margin-bottom:16px}
+.ops{display:flex;flex-direction:column;gap:10px}
+.ops.g2{display:grid;grid-template-columns:1fr 1fr}
+.op{border:1.5px solid #dedbd0;background:#fff;border-radius:10px;padding:13px 14px;font-size:15.5px;line-height:1.4;font-weight:700;color:#14283a;text-align:left;display:flex;align-items:center;gap:10px;min-height:56px}
+.op .e{font-size:24px}
+.op.on{border-color:#061b2b;background:#061b2b;color:#fff}
+.op.on::after{content:"✓";margin-left:auto;font-weight:900}
+textarea{width:100%;min-height:130px;border:1.5px solid #dedbd0;border-radius:10px;padding:12px;font-size:16px;font-family:inherit;resize:none;background:#fff}
+input.oth{width:100%;margin-top:10px;border:1.5px solid #dedbd0;border-radius:10px;padding:12px;font-size:16px;font-family:inherit;display:none}
+.go{margin-top:auto;padding-top:16px}
+.main{width:100%;border:0;border-radius:6px;background:#061b2b;color:#fff;font-size:17px;font-weight:800;padding:16px}
+.main:disabled{opacity:.35}
+.skip{width:100%;border:0;background:none;color:#596675;font-size:14px;padding:12px;text-decoration:underline}
+.hero{background:#061b2b;color:#fff;border-radius:12px;padding:24px 20px}
+.hero h1{color:#fff}.hero p{color:#c9d3dc;font-size:14px;line-height:1.7;margin-top:6px}
+.hero .t{display:inline-block;background:#c9a24a;color:#061b2b;font-weight:900;font-size:12px;border-radius:99px;padding:3px 10px;margin-top:14px}
+.err{color:#b3261e;font-size:13px;margin-top:10px;text-align:center}
+</style></head><body>
+<div class="top"><button class="back" id="bk" style="visibility:hidden">‹ もどる</button><div class="bar"><i id="pr" style="width:0"></i></div><div class="logo">Tip-off<i>.</i></div></div>
+<main id="m"></main>
+<script>
+const SYNC={u:'https://script.google.com/macros/s/AKfycbz71KO8YyiHU-PNM9xgq-9F03hInR2mvk8r37MgJ6z5xq_LNRBlCSpWg3QPx-saCrbDwg/exec',k:'hVyixpYb-56H'};
+const DEV0=(()=>{try{return localStorage.getItem('eg1dev')==='1'}catch(e){return false}})();
+// t: one=1つえらぶ（自動で次へ）, many=いくつでも, text=自由記入
+const QS=[
+ {id:'feel',q:'Tip-off をひらくときの気もちは？',t:'one',o:[['😆','たのしみ'],['🙂','ふつう'],['😐','ちょっとめんどう'],['😩','しんどい']]},
+ {id:'op',q:'こんなこと、あった？',s:'操作編｜あったものをぜんぶタップ',t:'many',o:[['🤔','どこを押せばいいか分からなくて、手が止まった'],['👆','押したいところとちがうところを押しちゃった'],['⌨️','英語を打つとき、キーを押しまちがえた'],['🧩','並べかえで、まちがえたのを直したかったのに直せなかった'],['↩️','もどりたいのに、もどり方が分からなかった'],['✨','どれもない']]},
+ {id:'rd',q:'こんなこと、あった？',s:'読む編｜あったものをぜんぶタップ',t:'many',o:[['💨','まちがえたあとの説明を読まずに「次へ」を押した'],['📜','説明が長くて、とちゅうで読むのをやめた'],['😵','説明を読んでも、よく分からなかった'],['❓','問題で何を答えればいいか分からなかった'],['✨','どれもない']]},
+ {id:'lvl',q:'10問で「これ、まだ習ってない」と思う問題は？',t:'one',o:[['🙋','よく出る'],['🤏','ときどき出る'],['🙅','出ない']]},
+ {id:'len',q:'10問を終えたときの感じは？',t:'one',o:[['⚡','あっという間'],['👌','ちょうどいい'],['🐢','長かった']]},
+ {id:'unit',q:'いま英語の授業は、教科書のどのあたり？',s:'2年の教科書（Here We Go!）',t:'one',g2:1,o:[['','Unit 4'],['','Unit 5'],['','Unit 6'],['','Unit 7'],['','Unit 8'],['','わからない']]},
+ {id:'like',q:'いちばん好きなのは？',t:'one',o:[['🏅','メダル'],['💰','pt'],['📅','毎日つづいている印'],['🎯','問題をとくこと'],['📘','30秒ノート'],['✏️','作文']]},
+ {id:'stop',q:'「今日はやりたくないな」と思うのは、どんなとき？',s:'あてはまるものをぜんぶタップ',t:'many',o:[['😪','つかれているとき'],['🤯','問題がむずかしそうなとき'],['⏰','時間がないとき'],['😞','前の日にまちがいが多かったとき'],['✨','とくにない']]}
+];
+const A={},m=document.getElementById('m'),pr=document.getElementById('pr'),bk=document.getElementById('bk');let i=-1;
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+function draw(){m.innerHTML='';pr.style.width=Math.max(0,i)/QS.length*100+'%';bk.style.visibility=i>0&&i<QS.length?'visible':'hidden';scrollTo(0,0);
+ if(i<0){const h=el('div','hero');h.append(el('h1',0,'Tip-off インタビュー'));const p=el('p');p.innerHTML='パパが作った Tip-off、使ってみてどう？<br>正直に答えてくれるのがいちばん助かる！<br>ぜんぶタップで答えられます。';h.append(p,el('span','t','全'+QS.length+'問・約2分'));m.append(h);
+  const g=el('div','go'),b=el('button','main','はじめる');b.onclick=()=>{i=0;draw()};g.append(b);m.append(g);return}
+ if(i>=QS.length)return fin();
+ const Q=QS[i];const left=QS.length-i-1;m.append(el('div','k','Q'+(i+1)+' / '+QS.length+'　'+(left?'あと '+left+' 問':'これで最後！')),el('h1',0,Q.q));if(Q.s)m.append(el('p','sub',Q.s));else m.append(el('div','sub'));
+ const go=el('div','go'),nx=el('button','main',i===QS.length-1?'送信する':'つぎへ');
+ if(Q.t==='text'){const ta=el('textarea');ta.placeholder='ここに書いてね';ta.value=A[Q.id]||'';ta.oninput=()=>{A[Q.id]=ta.value};m.append(ta);nx.onclick=()=>{i++;draw()};go.append(nx);m.append(go);return}
+ const ops=el('div','ops'+(Q.g2?' g2':'')),cur=A[Q.id]||(Q.t==='many'?[]:null),oth=el('input','oth');oth.placeholder='くわしく書いてね（なくてもOK）';oth.value=A[Q.id+'_x']||'';oth.oninput=()=>{A[Q.id+'_x']=oth.value};
+ const showOth=()=>{const v=A[Q.id];oth.style.display=Q.oth&&(v==='その他'||(Array.isArray(v)&&v.includes('その他')))?'block':'none'};
+ Q.o.forEach(([e,t])=>{const b=el('button','op');if(e)b.append(el('span','e',e));b.append(el('span',0,t));
+  if(Q.t==='many'?cur.includes(t):cur===t)b.classList.add('on');
+  b.onclick=()=>{if(Q.t==='one'){A[Q.id]=t;[...ops.children].forEach(c=>c.classList.toggle('on',c===b));showOth();upd();if(t!=='その他')setTimeout(()=>{i++;draw()},220)}
+   else{let v=A[Q.id]||[];if(t==='とくにない'||t==='どれもない')v=v.includes(t)?[]:[t];else{v=v.filter(x=>x!=='とくにない'&&x!=='どれもない');v=v.includes(t)?v.filter(x=>x!==t):v.concat(t)}A[Q.id]=v;[...ops.children].forEach(c=>c.classList.toggle('on',v.includes(c.lastChild.textContent)));showOth();upd()}};ops.append(b)});
+ m.append(ops,oth);showOth();
+ const upd=()=>{const v=A[Q.id];nx.disabled=!(Q.t==='many'?v&&v.length:v)};upd();nx.onclick=()=>{i++;draw()};
+ const sk=el('button','skip','この質問はとばす');sk.onclick=()=>{i++;draw()};go.append(nx,sk);m.append(go)}
+function fin(){pr.style.width='100%';const h=el('div','hero');h.append(el('h1',0,'送信中…'));m.append(h);const er=el('p','err');m.append(er);
+ const n=new Date(),pad=x=>String(x).padStart(2,'0'),d=+(n.getFullYear()+pad(n.getMonth()+1)+pad(n.getDate()));
+ const body={k:SYNC.k,ev:[{d,hm:n.getHours()*100+n.getMinutes(),y:'survey',r:JSON.stringify(Object.assign({v:2,dev:DEV0?1:0},A))}]};
+ const done=()=>{m.innerHTML='';const x=el('div','hero');x.append(el('h1',0,'ありがとう！🏀'));const p=el('p');p.innerHTML='答えはちゃんと届いたよ。<br>この声で、Tip-off をもっと使いやすくするね。<br>この画面は閉じてOK！';x.append(p);m.append(x);bk.style.visibility='hidden'};
+ fetch(SYNC.u,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(body)}).then(done).catch(()=>{h.querySelector('h1').textContent='送信できませんでした';er.textContent='インターネットにつながっているか確認して、もう一度押してね。';const b=el('button','main','もう一度送る');b.style.marginTop='12px';b.onclick=()=>{m.innerHTML='';fin()};m.append(b)})}
+bk.onclick=()=>{if(i>0){i--;draw()}};
+draw();
+</script></body></html>
