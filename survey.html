@@ -41,7 +41,7 @@ const SYNC={u:'https://script.google.com/macros/s/AKfycbz71KO8YyiHU-PNM9xgq-9F03
 const DEV0=(()=>{try{return localStorage.getItem('eg1dev')==='1'}catch(e){return false}})();
 // t: one=1つえらぶ（自動で次へ）, many=いくつでも, text=自由記入
 const QS=[
- {id:'feel',q:'Tip-off をひらくときの気もちは？',t:'one',o:[['😆','たのしみ'],['🙂','ふつう'],['😐','ちょっとめんどう'],['😩','しんどい']]},
+ {id:'feel',q:'Tip-off をひらくときの気もちは？',t:'one',o:[['😩','しんどい'],['😐','ちょっとめんどう'],['🙂','ふつう'],['😆','たのしみ']]},
  {id:'op1',pre:'こんなこと、あった？｜操作編 1/5',q:'どこを押せばいいか分からなくて、手が止まった',t:'one',fq:1,o:[['','よくある'],['','たまにある'],['','ない']]},
  {id:'op2',pre:'こんなこと、あった？｜操作編 2/5',q:'押したいところとちがうところを押しちゃった',t:'one',fq:1,o:[['','よくある'],['','たまにある'],['','ない']]},
  {id:'op3',pre:'こんなこと、あった？｜操作編 3/5',q:'英語を打つとき、キーを押しまちがえた',t:'one',fq:1,o:[['','よくある'],['','たまにある'],['','ない']]},
@@ -53,14 +53,14 @@ const QS=[
  {id:'rd4',pre:'こんなこと、あった？｜読む編 4/4',q:'問題で、何を答えればいいか分からなかった',t:'one',fq:1,o:[['','よくある'],['','たまにある'],['','ない']]},
  {id:'lvl',q:'10問で「これ、まだ習ってない」と思う問題は？',t:'one',o:[['🙋','よく出る'],['🤏','ときどき出る'],['🙅','出ない']]},
  {id:'len',q:'10問を終えたときの感じは？',t:'one',o:[['⚡','あっという間'],['👌','ちょうどいい'],['🐢','長かった']]},
- {id:'unit',q:'いま英語の授業は、教科書のどのあたり？',s:'2年の教科書（Here We Go!）',t:'one',g2:1,o:[['','Unit 4'],['','Unit 5'],['','Unit 6'],['','Unit 7'],['','Unit 8'],['','わからない']]},
- {id:'like',q:'いちばん好きなのは？',t:'one',o:[['🏅','メダル'],['💰','pt'],['📅','毎日つづいている印'],['🎯','問題をとくこと'],['📘','30秒ノート'],['✏️','作文']]},
- {id:'stop',q:'「今日はやりたくないな」と思うのは、どんなとき？',s:'あてはまるものをぜんぶタップ',t:'many',o:[['😪','つかれているとき'],['🤯','問題がむずかしそうなとき'],['⏰','時間がないとき'],['😞','前の日にまちがいが多かったとき'],['✨','とくにない']]}
+ {id:'unit',q:'いま英語の授業は、教科書「Here We Go 2」のどのUNITまで進んでいる？',t:'one',g2:1,o:[['','Unit 4'],['','Unit 5'],['','Unit 6'],['','Unit 7'],['','Unit 8'],['','わからない']]},
+ {id:'style',q:'好きな問題の形は？',t:'one',o:[['👆','えらぶ（3つの中からタップ）'],['🧩','ならべる（単語をならべかえる）'],['⌨️','うつ（英語を自分で打つ）'],['🤝','どれも同じくらい']]},
+ {id:'when',q:'Tip-off をやるのは、いつが多い？',t:'one',o:[['🏫','学校から帰ってすぐ'],['🍚','夕ごはんの前'],['🍽️','夕ごはんのあと'],['🛁','おふろのあと'],['🛏️','ねる前'],['🔀','日によってバラバラ']]}
 ];
 const A={},m=document.getElementById('m'),pr=document.getElementById('pr'),bk=document.getElementById('bk');let i=-1;
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 function draw(){m.innerHTML='';pr.style.width=Math.max(0,i)/QS.length*100+'%';bk.style.visibility=i>0&&i<QS.length?'visible':'hidden';scrollTo(0,0);
- if(i<0){const h=el('div','hero');h.append(el('h1',0,'Tip-off インタビュー'));const p=el('p');p.innerHTML='パパが作った Tip-off、使ってみてどう？<br>正直に答えてくれるのがいちばん助かる！<br>ぜんぶタップで答えられます。';h.append(p,el('span','t','全'+QS.length+'問・約2分'));m.append(h);
+ if(i<0){const h=el('div','hero');h.append(el('h1',0,'Tip-off インタビュー'));const p=el('p');p.innerHTML='Tip-off、使ってみてどう？<br>勉強しやすいように改良するので、タップで答えて。';h.append(p,el('span','t','全'+QS.length+'問・約2分'));m.append(h);
   const g=el('div','go'),b=el('button','main','はじめる');b.onclick=()=>{i=0;draw()};g.append(b);m.append(g);return}
  if(i>=QS.length)return fin();
  const Q=QS[i];const left=QS.length-i-1;m.append(el('div','k','Q'+(i+1)+' / '+QS.length+'　'+(left?'あと '+left+' 問':'これで最後！')),el('h1',0,Q.q));if(Q.pre)m.querySelector('h1').before(el('p','pre',Q.pre));if(Q.s)m.append(el('p','sub',Q.s));else m.append(el('div','sub'));
@@ -78,7 +78,7 @@ function draw(){m.innerHTML='';pr.style.width=Math.max(0,i)/QS.length*100+'%';bk
 function fin(){pr.style.width='100%';const h=el('div','hero');h.append(el('h1',0,'送信中…'));m.append(h);const er=el('p','err');m.append(er);
  const n=new Date(),pad=x=>String(x).padStart(2,'0'),d=+(n.getFullYear()+pad(n.getMonth()+1)+pad(n.getDate()));
  const body={k:SYNC.k,ev:[{d,hm:n.getHours()*100+n.getMinutes(),y:'survey',r:JSON.stringify(Object.assign({v:2,dev:DEV0?1:0},A))}]};
- const done=()=>{m.innerHTML='';const x=el('div','hero');x.append(el('h1',0,'ありがとう！🏀'));const p=el('p');p.innerHTML='答えはちゃんと届いたよ。<br>この声で、Tip-off をもっと使いやすくするね。<br>この画面は閉じてOK！';x.append(p);m.append(x);bk.style.visibility='hidden'};
+ const done=()=>{m.innerHTML='';const x=el('div','hero');x.append(el('h1',0,'ありがとう！🏀'));const p=el('p');p.innerHTML='このインタビューの結果を、Tip-off を使いやすくするのに活用するね。<br>この画面は閉じてOK！';x.append(p);m.append(x);bk.style.visibility='hidden'};
  fetch(SYNC.u,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(body)}).then(done).catch(()=>{h.querySelector('h1').textContent='送信できませんでした';er.textContent='インターネットにつながっているか確認して、もう一度押してね。';const b=el('button','main','もう一度送る');b.style.marginTop='12px';b.onclick=()=>{m.innerHTML='';fin()};m.append(b)})}
 bk.onclick=()=>{if(i>0){i--;draw()}};
 draw();
