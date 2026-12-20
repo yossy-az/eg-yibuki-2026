@@ -1171,7 +1171,7 @@ const BETA={note:'30秒ノート',listen:'リスニング',vocab:'単語',portal
 if(beta('portal'))document.documentElement.classList.add('th2');
 const NOSYNC=()=>{try{return localStorage.getItem('eg1nosync')==='1'}catch(e){return false}};
 function ev(y,x){if(NOSYNC())return;S.q=S.q||[];const n=new Date();x=x||{};
- S.q.push({d:+dk(n).replace(/-/g,''),hm:n.getHours()*100+n.getMinutes(),y:y,n:x.n||0,ok:x.ok||0,dk:x.dk||0,ng:x.ng||0,s:x.s||0,a:x.a||0});
+ S.q.push({d:+dk(n).replace(/-/g,''),hm:n.getHours()*100+n.getMinutes(),y:y,n:x.n||0,ok:x.ok||0,dk:x.dk||0,ng:x.ng||0,s:x.s||0,a:x.a||0,r:x.r||''});
  if(S.q.length>200)S.q=S.q.slice(-200);save();flush()}
 function flush(){if(NOSYNC())return;if(!SYNC.u||!S.q||!S.q.length||!navigator.onLine)return;
  const q=S.q.slice(),sn=JSON.parse(JSON.stringify(S));delete sn.q;
@@ -2118,7 +2118,7 @@ function tstate(k){const x=S.t[k]||{},hh=x.h||'';if(hh.length<3)return[0,0,0];co
 const tlbl=k=>{const t=tstate(k);return t[0]===2&&t[2]?'学習中':['これから','伸びしろ','バッチリ','マスター'][t[0]]};
 const tcl=k=>{const t=tstate(k);return 's'+t[0]+(t[0]===2&&t[2]?' sp':'')};
 const isWE=()=>{const d=new Date().getDay();return d===0||d===6};
-function sessEv(y){y=(sess.tr?'t':sess.ext?'x':'')+y;const c=k=>sess.res.filter(x=>x===k).length;ev(y,{n:sess.res.length,ok:c('ok'),dk:c('dk'),ng:c('ng'),s:Math.round((Date.now()-sess.t0)/1000),a:sess.i+1})}
+function sessEv(y){y=(sess.tr?'t':sess.ext?'x':'')+y;const c=k=>sess.res.filter(x=>x===k).length;ev(y,{n:sess.res.length,ok:c('ok'),dk:c('dk'),ng:c('ng'),s:Math.round((Date.now()-sess.t0)/1000),a:sess.i+1,r:sess.dt&&sess.dt.length?JSON.stringify(sess.dt):''})}
 function pq(t){const p=h('p','q');t.split(/(\( ___ \)|___)/).forEach(x=>{if(x==='( ___ )'||x==='___'){const b=h('span','bl','\u00a0');b.setAttribute('aria-label','空欄');p.append(b)}else if(x)p.append(document.createTextNode(x))});return p}
 function reviewSheet(list,title){
  const ov=h('div','ov'),sh=h('div','sheet');sh.style.cssText='max-height:82vh;overflow:auto';document.body.append(ov);ov.append(sh);
@@ -2131,6 +2131,7 @@ function reviewSheet(list,title){
 function show(){
  setTabbar(false);app.className='';app.innerHTML='';done=false;hn=0;
  if(sess.i>=sess.qs.length)return result();
+ if(sess.qi!==sess.i){sess.qi=sess.i;sess.qt=Date.now()}
  const q=sess.qs[sess.i],ty=T[q[0]];
  const d=h('div','dots');sess.qs.forEach((_,k)=>d.append(h('i',k<sess.res.length?sess.res[k]:k===sess.i?'cur':'')));
  const top=h('div','top'),xb=h('button','x','×');xb.setAttribute('aria-label','ここでやめる');
@@ -2197,6 +2198,7 @@ function show(){
 }
 function fin(kind,mine){
  done=true;sess.hu=(sess.hu||0)+(hn||0);const q=sess.qs[sess.i],ty=T[q[0]];(sess.log=sess.log||[]).push({q:q,kind:kind,mine:mine||''});
+ {const cut=(x,n)=>String(x||'').replace(/\s+/g,' ').slice(0,n),r=[Q.indexOf(q),kind==='ok'?'o':kind==='dk'?'d':'x',Math.round((Date.now()-(sess.qt||Date.now()))/1000),q[0],hn||0];if(kind!=='ok')r.push(cut(mine,60),cut(q[2],90),cut(q[3],60));(sess.dt=sess.dt||[]).push(r)}
  const t=S.t[q[0]]=S.t[q[0]]||{rev:0,s:0,l:''};
  const dr=day();dr[kind]=(dr[kind]||0)+1;{S.sq=S.sq||{};const id=Q.indexOf(q);S.sq[id]=(S.sq[id]||0)+1}t.n=(t.n||0)+1;if(kind==='ok')t.c=(t.c||0)+1;t.h=((t.h||'')+(kind==='ok'?'o':'x')).slice(-8);
  {const c=mcx(),id=Q.indexOf(q);S.ms=S.ms||{};
@@ -2420,7 +2422,7 @@ function unitShelf(){const me=S.me||{},c=h('div','card shelf');let nb=0,nm=0;UM.
  const tiles=UM.map(u=>{const ms=MDB['unit_'+u[0]+'_master'],bt=MDB['unit_'+u[0]+'_batchiri'],gm=!!me[ms.id],gb=!!me[bt.id],m=gm?ms:bt;return wallTile(m,gm||gb?0:-1,()=>medalSheet(m,0,false,null),44)});
  UCL.forEach(m=>tiles.push(wallTile(m,me[m.id]?0:-1,()=>medalSheet(m,0,false,null),44)));
  c.append(wallBox(tiles,7,1));return c}
-const VER='20261217165020';
+const VER='20261220215941';
 {try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j&&j.v&&j.v!==VER&&sessionStorage.getItem('eg1v')!==j.v){sessionStorage.setItem('eg1v',j.v);location.replace(location.pathname+'?v='+j.v)}}).catch(()=>{})}catch(e){}}
 home();flush();hDay=today();
 {let lastChk=0;document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible'||!atHome||document.querySelector('.ov'))return;
