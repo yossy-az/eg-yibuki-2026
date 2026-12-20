@@ -30,6 +30,9 @@ input.oth{width:100%;margin-top:10px;border:1.5px solid #dedbd0;border-radius:10
 .hero h1{color:#fff}.hero p{color:#c9d3dc;font-size:14px;line-height:1.7;margin-top:6px}
 .hero .t{display:inline-block;background:#c9a24a;color:#061b2b;font-weight:900;font-size:12px;border-radius:99px;padding:3px 10px;margin-top:14px}
 .err{color:#b3261e;font-size:13px;margin-top:10px;text-align:center}
+.pre{align-self:flex-start;display:inline-block;margin-top:8px;font-size:12.5px;font-weight:700;color:#061b2b;background:#eeece4;border-radius:99px;padding:4px 10px}
+.ops.fq .op{justify-content:center;font-size:17px;min-height:60px}
+.ops.fq .op.on::after{margin-left:8px}
 </style></head><body>
 <div class="top"><button class="back" id="bk" style="visibility:hidden">‹ もどる</button><div class="bar"><i id="pr" style="width:0"></i></div><div class="logo">Tip-off<i>.</i></div></div>
 <main id="m"></main>
@@ -39,8 +42,15 @@ const DEV0=(()=>{try{return localStorage.getItem('eg1dev')==='1'}catch(e){return
 // t: one=1つえらぶ（自動で次へ）, many=いくつでも, text=自由記入
 const QS=[
  {id:'feel',q:'Tip-off をひらくときの気もちは？',t:'one',o:[['😆','たのしみ'],['🙂','ふつう'],['😐','ちょっとめんどう'],['😩','しんどい']]},
- {id:'op',q:'こんなこと、あった？',s:'操作編｜あったものをぜんぶタップ',t:'many',o:[['🤔','どこを押せばいいか分からなくて、手が止まった'],['👆','押したいところとちがうところを押しちゃった'],['⌨️','英語を打つとき、キーを押しまちがえた'],['🧩','並べかえで、まちがえたのを直したかったのに直せなかった'],['↩️','もどりたいのに、もどり方が分からなかった'],['✨','どれもない']]},
- {id:'rd',q:'こんなこと、あった？',s:'読む編｜あったものをぜんぶタップ',t:'many',o:[['💨','まちがえたあとの説明を読まずに「次へ」を押した'],['📜','説明が長くて、とちゅうで読むのをやめた'],['😵','説明を読んでも、よく分からなかった'],['❓','問題で何を答えればいいか分からなかった'],['✨','どれもない']]},
+ {id:'op1',pre:'こんなこと、あった？｜操作編 1/5',q:'どこを押せばいいか分からなくて、手が止まった',t:'one',fq:1,o:[['','よくある'],['','たまにある'],['','ない']]},
+ {id:'op2',pre:'こんなこと、あった？｜操作編 2/5',q:'押したいところとちがうところを押しちゃった',t:'one',fq:1,o:[['','よくある'],['','たまにある'],['','ない']]},
+ {id:'op3',pre:'こんなこと、あった？｜操作編 3/5',q:'英語を打つとき、キーを押しまちがえた',t:'one',fq:1,o:[['','よくある'],['','たまにある'],['','ない']]},
+ {id:'op4',pre:'こんなこと、あった？｜操作編 4/5',q:'並べかえで、まちがえたのを直したかったのに直せなかった',t:'one',fq:1,o:[['','よくある'],['','たまにある'],['','ない']]},
+ {id:'op5',pre:'こんなこと、あった？｜操作編 5/5',q:'もどりたいのに、もどり方が分からなかった',t:'one',fq:1,o:[['','よくある'],['','たまにある'],['','ない']]},
+ {id:'rd1',pre:'こんなこと、あった？｜読む編 1/4',q:'まちがえたあとの説明を読まずに「次へ」を押した',t:'one',fq:1,o:[['','よくある'],['','たまにある'],['','ない']]},
+ {id:'rd2',pre:'こんなこと、あった？｜読む編 2/4',q:'説明が長くて、とちゅうで読むのをやめた',t:'one',fq:1,o:[['','よくある'],['','たまにある'],['','ない']]},
+ {id:'rd3',pre:'こんなこと、あった？｜読む編 3/4',q:'説明を読んでも、よく分からなかった',t:'one',fq:1,o:[['','よくある'],['','たまにある'],['','ない']]},
+ {id:'rd4',pre:'こんなこと、あった？｜読む編 4/4',q:'問題で、何を答えればいいか分からなかった',t:'one',fq:1,o:[['','よくある'],['','たまにある'],['','ない']]},
  {id:'lvl',q:'10問で「これ、まだ習ってない」と思う問題は？',t:'one',o:[['🙋','よく出る'],['🤏','ときどき出る'],['🙅','出ない']]},
  {id:'len',q:'10問を終えたときの感じは？',t:'one',o:[['⚡','あっという間'],['👌','ちょうどいい'],['🐢','長かった']]},
  {id:'unit',q:'いま英語の授業は、教科書のどのあたり？',s:'2年の教科書（Here We Go!）',t:'one',g2:1,o:[['','Unit 4'],['','Unit 5'],['','Unit 6'],['','Unit 7'],['','Unit 8'],['','わからない']]},
@@ -53,10 +63,10 @@ function draw(){m.innerHTML='';pr.style.width=Math.max(0,i)/QS.length*100+'%';bk
  if(i<0){const h=el('div','hero');h.append(el('h1',0,'Tip-off インタビュー'));const p=el('p');p.innerHTML='パパが作った Tip-off、使ってみてどう？<br>正直に答えてくれるのがいちばん助かる！<br>ぜんぶタップで答えられます。';h.append(p,el('span','t','全'+QS.length+'問・約2分'));m.append(h);
   const g=el('div','go'),b=el('button','main','はじめる');b.onclick=()=>{i=0;draw()};g.append(b);m.append(g);return}
  if(i>=QS.length)return fin();
- const Q=QS[i];const left=QS.length-i-1;m.append(el('div','k','Q'+(i+1)+' / '+QS.length+'　'+(left?'あと '+left+' 問':'これで最後！')),el('h1',0,Q.q));if(Q.s)m.append(el('p','sub',Q.s));else m.append(el('div','sub'));
+ const Q=QS[i];const left=QS.length-i-1;m.append(el('div','k','Q'+(i+1)+' / '+QS.length+'　'+(left?'あと '+left+' 問':'これで最後！')),el('h1',0,Q.q));if(Q.pre)m.querySelector('h1').before(el('p','pre',Q.pre));if(Q.s)m.append(el('p','sub',Q.s));else m.append(el('div','sub'));
  const go=el('div','go'),nx=el('button','main',i===QS.length-1?'送信する':'つぎへ');
  if(Q.t==='text'){const ta=el('textarea');ta.placeholder='ここに書いてね';ta.value=A[Q.id]||'';ta.oninput=()=>{A[Q.id]=ta.value};m.append(ta);nx.onclick=()=>{i++;draw()};go.append(nx);m.append(go);return}
- const ops=el('div','ops'+(Q.g2?' g2':'')),cur=A[Q.id]||(Q.t==='many'?[]:null),oth=el('input','oth');oth.placeholder='くわしく書いてね（なくてもOK）';oth.value=A[Q.id+'_x']||'';oth.oninput=()=>{A[Q.id+'_x']=oth.value};
+ const ops=el('div','ops'+(Q.g2?' g2':'')+(Q.fq?' fq':'')),cur=A[Q.id]||(Q.t==='many'?[]:null),oth=el('input','oth');oth.placeholder='くわしく書いてね（なくてもOK）';oth.value=A[Q.id+'_x']||'';oth.oninput=()=>{A[Q.id+'_x']=oth.value};
  const showOth=()=>{const v=A[Q.id];oth.style.display=Q.oth&&(v==='その他'||(Array.isArray(v)&&v.includes('その他')))?'block':'none'};
  Q.o.forEach(([e,t])=>{const b=el('button','op');if(e)b.append(el('span','e',e));b.append(el('span',0,t));
   if(Q.t==='many'?cur.includes(t):cur===t)b.classList.add('on');
