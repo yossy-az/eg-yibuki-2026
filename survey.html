@@ -33,6 +33,7 @@ input.oth{width:100%;margin-top:10px;border:1.5px solid #dedbd0;border-radius:10
 .pre{align-self:flex-start;display:inline-block;margin-top:8px;font-size:12.5px;font-weight:700;color:#061b2b;background:#eeece4;border-radius:99px;padding:4px 10px}
 .ops.fq .op{justify-content:center;font-size:17px;min-height:60px}
 .ops.fq .op.on::after{margin-left:8px}
+.md{display:flex;align-items:center;gap:14px;margin:16px 0 4px;background:rgba(255,255,255,.06);border:1px dashed rgba(255,255,255,.25);border-radius:10px;padding:12px 14px}.md p{font-size:13px;color:#c9d3dc;line-height:1.6;margin:0}.md b{color:#e3c47a;font-size:15px}
 </style></head><body>
 <div class="top"><button class="back" id="bk" style="visibility:hidden">‹ もどる</button><div class="bar"><i id="pr" style="width:0"></i></div><div class="logo">Tip-off<i>.</i></div></div>
 <main id="m"></main>
@@ -51,6 +52,8 @@ const QS=[
  {id:'rd2',pre:'こんなこと、あった？｜読む編 2/4',q:'説明が長くて、とちゅうで読むのをやめた',t:'one',fq:1,o:[['','よくある'],['','たまにある'],['','ない']]},
  {id:'rd3',pre:'こんなこと、あった？｜読む編 3/4',q:'説明を読んでも、よく分からなかった',t:'one',fq:1,o:[['','よくある'],['','たまにある'],['','ない']]},
  {id:'rd4',pre:'こんなこと、あった？｜読む編 4/4',q:'問題で、何を答えればいいか分からなかった',t:'one',fq:1,o:[['','よくある'],['','たまにある'],['','ない']]},
+ {id:'dkb',q:'「わからない（答えを見る）」ボタン、押しにくい？',t:'one',fq:1,o:[['','押しにくい'],['','ふつう'],['','押したことない']]},
+ {id:'guess',q:'答えに自信がないとき、勘で押すことはある？',t:'one',fq:1,o:[['','よくある'],['','たまにある'],['','ない']]},
  {id:'lvl',q:'10問で「これ、まだ習ってない」と思う問題は？',t:'one',o:[['🙋','よく出る'],['🤏','ときどき出る'],['🙅','出ない']]},
  {id:'len',q:'10問を終えたときの感じは？',t:'one',o:[['⚡','あっという間'],['👌','ちょうどいい'],['🐢','長かった']]},
  {id:'unit',q:'いま英語の授業は、教科書「Here We Go 2」のどのUNITまで進んでいる？',t:'one',g2:1,o:[['','Unit 4'],['','Unit 5'],['','Unit 6'],['','Unit 7'],['','Unit 8'],['','わからない']]},
@@ -78,7 +81,7 @@ function draw(){m.innerHTML='';pr.style.width=Math.max(0,i)/QS.length*100+'%';bk
 function fin(){pr.style.width='100%';const h=el('div','hero');h.append(el('h1',0,'送信中…'));m.append(h);const er=el('p','err');m.append(er);
  const n=new Date(),pad=x=>String(x).padStart(2,'0'),d=+(n.getFullYear()+pad(n.getMonth()+1)+pad(n.getDate()));
  const body={k:SYNC.k,ev:[{d,hm:n.getHours()*100+n.getMinutes(),y:'survey',r:JSON.stringify(Object.assign({v:2,dev:DEV0?1:0},A))}]};
- const done=()=>{m.innerHTML='';const x=el('div','hero');x.append(el('h1',0,'ありがとう！🏀'));const p=el('p');p.innerHTML='このインタビューの結果を、Tip-off を使いやすくするのに活用するね。<br>この画面は閉じてOK！';x.append(p);m.append(x);bk.style.visibility='hidden'};
+ const done=()=>{m.innerHTML='';const x=el('div','hero');x.append(el('h1',0,'ありがとう！🏀'));const md=el('div','md');md.innerHTML='<svg viewBox="0 0 100 116" width="92" height="107" aria-hidden="true"><path d="M50 3 94 28v60L50 113 6 88V28z" fill="#3a4b5a" stroke="#6b7a87" stroke-width="3"/><path d="M50 15 84 34v48L50 101 16 82V34z" fill="none" stroke="#56677a" stroke-width="2"/><text x="50" y="72" text-anchor="middle" font-size="44" font-weight="800" fill="#8796a3">？</text></svg><p>インタビュー記念メダル<br><b>後日、アプリに<br>とどくよ！</b></p>';const p=el('p');p.innerHTML='このインタビューの結果を、Tip-off を使いやすくするのに活用するね。<br>この画面は閉じてOK！';x.append(md,p);m.append(x);bk.style.visibility='hidden'};
  fetch(SYNC.u,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(body)}).then(done).catch(()=>{h.querySelector('h1').textContent='送信できませんでした';er.textContent='インターネットにつながっているか確認して、もう一度押してね。';const b=el('button','main','もう一度送る');b.style.marginTop='12px';b.onclick=()=>{m.innerHTML='';fin()};m.append(b)})}
 bk.onclick=()=>{if(i>0){i--;draw()}};
 draw();
