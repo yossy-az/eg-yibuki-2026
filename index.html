@@ -297,6 +297,7 @@ html.th2 .lctl{justify-content:center;position:relative;min-height:84px}html.th2
 html.th2 .lctl .sp{position:absolute;left:0;top:50%;transform:translateY(-50%)}html.th2 .lctl .dt{position:absolute;right:0;top:50%;transform:translateY(-50%)}
 .vq{border:1px solid var(--line);background:var(--card);border-radius:50%;width:22px;height:22px;font-size:12px;font-weight:700;color:var(--sub);padding:0;min-height:0;vertical-align:1px}
 .dcpt{text-align:right;line-height:1.1}.dcpt b{font-size:20px;font-weight:800;color:#14283a;font-variant-numeric:tabular-nums}.dcpt span{font-size:12px;font-weight:700;color:#795a24}.dcpt small{display:block;font-size:10.5px;color:#596675;letter-spacing:.06em;margin-top:2px}
+.dcmenu:has(>button:only-child){grid-template-columns:1fr}
 </style>
 </head>
 <body>
@@ -1167,7 +1168,7 @@ const NM=()=>{const n=S.nm||{};return{A:n.a||'Aya',B:'Mika'}};
 const SYNC={u:'https://script.google.com/macros/s/AKfycbz71KO8YyiHU-PNM9xgq-9F03hInR2mvk8r37MgJ6z5xq_LNRBlCSpWg3QPx-saCrbDwg/exec',k:'hVyixpYb-56H'};
 const DEV=(()=>{try{if(/[?&]dev=1/.test(location.search))localStorage.setItem('eg1dev','1');return localStorage.getItem('eg1dev')==='1'}catch(e){return /[?&]dev=1/.test(location.search)}})();
 // 先行テスト：新機能は BETA に名前を書き、beta('名前') が true のときだけ動かす。保護者端末(DEV)では先に動く。娘さんに出すときは REL に名前を足す。
-const BETA={note:'30秒ノート',listen:'リスニング',vocab:'単語',portal:'新しいホーム'},REL=['note'];const beta=k=>DEV||REL.includes(k);
+const BETA={note:'30秒ノート',listen:'リスニング',vocab:'単語',portal:'新しいホーム'},REL=['note','portal'];const beta=k=>DEV||REL.includes(k);
 if(beta('portal'))document.documentElement.classList.add('th2');
 const NOSYNC=()=>{try{return localStorage.getItem('eg1nosync')==='1'}catch(e){return false}};
 function ev(y,x){if(NOSYNC())return;S.q=S.q||[];const n=new Date();x=x||{};
@@ -1519,9 +1520,13 @@ function wResult(){
   if(l.kind!=='ok'&&l.mine)p.append(h('p','note','あなた：'+l.mine));if(l.fx)p.append(h('p','note',(l.fk==='ok'?'直してできた：':'直した答え：')+l.fx));p.append(h('p','note','模範：'+wmod(q)));lc.append(p)});
  app.append(lc);
  const again=h('button','main','もう3問、挑戦する');again.onclick=()=>wStart(ws.lv);const hm=h('button','ghost','ホームへ');hm.style.cssText='width:100%;margin-top:8px';hm.onclick=()=>{DCJ='w';curTab='home';home();scrollTo(0,0)};app.append(again,hm);if(nm.length)setTimeout(()=>medalPop(popList(nm)),400)}
+// 授業の進み具合（中2の教科書 Unit）。これより先の単元だけでできた文法は、ふだんの10問・延長戦・振り返りに出さない（特訓では出せる）。
+const CUR_U=7;
+function futU(k){const u=unitsOf(k);return u.length>0&&u.every(x=>{const [g,n]=x.split('-').map(Number);return g===2&&n>CUR_U})}
 function unitsOf(k){let g='';const o=[];T[k][1].split('・').forEach(x=>{const m=x.match(/^(中[12]) U(\d+)$/);if(m){g=m[1];o.push(g.slice(1)+'-'+m[2])}else{const n=x.match(/^U(\d+)$/);if(n)o.push(g.slice(1)+'-'+n[1])}});if(!o.length){const m=T[k][1].match(/^中([12])$/);if(m)o.push(m[1]+'-0')}return o}
 function applySU(){const su=S.su||[];S.sel=su.length?Object.keys(T).filter(k=>unitsOf(k).some(u=>su.includes(u)||(/-0$/.test(u)&&su.some(x=>x[0]===u[0])))):Object.keys(T);if(!S.sel.length)S.sel=Object.keys(T)}
 function home(){
+ if(S.seen&&typeof MDB!=='undefined')grantPA();
  atHome=1;app.innerHTML='';const P={home:[],log:[],med:[],set:[]};setTabbar(true);app.className='tabs';
  const m=mon(),wd=Object.keys(S.d).filter(k=>k>=wk()&&S.d[k].done).length;
 
@@ -1702,7 +1707,7 @@ function choose(direct){
  direct?pickTheme():menu()}
 const mix=a=>{a=shuf(a);const g={};a.forEach(x=>(g[x[1]]=g[x[1]]||[]).push(x));const o=[];while(o.length<a.length){const ks=Object.keys(g).filter(k=>g[k].length&&!(o.length>1&&o[o.length-1][1]===k&&o[o.length-2][1]===k)).sort((x,y)=>g[y].length-g[x].length||Math.random()-.5);const k=ks[0]||Object.keys(g).find(k=>g[k].length);o.push(g[k].pop())}return o};
 function start(ext,theme,ref){
- atHome=0;curTab='home';const N=10,pool=Q.filter(x=>S.auto||S.sel.includes(x[0])),sq=S.sq||{};
+ atHome=0;curTab='home';const N=10,pool=Q.filter(x=>(S.auto||S.sel.includes(x[0]))&&(theme||!futU(x[0]))),QQ=theme?Q:Q.filter(x=>!futU(x[0])),sq=S.sq||{};
  const sid=x=>sq[Q.indexOf(x)]||0;let out=[];
  const ak=x=>x[3].toLowerCase().replace(/[^a-z' ]/g,''),kk=x=>(x[1]==='c'?x[2].replace(/\(\s*___\s*\)|___/g,'_'):x[3]).toLowerCase().replace(/[^a-z_' ]/g,'').split(' ').slice(0,2).join(' ');
  let av=true;const lq=(S.lq||[]).map(i=>Q[i]).filter(Boolean),lk=new Set(lq.map(kk)),lt=new Set(lq.map(x=>x[0]));
@@ -1710,15 +1715,15 @@ function start(ext,theme,ref){
  const pick=c=>{c=c.filter(x=>!out.includes(x)&&okA(x));if(!c.length)return null;const m=Math.min(...c.map(sid));return shuf(c.filter(x=>sid(x)===m))[0]};
  const add1=x=>{if(x&&out.length<N)out.push(x)};
  if(theme){const c=Q.filter(x=>x[0]===theme);shuf(c).sort((a,b)=>sid(a)-sid(b)).forEach(x=>add1(x));sess={qs:shuf(out),i:0,res:[],earn:0,mast:[],t0:Date.now(),ext:false,tr:theme};show();return}
- if(ref){const ms=Object.keys(S.ms||{}).sort((a,b)=>S.ms[a]<S.ms[b]?-1:1).map(i=>Q[i]).filter(Boolean);ms.slice(0,6).forEach(add1);
-  Object.keys(S.t).filter(k=>tstate(k)[0]===1).forEach(t=>{if(out.length<8)add1(pick(Q.filter(x=>x[0]===t)))});
-  const rc0=[];Object.keys(S.t).filter(k=>tstate(k)[0]>=2&&(S.t[k].ls||'')<addDays(today(),-6)).forEach(t=>{if(out.length<N){const q=pick(Q.filter(x=>x[0]===t));if(q){add1(q);rc0.push(q)}}});
-  shuf(Q.filter(x=>!out.includes(x))).sort((a,b)=>sid(a)-sid(b)).forEach(x=>{if(out.length<N)out.push(x)});
+ if(ref){const ms=Object.keys(S.ms||{}).sort((a,b)=>S.ms[a]<S.ms[b]?-1:1).map(i=>Q[i]).filter(x=>x&&!futU(x[0]));ms.slice(0,6).forEach(add1);
+  Object.keys(S.t).filter(k=>tstate(k)[0]===1).forEach(t=>{if(out.length<8)add1(pick(QQ.filter(x=>x[0]===t)))});
+  const rc0=[];Object.keys(S.t).filter(k=>tstate(k)[0]>=2&&(S.t[k].ls||'')<addDays(today(),-6)).forEach(t=>{if(out.length<N){const q=pick(QQ.filter(x=>x[0]===t));if(q){add1(q);rc0.push(q)}}});
+  shuf(QQ.filter(x=>!out.includes(x))).sort((a,b)=>sid(a)-sid(b)).forEach(x=>{if(out.length<N)out.push(x)});
   sess={qs:shuf(out),i:0,res:[],earn:0,mast:[],t0:Date.now(),ext:false,ref:true,rcq:rc0};show();return}
  const rcq=[];
- if(!ext){shuf(Object.keys(S.t).filter(k=>S.t[k].rev)).slice(0,3).forEach(t=>add1(pick(Q.filter(x=>x[0]===t))));
+ if(!ext){shuf(Object.keys(S.t).filter(k=>S.t[k].rev)).slice(0,3).forEach(t=>add1(pick(QQ.filter(x=>x[0]===t))));
   const stl=shuf(Object.keys(S.t).filter(k=>tstate(k)[0]>=2&&(S.t[k].ls||'')<addDays(today(),-6)))[0];
-  if(stl){const q=pick(Q.filter(x=>x[0]===stl));if(q&&!out.includes(q)){add1(q);rcq.push(q)}}}
+  if(stl){const q=pick(QQ.filter(x=>x[0]===stl));if(q&&!out.includes(q)){add1(q);rcq.push(q)}}}
  const cnt=t=>((S.t[t]&&S.t[t].n)||0)+Math.random()*3;
  const th=[...new Set(pool.map(x=>x[0]))].map(t=>[t,cnt(t)]).sort((a,b)=>(lt.has(a[0])-lt.has(b[0]))||a[1]-b[1]).map(x=>x[0]);
  if(pool.length&&th.every(t=>((S.t[t]&&S.t[t].n)||0)>=10)){
@@ -1727,9 +1732,9 @@ function start(ext,theme,ref){
   let w=0;wk_.forEach(t=>{if(w<4){const q=pick(pool.filter(x=>x[0]===t));if(q){add1(q);w++}}});
   let g=0;st_.forEach(t=>{if(g<3){const q=pick(pool.filter(x=>x[0]===t));if(q){add1(q);g++}}})}
  for(let r=0;r<3&&out.length<N;r++)th.forEach(t=>{if(out.length<N&&(r>0||!out.some(x=>x[0]===t)))add1(pick(pool.filter(x=>x[0]===t)))});
- shuf(Q).forEach(x=>{if(out.length<N&&!out.includes(x)&&okA(x))out.push(x)});
- av=false;shuf(Q).forEach(x=>{if(out.length<N&&!out.includes(x)&&okA(x))out.push(x)});
- shuf(Q).forEach(x=>{if(out.length<N&&!out.includes(x))out.push(x)});
+ shuf(QQ).forEach(x=>{if(out.length<N&&!out.includes(x)&&okA(x))out.push(x)});
+ av=false;shuf(QQ).forEach(x=>{if(out.length<N&&!out.includes(x)&&okA(x))out.push(x)});
+ shuf(QQ).forEach(x=>{if(out.length<N&&!out.includes(x))out.push(x)});
  S.lq=out.map(x=>Q.indexOf(x));save();
  sess={qs:mix(out),i:0,res:[],earn:0,mast:[],t0:Date.now(),ext:!!ext,rcq:rcq};show();
 }
@@ -2108,7 +2113,7 @@ function portal(o){app.classList.add('dcx');const out=[],W=['SUN','MON','TUE','W
   tx.append(h('b',0,'リスニング'),h('small',0,!ep?(L.e>12?'シーズン1 完走！':'準備中'):'第'+ep.id+'話 '+ep.t+(ok?'・聞き直す':'・つづきから')));
   const sd=h('span','dcsd');for(let n=1;n<=7;n++)sd.append(h('i',!ep||n<L.s?'d':n===L.s&&!ok?'c':''));if(ep)tx.append(sd);
   b.append(dcSvg(1),tx,h('span','dctm',ok?'✓':'5分'));b.onclick=()=>{if(ok||!ep)lsPick();else lsOpen(false)};gl(b,'l');tg.append(b)}
- if(beta('note')){const ids=Object.keys(T).filter(k=>NOTE[k]),k=ids.filter(k=>tstate(k)[0]===1).sort((a,b)=>tstate(a)[1]-tstate(b)[1])[0],rd=S.nd===t,b=h('button','dcnt'+(rd?' ok':''));
+ if(beta('note')){const ids=Object.keys(T).filter(k=>NOTE[k]&&!futU(k)),k=ids.filter(k=>tstate(k)[0]===1).sort((a,b)=>tstate(a)[1]-tstate(b)[1])[0],rd=S.nd===t,b=h('button','dcnt'+(rd?' ok':''));
   const kk=k||nPick(ids);b.append(icT(3,'📘',''),h('span',0,'今日のノート：'+(SH[kk]||T[kk][0]).replace(/\n/g,'')),h('span','dctm',rd?'✓ 読んだ':'30秒 ›'));
   b.onclick=()=>noteOpen(k||nPick(ids));gl(b,'n');tg.append(b)}
  out.push(tg);return out}
@@ -2346,6 +2351,7 @@ const MD=[
 {id:'christmas-game',n:'クリスマスゲーム',g:'特別',t:1,c:'12月24日〜26日のどれかに取り組んだとき',d:'クリスマスの時期にも、コートに立った。',w:'メリークリスマス。いい1年の締めくくり',chk:()=>Object.keys(S.d).some(k=>S.d[k].done&&['12-24','12-25','12-26'].includes(k.slice(5)))},
 {id:'birthday',n:'バースデー',g:'特別',t:1,c:'自分の誕生日に取り組んだとき（設定で誕生日を入れておく）',d:'誕生日にも、取り組んだ。',w:'お誕生日おめでとう！',chk:()=>{const b=S.nm&&S.nm.bd;return!!b&&Object.keys(S.d).some(k=>S.d[k].done&&k.slice(5)===b)}},
 {id:'hall_of_fame',n:'殿堂入り',g:'特別',t:1,c:'すべてのメダルを集めたとき',d:'すべてのメダルを集めた。',w:'殿堂入り。きみが、いちばんの選手だ',hof:1},
+{id:'interview',n:'ポストゲーム・インタビュー',g:'保護者が授与',t:1,p:1,off:1,c:'Tip-off インタビューに答えたとき',d:'Tip-off インタビューに答えた。自分の声で、チームを強くした。',w:'ナイスコメント！ きみの声がチームを強くする'},
 {id:'above_average',n:'平均点超え',g:'保護者が授与',t:1,p:1,off:1,c:'定期テストで平均点を超えたとき',d:'定期テストで平均点を超えた。',w:'平均点超え。努力が数字になった'},
 {id:'personal_best',n:'自己ベスト',g:'保護者が授与',t:1,p:1,off:1,c:'定期テストで自己ベストを更新したとき',d:'定期テストで自己ベストを更新した。',w:'自己ベスト更新。伸びてるよ'},
 {id:'score_80',n:'80点',g:'保護者が授与',t:1,p:1,off:1,c:'定期テストで80点以上をとったとき',d:'定期テストで80点以上をとった。',w:'80点の壁を越えた'},
@@ -2371,6 +2377,9 @@ function mval(id){const ds=Object.keys(S.d),sum=f=>ds.reduce((a,k)=>a+(S.d[k][f]
   case'capital':return Math.max(0,(c.ct||0)-(c.cm||0));case'long-pass':return c.ro||0;case'irregular':return c.ir||0;case'scouting':return c.sc||0;case'weekly':return weeksDone();case'honesty':return sum('dk');case'review':return c.rvw||0;case'reflection':return c.rf||0}
  return 0}
 const gotM=m=>{const v=(S.me||{})[m.id];return !!v&&(m.t===4?Object.keys(v).length>0:true)};
+// 保護者が授与するメダル：ここに id と授与日を書くと、次にアプリを開いたときに届く
+const PAW={interview:'2026-12-21'};
+function grantPA(){const me=S.me=S.me||{},out=[];Object.keys(PAW).forEach(id=>{if(MDB[id]&&!me[id]){me[id]=PAW[id];out.push([id,0])}});if(out.length){save();let n=0;const tr=()=>{if(document.querySelector('.ov,.np,.lp,.vp')||!atHome){if(++n<40)setTimeout(tr,1500);return}medalPop(out)};setTimeout(tr,900)}}
 function evalMedals(ctx){const me=S.me=S.me||{},out=[];ctx=ctx||{};
  MD.forEach(m=>{if(m.off||m.hof)return;
   if(m.t===4){const v=mval(m.id);m.thr.forEach((th,i)=>{if(v>=th){me[m.id]=me[m.id]||{};if(!me[m.id][TIERS[i]]){me[m.id][TIERS[i]]=today();out.push([m.id,i])}}})}
@@ -2422,7 +2431,7 @@ function unitShelf(){const me=S.me||{},c=h('div','card shelf');let nb=0,nm=0;UM.
  const tiles=UM.map(u=>{const ms=MDB['unit_'+u[0]+'_master'],bt=MDB['unit_'+u[0]+'_batchiri'],gm=!!me[ms.id],gb=!!me[bt.id],m=gm?ms:bt;return wallTile(m,gm||gb?0:-1,()=>medalSheet(m,0,false,null),44)});
  UCL.forEach(m=>tiles.push(wallTile(m,me[m.id]?0:-1,()=>medalSheet(m,0,false,null),44)));
  c.append(wallBox(tiles,7,1));return c}
-const VER='20261221182518';
+const VER='20261221205434';
 {try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j&&j.v&&j.v!==VER&&sessionStorage.getItem('eg1v')!==j.v){sessionStorage.setItem('eg1v',j.v);location.replace(location.pathname+'?v='+j.v)}}).catch(()=>{})}catch(e){}}
 home();flush();hDay=today();
 {let lastChk=0;document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible'||!atHome||document.querySelector('.ov'))return;
