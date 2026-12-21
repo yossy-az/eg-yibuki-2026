@@ -105,7 +105,7 @@ function draw(){const S=ST[s];m.innerHTML='';mt.innerHTML='';m.style.animation='
  if(S.k==='part'){const P=PARTS[S.p],c=el('div','card'),n=QS.filter(q=>q.p===S.p).length;
   c.innerHTML='<div class="big">'+P.b+'</div><h1>パート'+(S.p+1)+'　'+P.n+'</h1><p>'+P.lead+'</p><p style="margin-top:6px;font-size:13px">'+n+'問・タップするだけ</p>'+(P.note?'<div class="note">'+P.note+'</div>':'');
   if(S.p>0){const t=el('p');t.style.cssText='font-weight:800;color:var(--cd);margin-bottom:6px';t.textContent=S.p===2?'いい感じ！ あと1パート':'ナイス！ パート'+S.p+' クリア';c.prepend(t);if(last<s)confetti(26)}
-  m.append(c);const g=el('div','go'),b=el('button','main','いくよ！');b.onclick=()=>go(s+1);g.append(b);m.append(g);return}
+  m.append(c);const g=el('div','go'),b=el('button','main','スタート');b.onclick=()=>go(s+1);g.append(b);m.append(g);return}
  if(S.k==='send')return fin();
  const Q=QS[S.qi],inP=QS.filter(q=>q.p===Q.p),k=inP.indexOf(Q),left=inP.length-k-1;
  const meta=el('div','meta'),dots=el('div','dots');PARTS.forEach((P,i)=>dots.append(el('i',i<Q.p?'d':i===Q.p?'c':'')));
