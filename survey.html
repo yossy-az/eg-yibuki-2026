@@ -55,7 +55,7 @@ h1{font-size:22px;line-height:1.55;font-weight:800;margin:4px 0 18px;white-space
 @keyframes fall{to{transform:translateY(105vh) rotate(540deg);opacity:.9}}
 .err{color:#c0392b;font-size:13px;margin-top:10px;text-align:center}
 </style></head><body>
-<div class="top"><button class="back" id="bk" style="visibility:hidden">‹ もどる</button><div class="logo">Tip-off<i>.</i></div></div>
+<div class="top"><button class="back" id="bk" style="visibility:hidden">‹ 戻る</button><div class="logo">Tip-off<i>.</i></div></div>
 <div class="court" id="ct" style="visibility:hidden"><div class="ln"></div><div class="fl" id="fl"></div><div class="ball" id="ball">🏀</div><div class="gl">🥅</div></div>
 <div id="mt"></div>
 <main id="m"></main>
@@ -64,28 +64,28 @@ const SYNC={u:'https://script.google.com/macros/s/AKfycbz71KO8YyiHU-PNM9xgq-9F03
 const DEV0=(()=>{try{return localStorage.getItem('eg1dev')==='1'}catch(e){return false}})();
 const F=[['🔥','よくある'],['🌤️','たまにある'],['🍃','ない']];
 const PARTS=[
- {n:'気もち',b:'🙂',lead:'まずは、Tip-off の<br>ざっくりした感想から。'},
+ {n:'モチベーション',b:'🙂',lead:'まずは、Tip-off の<br>ざっくりした感想から。'},
  {n:'こんなこと、あった？',b:'👀',lead:'ここからは、使っていて<br>こんなことあった？ を聞くよ。',note:'「よくある」で大丈夫。<br>直すのは、アプリの方だから！'},
- {n:'ふだんのこと',b:'🏀',lead:'ラストパート！<br>ふだんの使い方を教えてね。'}
+ {n:'取り組み方',b:'🏀',lead:'ラストパート！<br>普段の使い方を教えてね。'}
 ];
 const QS=[
- {p:0,id:'feel',q:'Tip-off をひらくときの\n気もちは？',t:'one',o:[['😩','しんどい'],['😐','ちょっとめんどう'],['🙂','ふつう'],['😆','たのしみ']]},
- {p:0,id:'lvl',q:'10問で\n「これ、まだ習ってない」\nと思う問題は？',t:'one',o:[['🙋','よく出る'],['🤏','ときどき出る'],['🙅','出ない']]},
+ {p:0,id:'feel',q:'Tip-off を開くときの\n気分は？',t:'one',o:[['😩','しんどい'],['😐','ちょっと面倒'],['🙂','普通'],['😆','楽しみ']]},
+ {p:0,id:'lvl',q:'10問で\n「これ、まだ習ってない」\nと思う問題は？',t:'one',o:[['🙋','よく出る'],['🤏','時々出る'],['🙅','出ない']]},
  {p:0,id:'len',q:'10問を終えたときの\n感じは？',t:'one',o:[['⚡','あっという間'],['👌','ちょうどいい'],['🐢','長かった']]},
  {p:1,id:'op1',q:'どこを押せばいいか\n分からなくて、\n手が止まった',t:'one',fq:1,o:F},
- {p:1,id:'op2',q:'押したいところと\nちがうところを\n押しちゃった',t:'one',fq:1,o:F},
+ {p:1,id:'op2',q:'押したいところと\n違うところを\n押しちゃった',t:'one',fq:1,o:F},
  {p:1,id:'op3',q:'英語を打つとき、\nキーを押しまちがえた',t:'one',fq:1,o:F},
- {p:1,id:'op4',q:'並べかえで、\nまちがえたのを直したかったのに\n直せなかった',t:'one',fq:1,o:F},
- {p:1,id:'op5',q:'もどりたいのに、\nもどり方が分からなかった',t:'one',fq:1,o:F},
- {p:1,id:'rd1',q:'まちがえたあとの説明を\n読まずに「次へ」を押した',t:'one',fq:1,o:F},
- {p:1,id:'rd2',q:'説明が長くて、\nとちゅうで読むのをやめた',t:'one',fq:1,o:F},
+ {p:1,id:'op4',q:'並べ替えで、\n間違えたのを直したかったのに\n直せなかった',t:'one',fq:1,o:F},
+ {p:1,id:'op5',q:'戻りたいのに、\n戻り方が分からなかった',t:'one',fq:1,o:F},
+ {p:1,id:'rd1',q:'間違えたあとの説明を\n読まずに「次へ」を押した',t:'one',fq:1,o:F},
+ {p:1,id:'rd2',q:'説明が長くて、\n途中で読むのをやめた',t:'one',fq:1,o:F},
  {p:1,id:'rd3',q:'説明を読んでも、\nよく分からなかった',t:'one',fq:1,o:F},
  {p:1,id:'rd4',q:'問題で、\n何を答えればいいか\n分からなかった',t:'one',fq:1,o:F},
  {p:1,id:'guess',q:'答えに自信がないとき、\n勘で押した',t:'one',fq:1,o:F},
- {p:2,id:'dkb',q:'「わからない（答えを見る）」\nボタン、押しにくい？',t:'one',o:[['😣','押しにくい'],['🙂','ふつう'],['🤷','押したことない']]},
- {p:2,id:'style',q:'好きな問題の形は？',t:'one',o:[['👆','えらぶ（3つの中からタップ）'],['🧩','ならべる（単語をならべかえる）'],['⌨️','うつ（英語を自分で打つ）'],['🤝','どれも同じくらい']]},
+ {p:2,id:'dkb',q:'「わからない（答えを見る）」\nボタン、押しにくい？',t:'one',o:[['😣','押しにくい'],['🙂','普通'],['🤷','押したことない']]},
+ {p:2,id:'style',q:'好きな問題の形は？',t:'one',o:[['👆','選ぶ（3つの中からタップ）'],['🧩','並べる（単語を並べ替える）'],['⌨️','打つ（英語を自分で打つ）'],['🤝','どれも同じくらい']]},
  {p:2,id:'unit',q:'いま英語の授業は、\n教科書「Here We Go 2」の\nどのUNITまで進んでいる？',t:'one',g2:1,o:[['','Unit 4'],['','Unit 5'],['','Unit 6'],['','Unit 7'],['','Unit 8'],['','わからない']]},
- {p:2,id:'when',q:'Tip-off をやるのは、\nいつが多い？',t:'one',o:[['🏫','学校から帰ってすぐ'],['🍚','夕ごはんの前'],['🍽️','夕ごはんのあと'],['🛁','おふろのあと'],['🛏️','ねる前'],['🔀','日によってバラバラ']]}
+ {p:2,id:'when',q:'Tip-off をやるのは、\nいつが多い？',t:'one',o:[['🏫','学校から帰ってすぐ'],['🍚','夕ご飯の前'],['🍽️','夕ご飯のあと'],['🛁','お風呂のあと'],['🛏️','寝る前'],['🔀','日によってバラバラ']]}
 ];
 // 画面の並び：表紙 → [パート扉 → 質問…] ×3 → 送信
 const ST=[{k:'cover'}];PARTS.forEach((P,pi)=>{ST.push({k:'part',p:pi});QS.forEach((Q,qi)=>{if(Q.p===pi)ST.push({k:'q',qi})})});ST.push({k:'send'});
@@ -100,8 +100,8 @@ function draw(){const S=ST[s];m.innerHTML='';mt.innerHTML='';m.style.animation='
  bk.style.visibility=s>1&&S.k!=='send'?'visible':'hidden';
  if(S.k==='cover'){const c=el('div','card');c.innerHTML='<div class="big">🎤</div><h1>Tip-off インタビュー</h1><p>Tip-off、使ってみてどう？<br>勉強しやすいように改良するので、<br>タップで答えて。</p>';
   const ps=el('div','parts');PARTS.forEach((P,i)=>{const x=el('span',0,P.b+' '+P.n);x.style.background=['#fff1e2','#e3f6f0','#e5f0fb'][i];x.style.color=['#b85f0c','#137a64','#22639f'][i];ps.append(x)});c.append(ps);
-  const nt=el('p');nt.style.marginTop='14px';nt.innerHTML='テストじゃないよ。<br><b>正解もまちがいもない</b>し、とばしてもOK。<br>思ったままタップしてね。';c.append(nt);m.append(c);
-  const g=el('div','go'),b=el('button','main','はじめる（約2分）');b.onclick=()=>go(1);g.append(b);m.append(g);return}
+  const nt=el('p');nt.style.marginTop='14px';nt.innerHTML='思ったままタップしてね。';c.append(nt);m.append(c);
+  const g=el('div','go'),b=el('button','main','スタート');b.onclick=()=>go(1);g.append(b);m.append(g);return}
  if(S.k==='part'){const P=PARTS[S.p],c=el('div','card'),n=QS.filter(q=>q.p===S.p).length;
   c.innerHTML='<div class="big">'+P.b+'</div><h1>パート'+(S.p+1)+'　'+P.n+'</h1><p>'+P.lead+'</p><p style="margin-top:6px;font-size:13px">'+n+'問・タップするだけ</p>'+(P.note?'<div class="note">'+P.note+'</div>':'');
   if(S.p>0){const t=el('p');t.style.cssText='font-weight:800;color:var(--cd);margin-bottom:6px';t.textContent=S.p===2?'いい感じ！ あと1パート':'ナイス！ パート'+S.p+' クリア';c.prepend(t);if(last<s)confetti(26)}
@@ -115,13 +115,13 @@ function draw(){const S=ST[s];m.innerHTML='';mt.innerHTML='';m.style.animation='
  Q.o.forEach(([e,t])=>{const b=el('button','op');if(e)b.append(el('span','e',e));b.append(el('span',0,t));if(cur===t)b.classList.add('on');
   b.onclick=()=>{A[Q.id]=t;[...ops.children].forEach(c=>c.classList.toggle('on',c===b));setTimeout(()=>go(s+1),260)};ops.append(b)});
  m.append(ops);const g=el('div','go');
- if(cur){const nx=el('button','main','このままつぎへ');nx.onclick=()=>go(s+1);g.append(nx)}
- const sk=el('button','skip','とばしてOK →');sk.onclick=()=>go(s+1);g.append(sk);m.append(g)}
+ if(cur){const nx=el('button','main','このまま次へ');nx.onclick=()=>go(s+1);g.append(nx)}
+ const sk=el('button','skip','飛ばしてOK →');sk.onclick=()=>go(s+1);g.append(sk);m.append(g)}
 function fin(){const c=el('div','card');c.innerHTML='<div class="big">📮</div><h1>送信中…</h1>';m.append(c);const er=el('p','err');m.append(er);
  const n=new Date(),pad=x=>String(x).padStart(2,'0'),d=+(n.getFullYear()+pad(n.getMonth()+1)+pad(n.getDate()));
  const body={k:SYNC.k,ev:[{d,hm:n.getHours()*100+n.getMinutes(),y:'survey',r:JSON.stringify(Object.assign({v:3,dev:DEV0?1:0},A))}]};
- const ok=()=>{m.innerHTML='';const x=el('div','card');x.innerHTML='<div class="big">🎉</div><h1>ありがとう！</h1><p>このインタビューの結果を、<br>Tip-off を使いやすくするのに活用するね。<br>この画面は閉じてOK！</p>';
-  const md=el('div','md');md.innerHTML='<svg viewBox="0 0 100 116" width="74" height="86" aria-hidden="true"><path d="M50 3 94 28v60L50 113 6 88V28z" fill="#cfd5da" stroke="#aab3bb" stroke-width="3"/><path d="M50 15 84 34v48L50 101 16 82V34z" fill="none" stroke="#b9c1c8" stroke-width="2"/><text x="50" y="72" text-anchor="middle" font-size="44" font-weight="800" fill="#8e99a3">？</text></svg><p>インタビュー記念メダル<br><b>後日、アプリに<br>とどくよ！</b></p>';x.append(md);m.append(x);bk.style.visibility='hidden';confetti(60)};
+ const ok=()=>{m.innerHTML='';const x=el('div','card');x.innerHTML='<div class="big">🎉</div><h1>ありがとう！</h1><p>このインタビューの結果を、<br>Tip-off を使いやすくするのに活用するね。</p>';
+  const md=el('div','md');md.innerHTML='<svg viewBox="0 0 100 116" width="74" height="86" aria-hidden="true"><path d="M50 3 94 28v60L50 113 6 88V28z" fill="#cfd5da" stroke="#aab3bb" stroke-width="3"/><path d="M50 15 84 34v48L50 101 16 82V34z" fill="none" stroke="#b9c1c8" stroke-width="2"/><text x="50" y="72" text-anchor="middle" font-size="44" font-weight="800" fill="#8e99a3">？</text></svg><p>インタビュー記念メダル<br><b>後日、アプリに<br>届くよ！</b></p>';x.append(md);m.append(x);const g=el('div'),cb=el('button','main','閉じる');g.style.marginTop='18px';cb.onclick=()=>{try{window.close()}catch(e){}setTimeout(()=>{cb.textContent='左上の「×」や「完了」で閉じてね';cb.disabled=true;cb.style.opacity='.7'},300)};g.append(cb);m.append(g);bk.style.visibility='hidden';confetti(60)};
  fetch(SYNC.u,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(body)}).then(ok).catch(()=>{c.querySelector('h1').textContent='送信できませんでした';er.textContent='インターネットにつながっているか確認して、もう一度押してね。';const b=el('button','main','もう一度送る');b.style.marginTop='12px';b.onclick=()=>{m.innerHTML='';fin()};m.append(b)})}
 bk.onclick=()=>{let n=s-1;if(n>=1)go(n)};
 draw();
