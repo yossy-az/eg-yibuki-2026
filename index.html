@@ -299,6 +299,15 @@ html.th2 .lctl .sp{position:absolute;left:0;top:50%;transform:translateY(-50%)}h
 .dcpt{text-align:right;line-height:1.1}.dcpt b{font-size:20px;font-weight:800;color:#14283a;font-variant-numeric:tabular-nums}.dcpt span{font-size:12px;font-weight:700;color:#795a24}.dcpt small{display:block;font-size:10.5px;color:#596675;letter-spacing:.06em;margin-top:2px}
 .dcmenu:has(>button:only-child){grid-template-columns:1fr}
 .dcdh{margin:8px 0 0;font-size:12.5px;font-weight:700;color:#e3c47a;letter-spacing:.02em}
+
+.jfly{position:fixed;z-index:50;padding:2px 10px;border-radius:8px;background:#16794a;color:#fff;font-weight:800;font-size:18px;pointer-events:none;opacity:.9;transition:transform .36s cubic-bezier(.3,1.25,.5,1),opacity .36s}
+.bl.blok{background:#e6f2ea!important;color:#16794a;font-weight:800;border-bottom-color:#16794a!important;padding:0 6px}
+.bl.blng{background:#fff6e0!important;color:#7a5200;font-weight:800;padding:0 6px}
+.q.jpop{animation:jpop .5s ease-out}@keyframes jpop{0%{transform:scale(1)}35%{transform:scale(1.035)}100%{transform:scale(1)}}
+.built .tok.jsnap{animation:jsnap .38s ease-out both;color:#16794a!important;opacity:1!important;font-weight:700}@keyframes jsnap{0%{transform:translateY(0)}45%{transform:translateY(-6px)}100%{transform:translateY(0)}}
+.jlock{animation:jlock .5s ease-out;border-color:#16794a!important;background:#f1f8f3!important}@keyframes jlock{0%{transform:scale(1)}40%{transform:scale(1.03)}100%{transform:scale(1)}}
+.jcombo{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 2px);transform:translateX(-50%);z-index:60;background:#c9a24a;color:#061b2b;font-weight:900;font-size:16px;border-radius:99px;padding:6px 16px;box-shadow:0 6px 16px rgba(0,0,0,.18);animation:jcb 1.4s ease-out forwards;pointer-events:none}
+@keyframes jcb{0%{opacity:0;transform:translate(-50%,8px) scale(.8)}15%{opacity:1;transform:translate(-50%,0) scale(1.08)}30%{transform:translate(-50%,0) scale(1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-10px)}}
 </style>
 </head>
 <body>
@@ -1169,7 +1178,7 @@ const NM=()=>{const n=S.nm||{};return{A:n.a||'Aya',B:'Mika'}};
 const SYNC={u:'https://script.google.com/macros/s/AKfycbz71KO8YyiHU-PNM9xgq-9F03hInR2mvk8r37MgJ6z5xq_LNRBlCSpWg3QPx-saCrbDwg/exec',k:'hVyixpYb-56H'};
 const DEV=(()=>{try{if(/[?&]dev=1/.test(location.search))localStorage.setItem('eg1dev','1');return localStorage.getItem('eg1dev')==='1'}catch(e){return /[?&]dev=1/.test(location.search)}})();
 // 先行テスト：新機能は BETA に名前を書き、beta('名前') が true のときだけ動かす。保護者端末(DEV)では先に動く。娘さんに出すときは REL に名前を足す。
-const BETA={note:'30秒ノート',listen:'リスニング',vocab:'単語',portal:'新しいホーム'},REL=['note','portal'];const beta=k=>DEV||REL.includes(k);
+const BETA={note:'30秒ノート',listen:'リスニング',vocab:'単語',portal:'新しいホーム',juice:'正解の手ごたえ'},REL=['note','portal'];const beta=k=>DEV||REL.includes(k);
 if(beta('portal'))document.documentElement.classList.add('th2');
 const NOSYNC=()=>{try{return localStorage.getItem('eg1nosync')==='1'}catch(e){return false}};
 function ev(y,x){if(NOSYNC())return;S.q=S.q||[];const n=new Date();x=x||{};
@@ -1673,6 +1682,7 @@ function home(){
   const xo=h('button','ghost','この端末を保護者用から外す');xo.onclick=()=>{if(!confirm('この端末のテスト用の欄と先行テストを、オフにします。よろしいですか？'))return;try{localStorage.removeItem('eg1dev')}catch(e){}location.replace(location.pathname)};
   dv.append(h('p','note','ONにすると、この端末の学習記録はスプレッドシート・週報・保護者ページに送られません（作文のAI判定は使えます）。リセットしても、この設定は残ります。'));dv.append(xo);
   P.set.push(dv)}
+ if(beta('juice')){const sc=h('div','card');sc.append(h('p','sub','正解の効果音'));const sr=h('div','fsrow');[[1,'鳴らす'],[0,'鳴らさない']].forEach(([k,l])=>{const b=h('button',(S.snd===0?0:1)===k?'on':'',l);b.onclick=()=>{S.snd=k;save();[...sr.children].forEach(c=>c.classList.toggle('on',c===b));if(k)sndOk()};sr.append(b)});sc.append(sr,h('p','note','正解したときに、短い音が鳴ります。'));P.set.push(sc)}
  {const fc=h('div','card');fc.append(h('p','sub','文字の大きさ'));const fr=h('div','fsrow');[['n','ふつう'],['l','大きめ']].forEach(([k,l])=>{const b=h('button',(S.fs||'n')===k?'on':'',l);b.onclick=()=>{S.fs=k;save();fsApply();[...fr.children].forEach(c=>c.classList.toggle('on',c===b))};fr.append(b)});
   fc.append(fr,h('p','note','30秒ノート・解説・リスニングの文字が大きくなります。'));P.set.push(fc)}
  {const nc=h('div','card'),n=S.nm||{};
@@ -2203,8 +2213,26 @@ function show(){
  c.append(hb,st);if(beta('portal'))c.append(dkBtn);
  const fb=h('div');fb.id='fb';c.append(fb);app.append(c);
 }
+
+// 正解の手ごたえ（beta juice）：選んだ語が空欄へ飛ぶ・並べた語がはまる・連続正解・効果音
+let AC=null;
+function sndOk(){if(S.snd===0)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();
+ const t=AC.currentTime,n=AC.sampleRate*.22,bf=AC.createBuffer(1,n,AC.sampleRate),d=bf.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n);
+ const src=AC.createBufferSource();src.buffer=bf;const f=AC.createBiquadFilter();f.type='bandpass';f.Q.value=1.4;f.frequency.setValueAtTime(900,t);f.frequency.exponentialRampToValueAtTime(3800,t+.18);
+ const g=AC.createGain();g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.35,t+.03);g.gain.exponentialRampToValueAtTime(.0001,t+.22);src.connect(f);f.connect(g);g.connect(AC.destination);src.start(t);
+ const o=AC.createOscillator(),og=AC.createGain();o.type='sine';o.frequency.setValueAtTime(880,t+.16);o.frequency.exponentialRampToValueAtTime(1320,t+.26);og.gain.setValueAtTime(.0001,t+.16);og.gain.exponentialRampToValueAtTime(.12,t+.19);og.gain.exponentialRampToValueAtTime(.0001,t+.34);o.connect(og);og.connect(AC.destination);o.start(t+.16);o.stop(t+.36)}catch(e){}}
+function juice(kind,q){if(!beta('juice'))return;const ok=kind==='ok';sess.cb=ok?(sess.cb||0)+1:0;const card=app.querySelector('.card');if(!card)return;
+ const bl=card.querySelector('.bl');
+ if(q[1]==='c'&&bl){const src=[...card.querySelectorAll('.opt')].find(y=>y.textContent===q[3]);
+  const put=()=>{bl.textContent=q[3];bl.classList.add(ok?'blok':'blng')};
+  if(ok&&src){const a=src.getBoundingClientRect(),b=bl.getBoundingClientRect(),fly=h('span','jfly',q[3]);fly.style.left=a.left+16+'px';fly.style.top=a.top+a.height/2-14+'px';document.body.append(fly);
+   requestAnimationFrame(()=>{fly.style.transform='translate('+(b.left-a.left-16+(b.width-fly.offsetWidth)/2)+'px,'+(b.top+b.height/2-a.top-a.height/2)+'px) scale(1.06)';fly.style.opacity='1'});
+   setTimeout(()=>{fly.remove();put();card.querySelector('.q').classList.add('jpop')},380)}else put()}
+ if(ok&&q[1]==='w'){[...card.querySelectorAll('.built .tok')].forEach((b,i)=>{b.style.animationDelay=i*45+'ms';b.classList.add('jsnap')})}
+ if(ok&&q[1]==='t'){const t=card.querySelector('.tin,input');if(t)t.classList.add('jlock')}
+ if(ok){sndOk();if(sess.cb>=2){const ch=h('div','jcombo',sess.cb+'連続！');document.body.append(ch);setTimeout(()=>ch.remove(),1400)}}}
 function fin(kind,mine){
- done=true;sess.hu=(sess.hu||0)+(hn||0);const q=sess.qs[sess.i],ty=T[q[0]];(sess.log=sess.log||[]).push({q:q,kind:kind,mine:mine||''});
+ done=true;try{juice(kind,sess.qs[sess.i])}catch(e){}sess.hu=(sess.hu||0)+(hn||0);const q=sess.qs[sess.i],ty=T[q[0]];(sess.log=sess.log||[]).push({q:q,kind:kind,mine:mine||''});
  {const cut=(x,n)=>String(x||'').replace(/\s+/g,' ').slice(0,n),r=[Q.indexOf(q),kind==='ok'?'o':kind==='dk'?'d':'x',Math.round((Date.now()-(sess.qt||Date.now()))/1000),q[0],hn||0];if(kind!=='ok')r.push(cut(mine,60),cut(q[2],90),cut(q[3],60));(sess.dt=sess.dt||[]).push(r)}
  const t=S.t[q[0]]=S.t[q[0]]||{rev:0,s:0,l:''};
  const dr=day();dr[kind]=(dr[kind]||0)+1;{S.sq=S.sq||{};const id=Q.indexOf(q);S.sq[id]=(S.sq[id]||0)+1}t.n=(t.n||0)+1;if(kind==='ok')t.c=(t.c||0)+1;t.h=((t.h||'')+(kind==='ok'?'o':'x')).slice(-8);
@@ -2436,7 +2464,7 @@ function unitShelf(){const me=S.me||{},c=h('div','card shelf');let nb=0,nm=0;UM.
  const tiles=UM.map(u=>{const ms=MDB['unit_'+u[0]+'_master'],bt=MDB['unit_'+u[0]+'_batchiri'],gm=!!me[ms.id],gb=!!me[bt.id],m=gm?ms:bt;return wallTile(m,gm||gb?0:-1,()=>medalSheet(m,0,false,null),44)});
  UCL.forEach(m=>tiles.push(wallTile(m,me[m.id]?0:-1,()=>medalSheet(m,0,false,null),44)));
  c.append(wallBox(tiles,7,1));return c}
-const VER='20261221212130';
+const VER='20261221213529';
 {try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j&&j.v&&j.v!==VER&&sessionStorage.getItem('eg1v')!==j.v){sessionStorage.setItem('eg1v',j.v);location.replace(location.pathname+'?v='+j.v)}}).catch(()=>{})}catch(e){}}
 home();flush();hDay=today();
 {let lastChk=0;document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible'||!atHome||document.querySelector('.ov'))return;
