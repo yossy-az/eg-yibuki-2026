@@ -314,6 +314,14 @@ html.th2 .lctl .sp{position:absolute;left:0;top:50%;transform:translateY(-50%)}h
 .sheet.cpop p.cpn{margin:0;color:#fff;font-size:26px;font-weight:900;letter-spacing:.14em}.sheet.cpop p.cpd{margin:6px 0 0;font-size:24px;font-weight:800;color:#e3c47a;letter-spacing:.06em}
 .cprl{margin:16px 0 4px;text-align:left;background:var(--chip);border-radius:12px;padding:14px 16px}
 .sheet.cpop p.cprk{margin:0 0 6px;font-size:13px;font-weight:800;color:var(--sub);letter-spacing:.08em}.sheet.cpop p.cprt{margin:0;white-space:pre-line;word-break:keep-all;font-size:19px;font-weight:700;line-height:1.6;color:var(--ink)}
+
+.dcmenu:has(>button:only-child) button{flex-direction:row;align-items:center;gap:10px;min-height:0;padding:11px 12px}
+.dcmenu:has(>button:only-child) .dctx{flex:1}
+.dcmenu:has(>button:only-child) .dctm{position:static}
+.dcnt{background:#fff!important;border:1px solid #e1ddd0!important;border-style:solid!important;box-shadow:0 1px 0 #e1ddd0!important;padding:11px 12px!important}
+.dcnt .dctx{flex:1;min-width:0;text-align:left}.dcnt .dctx b{display:block;font-size:15px;line-height:1.3}.dcnt .dctx small{display:block;font-size:11.5px;color:#596675;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dcnt svg,.dcnt .dci{width:22px!important;height:22px!important;flex:none}
+.dcnt.ok{background:#f1f6f2!important;border-color:#cfe3d6!important}
 </style>
 </head>
 <body>
@@ -2131,9 +2139,9 @@ function portal(o){app.classList.add('dcx');const out=[],W=['SUN','MON','TUE','W
   tx.append(h('b',0,'リスニング'),h('small',0,!ep?(L.e>12?'シーズン1 完走！':'準備中'):'第'+ep.id+'話 '+ep.t+(ok?'・聞き直す':'・つづきから')));
   const sd=h('span','dcsd');for(let n=1;n<=7;n++)sd.append(h('i',!ep||n<L.s?'d':n===L.s&&!ok?'c':''));if(ep)tx.append(sd);
   b.append(dcSvg(1),tx,h('span','dctm',ok?'✓':'5分'));b.onclick=()=>{if(ok||!ep)lsPick();else lsOpen(false)};gl(b,'l');tg.append(b)}
- if(beta('note')){const ids=Object.keys(T).filter(k=>NOTE[k]&&!futU(k)),k=ids.filter(k=>tstate(k)[0]===1).sort((a,b)=>tstate(a)[1]-tstate(b)[1])[0],rd=S.nd===t,b=h('button','dcnt'+(rd?' ok':''));
-  const kk=k||nPick(ids);b.append(icT(3,'📘',''),h('span',0,'今日のノート：'+(SH[kk]||T[kk][0]).replace(/\n/g,'')),h('span','dctm',rd?'✓ 読んだ':'30秒 ›'));
-  b.onclick=()=>noteOpen(k||nPick(ids));gl(b,'n');tg.append(b)}
+ if(beta('note')){const ids=Object.keys(T).filter(k=>NOTE[k]&&!futU(k)),tdm=Object.keys(S.ms||{}).filter(i=>S.ms[i]===t).map(i=>Q[i]&&Q[i][0]).filter(k=>k&&ids.includes(k)),k=tdm[0]||ids.filter(k=>tstate(k)[0]===1).sort((a,b)=>tstate(a)[1]-tstate(b)[1])[0],rd=S.nd===t,b=h('button','dcnt'+(rd?' ok':''));
+  const kk=k||nPick(ids),tx=h('span','dctx');tx.append(h('b',0,'30秒ノート'),h('small',0,(tdm[0]?'今日まちがえた所：':'おすすめ：')+(SH[kk]||T[kk][0]).replace(/\n/g,'')));
+  b.append(icT(3,'📘',''),tx,h('span','dctm',rd?'✓':'30秒'));b.onclick=()=>noteOpen(kk);gl(b,'n');tg.append(b)}
  out.push(tg);return out}
 
 // バッチリは 0.75 で上がり、一度上がった単元（bk=1）は 0.65 を下回るまで落ちない
@@ -2471,7 +2479,7 @@ function unitShelf(){const me=S.me||{},c=h('div','card shelf');let nb=0,nm=0;UM.
  const tiles=UM.map(u=>{const ms=MDB['unit_'+u[0]+'_master'],bt=MDB['unit_'+u[0]+'_batchiri'],gm=!!me[ms.id],gb=!!me[bt.id],m=gm?ms:bt;return wallTile(m,gm||gb?0:-1,()=>medalSheet(m,0,false,null),44)});
  UCL.forEach(m=>tiles.push(wallTile(m,me[m.id]?0:-1,()=>medalSheet(m,0,false,null),44)));
  c.append(wallBox(tiles,7,1));return c}
-const VER='20261222222824';
+const VER='20261222224037';
 {try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j&&j.v&&j.v!==VER&&sessionStorage.getItem('eg1v')!==j.v){sessionStorage.setItem('eg1v',j.v);location.replace(location.pathname+'?v='+j.v)}}).catch(()=>{})}catch(e){}}
 home();flush();hDay=today();
 {let lastChk=0;document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible'||!atHome||document.querySelector('.ov'))return;
