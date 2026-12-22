@@ -26,4 +26,7 @@
 | 対象 | 決定 | 内容 |
 |---|---|---|
 | unit/m3_batchiri・m3_master（because） | 承認 | 枠の途切れ・外形の欠けを直した再作図版（GP作成、Tip-off-unit-fix-6-final）に差し替え。モチーフ「雲と稲妻」は維持。2点とも 300×348・外接矩形 (12,12,288,336)・31,360／33,016 bytes。枠と陰影は参照を見た再構成で、既存の単元メダルよりあっさりしている（許容）。SHA-256：batchiri 73aff178542b…、master 3a95d7f92bb3…。原画 900×1044（PNG・SVG）は保護者側で保管。実機表示は未確認 |
-| unit/i_batchiri・i_master、y2_batchiri・y2_master | 未承認（再修正待ち） | 同じ納品に含まれるが未反映。i は絵が小さく上に寄っている、y2 は文字の書体が指定（角張った太い競技書体）と異なるため |
+| unit/i_batchiri・i_master、y2_batchiri・y2_master | 初回は不採用（同日の再修正版を承認。下の行） | 初回納品（fix-6-final）は未反映。i は絵が小さく上に寄っている、y2 は文字の書体が指定（角張った太い競技書体）と異なるため |
+| unit/i_batchiri・i_master（I と me）、y2_batchiri・y2_master（a / an / the） | 承認 | GPの再修正版（Tip-off-unit-fix-v2）に差し替え。i は絵を中央にそろえ、札と文字を拡大。y2 は「an」「the」を角張った極太書体に変更。4点とも 300×348・外接矩形 (12,12,288,336)・29,194〜36,396 bytes。許容した点：y2 の an が the より約3px低い、i の下側に余白が残る。SHA-256 は下記。原画 900×1044（PNG・SVG）は保護者側で保管。実機表示は未確認 |
+
+SHA-256（2026-12-22 の再修正版4点）：i_batchiri b033a5ceb2db…、i_master 2ae9a2c641c5…、y2_batchiri eee7811e2018…、y2_master bb221410ae95…
