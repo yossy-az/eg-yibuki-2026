@@ -30,3 +30,10 @@
 | unit/i_batchiri・i_master（I と me）、y2_batchiri・y2_master（a / an / the） | 承認 | GPの再修正版（Tip-off-unit-fix-v2）に差し替え。i は絵を中央にそろえ、札と文字を拡大。y2 は「an」「the」を角張った極太書体に変更。4点とも 300×348・外接矩形 (12,12,288,336)・29,194〜36,396 bytes。許容した点：y2 の an が the より約3px低い、i の下側に余白が残る。SHA-256 は下記。原画 900×1044（PNG・SVG）は保護者側で保管。実機表示は未確認 |
 
 SHA-256（2026-12-22 の再修正版4点）：i_batchiri b033a5ceb2db…、i_master 2ae9a2c641c5…、y2_batchiri eee7811e2018…、y2_master bb221410ae95…
+
+## 2026-12-22 追加（承認者：よしたけ）
+| 対象 | 決定 | 内容 |
+|---|---|---|
+| unit/h_batchiri・h_master（疑問詞）、j_batchiri・j_master（There is / are） | 承認 | 絵のずれ・片側の枠の欠け・銀枠への金色の混入を直した再作図版（GP作成、Tip-off-unit-fix-hj-delivery）に差し替え。モチーフは維持。枠は承認済みの i と同じ。4点とも 300×348・外接矩形 (12,12,288,336)・42,650〜53,536 bytes（30KB目標は未達、上限内）。許容した点：h の札の文字は競技書体ではなく太字で、44px では読みにくい（主役の虫めがねと「?」は識別できる）。陰影は既存よりあっさりしている。原画 900×1044（PNG・SVG）は保護者側で保管。実機表示は未確認 |
+
+SHA-256：h_batchiri 6aac1d94fe7a…、h_master caf7705650e6…、j_batchiri 0c18857a3345…、j_master 8c199826e549…
