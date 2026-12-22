@@ -301,8 +301,9 @@ html.th2 .lctl .sp{position:absolute;left:0;top:50%;transform:translateY(-50%)}h
 .dcdh{margin:8px 0 0;font-size:12.5px;font-weight:700;color:#e3c47a;letter-spacing:.02em}
 
 .jfly{position:fixed;z-index:50;padding:2px 10px;border-radius:8px;background:#16794a;color:#fff;font-weight:800;font-size:18px;pointer-events:none;opacity:.9;transition:transform .36s cubic-bezier(.3,1.25,.5,1),opacity .36s}
-.bl.blok{background:#e6f2ea!important;color:#16794a;font-weight:800;border-bottom-color:#16794a!important;padding:0 6px}
-.bl.blng{background:#fff6e0!important;color:#7a5200;font-weight:800;padding:0 6px}
+.bl.blok,.bl.blng{height:auto;min-width:0;vertical-align:baseline;line-height:1.25;padding:1px 8px 2px;border-bottom:0!important;border-radius:6px;font-weight:800}
+.bl.blok{background:#e6f2ea!important;color:#16794a;box-shadow:inset 0 -2px 0 #16794a}
+.bl.blng{background:#fff6e0!important;color:#7a5200;box-shadow:inset 0 -2px 0 #c9a24a}
 .q.jpop{animation:jpop .5s ease-out}@keyframes jpop{0%{transform:scale(1)}35%{transform:scale(1.035)}100%{transform:scale(1)}}
 .built .tok.jsnap{animation:jsnap .38s ease-out both;color:#16794a!important;opacity:1!important;font-weight:700}@keyframes jsnap{0%{transform:translateY(0)}45%{transform:translateY(-6px)}100%{transform:translateY(0)}}
 .jlock{animation:jlock .5s ease-out;border-color:#16794a!important;background:#f1f8f3!important}@keyframes jlock{0%{transform:scale(1)}40%{transform:scale(1.03)}100%{transform:scale(1)}}
@@ -2469,7 +2470,7 @@ function unitShelf(){const me=S.me||{},c=h('div','card shelf');let nb=0,nm=0;UM.
  const tiles=UM.map(u=>{const ms=MDB['unit_'+u[0]+'_master'],bt=MDB['unit_'+u[0]+'_batchiri'],gm=!!me[ms.id],gb=!!me[bt.id],m=gm?ms:bt;return wallTile(m,gm||gb?0:-1,()=>medalSheet(m,0,false,null),44)});
  UCL.forEach(m=>tiles.push(wallTile(m,me[m.id]?0:-1,()=>medalSheet(m,0,false,null),44)));
  c.append(wallBox(tiles,7,1));return c}
-const VER='20261222144749';
+const VER='20261222145209';
 {try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j&&j.v&&j.v!==VER&&sessionStorage.getItem('eg1v')!==j.v){sessionStorage.setItem('eg1v',j.v);location.replace(location.pathname+'?v='+j.v)}}).catch(()=>{})}catch(e){}}
 home();flush();hDay=today();
 {let lastChk=0;document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible'||!atHome||document.querySelector('.ov'))return;
