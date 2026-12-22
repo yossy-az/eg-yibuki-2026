@@ -2136,8 +2136,9 @@ function portal(o){app.classList.add('dcx');const out=[],W=['SUN','MON','TUE','W
   b.onclick=()=>noteOpen(k||nPick(ids));gl(b,'n');tg.append(b)}
  out.push(tg);return out}
 
+// バッチリは 0.75 で上がり、一度上がった単元（bk=1）は 0.65 を下回るまで落ちない
 function tstate(k){const x=S.t[k]||{},hh=x.h||'';if(hh.length<3)return[0,0,0];const r=hh.slice(-8),o=r.split('o').length-1,a=(o+1)/(r.length+2);
- if(a<.75)return[1,a,0];if(x.ms)return[3,a,0];return[2,a,((x.n||0)>=5&&(x.dd||2)>=2)?0:1]}
+ if(a<((x.bk===undefined?x.bt:x.bk)?.65:.75))return[1,a,0];if(x.ms)return[3,a,0];return[2,a,((x.n||0)>=5&&(x.dd||2)>=2)?0:1]}
 const tlbl=k=>{const t=tstate(k);return t[0]===2&&t[2]?'学習中':['これから','伸びしろ','バッチリ','マスター'][t[0]]};
 const tcl=k=>{const t=tstate(k);return 's'+t[0]+(t[0]===2&&t[2]?' sp':'')};
 const isWE=()=>{const d=new Date().getDay();return d===0||d===6};
@@ -2249,7 +2250,7 @@ function fin(kind,mine){
   if(t.ld!==today()){t.dd=(t.dd||0)+1;t.ld=today()}t.ls=today();
   if(kind!=='ok'&&t.ms){t.ms=0;t.dm=(t.dm||0)+1;(sess.dem=sess.dem||[]).push(ty[0])}
   if(sess.rcq&&sess.rcq.includes(q)){c.rn=(c.rn||0)+1;if(kind==='ok')c.ro=(c.ro||0)+1}
-  let st=tstate(q[0]);if(st[0]===1)t.wk=1;
+  let st=tstate(q[0]);if(st[0]===1){t.wk=1;t.bk=0}else if(st[0]>=2&&!st[2])t.bk=1;
   if(st[0]===2&&!st[2]&&!t.bt){t.bt=1;t.bd=today();if(t.wk)c.rb=(c.rb||0)+1;(sess.newB=sess.newB||[]).push(ty[0])}
   if(kind==='ok'&&!t.ms&&st[0]===2&&!st[2]&&(t.n||0)>=12&&(t.dd||0)>=4&&(t.bd||'0')<today()&&/o{8}$/.test(t.h)){t.ms=1;if(!t.mx){t.mx=1;sess.mbonus=1}else if(t.dm)c.cb=(c.cb||0)+1;(sess.nm=sess.nm||[]).push(ty[0])}}
  if(kind==='ok'){sess.earn+=(sess.tr?0:add(3,'q'));
@@ -2470,7 +2471,7 @@ function unitShelf(){const me=S.me||{},c=h('div','card shelf');let nb=0,nm=0;UM.
  const tiles=UM.map(u=>{const ms=MDB['unit_'+u[0]+'_master'],bt=MDB['unit_'+u[0]+'_batchiri'],gm=!!me[ms.id],gb=!!me[bt.id],m=gm?ms:bt;return wallTile(m,gm||gb?0:-1,()=>medalSheet(m,0,false,null),44)});
  UCL.forEach(m=>tiles.push(wallTile(m,me[m.id]?0:-1,()=>medalSheet(m,0,false,null),44)));
  c.append(wallBox(tiles,7,1));return c}
-const VER='20261222145209';
+const VER='20261222151533';
 {try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j&&j.v&&j.v!==VER&&sessionStorage.getItem('eg1v')!==j.v){sessionStorage.setItem('eg1v',j.v);location.replace(location.pathname+'?v='+j.v)}}).catch(()=>{})}catch(e){}}
 home();flush();hDay=today();
 {let lastChk=0;document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible'||!atHome||document.querySelector('.ov'))return;
