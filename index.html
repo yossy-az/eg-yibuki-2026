@@ -1184,7 +1184,7 @@ const NM=()=>{const n=S.nm||{};return{A:n.a||'Aya',B:'Mika'}};
 const SYNC={u:'https://script.google.com/macros/s/AKfycbz71KO8YyiHU-PNM9xgq-9F03hInR2mvk8r37MgJ6z5xq_LNRBlCSpWg3QPx-saCrbDwg/exec',k:'hVyixpYb-56H'};
 const DEV=(()=>{try{if(/[?&]dev=1/.test(location.search))localStorage.setItem('eg1dev','1');return localStorage.getItem('eg1dev')==='1'}catch(e){return /[?&]dev=1/.test(location.search)}})();
 // 先行テスト：新機能は BETA に名前を書き、beta('名前') が true のときだけ動かす。保護者端末(DEV)では先に動く。娘さんに出すときは REL に名前を足す。
-const BETA={note:'30秒ノート',listen:'リスニング',vocab:'単語',portal:'新しいホーム',juice:'正解の手ごたえ'},REL=['note','portal','juice'];const beta=k=>DEV||REL.includes(k);
+const BETA={note:'30秒ノート',listen:'リスニング',vocab:'単語',portal:'新しいホーム',juice:'正解の手ごたえ'},REL=['note','portal','juice'];const PRE=DEV&&(()=>{try{return localStorage.getItem('eg1pre')==='1'}catch(e){return false}})();const beta=k=>PRE||REL.includes(k);
 if(beta('portal'))document.documentElement.classList.add('th2');
 const NOSYNC=()=>{try{return localStorage.getItem('eg1nosync')==='1'}catch(e){return false}};
 function ev(y,x){if(NOSYNC())return;S.q=S.q||[];const n=new Date();x=x||{};
@@ -1677,7 +1677,7 @@ function home(){
    g.append(row)});
   g.append(h('p','note',(su.length?'選んだUnitに出てくる '+S.sel.length+' 単元を、中心に出題します。':'Unitを選ぶと、その範囲だけ出題します。（いまは全部）')+'　間違えたところは自動で混ざります。'))}
  P.set.push(g);
- if(DEV){const dv=h('div','card');dv.append(h('p','sub','テスト用（保護者向け）'));const db=h('button','ghost','状態を作る：マスター／バッチリ／仮／伸びしろ／降格');
+ if(DEV){const dv=h('div','card');dv.append(h('p','sub','テスト用（保護者向け）'));{const pb=h('button','ghost',PRE?'先行テスト機能：表示中（押すと依吹と同じ画面に戻す）':'先行テスト機能を表示する（リスニング・単語など）');pb.style.cssText='width:100%;margin:6px 0 10px';pb.onclick=()=>{try{PRE?localStorage.removeItem('eg1pre'):localStorage.setItem('eg1pre','1')}catch(e){}location.reload()};dv.append(pb)}const db=h('button','ghost','状態を作る：マスター／バッチリ／仮／伸びしろ／降格');
   db.onclick=()=>{const K=Object.keys(T),t=today();S.d[t]=S.d[t]||{q:0,done:0};const mk=(i,o)=>{S.t[K[i]]=Object.assign({h:'oooooooo',n:12,c:11,dd:4,ls:addDays(t,-8)},o)};
    mk(0,{ms:1,mx:1,bt:1});mk(1,{bt:1});mk(2,{h:'oooo',n:4,c:4,dd:1});mk(3,{h:'xxoxxoxx',n:8,c:3,wk:1});mk(4,{ms:0,mx:1,bt:1,dm:1,h:'oooooxoo'});S.ms=S.ms||{};S.ms[3]=addDays(t,-1);S.ms[40]=addDays(t,-2);save();home()};dv.append(db);
   const ns=h('button','ghost'),nsl=()=>{ns.textContent=NOSYNC()?'この端末は送信しない：ON（タップでOFF）':'この端末は送信しない：OFF（タップでON）'};nsl();
@@ -2471,7 +2471,7 @@ function unitShelf(){const me=S.me||{},c=h('div','card shelf');let nb=0,nm=0;UM.
  const tiles=UM.map(u=>{const ms=MDB['unit_'+u[0]+'_master'],bt=MDB['unit_'+u[0]+'_batchiri'],gm=!!me[ms.id],gb=!!me[bt.id],m=gm?ms:bt;return wallTile(m,gm||gb?0:-1,()=>medalSheet(m,0,false,null),44)});
  UCL.forEach(m=>tiles.push(wallTile(m,me[m.id]?0:-1,()=>medalSheet(m,0,false,null),44)));
  c.append(wallBox(tiles,7,1));return c}
-const VER='20261222151533';
+const VER='20261222222824';
 {try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j&&j.v&&j.v!==VER&&sessionStorage.getItem('eg1v')!==j.v){sessionStorage.setItem('eg1v',j.v);location.replace(location.pathname+'?v='+j.v)}}).catch(()=>{})}catch(e){}}
 home();flush();hDay=today();
 {let lastChk=0;document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible'||!atHome||document.querySelector('.ov'))return;
