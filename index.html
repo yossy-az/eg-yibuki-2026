@@ -297,7 +297,7 @@ html.th2 .lctl{justify-content:center;position:relative;min-height:84px}html.th2
 html.th2 .lctl .sp{position:absolute;left:0;top:50%;transform:translateY(-50%)}html.th2 .lctl .dt{position:absolute;right:0;top:50%;transform:translateY(-50%)}
 .vq{border:1px solid var(--line);background:var(--card);border-radius:50%;width:22px;height:22px;font-size:12px;font-weight:700;color:var(--sub);padding:0;min-height:0;vertical-align:1px}
 .dcpt{text-align:right;line-height:1.1}.dcpt b{font-size:20px;font-weight:800;color:#14283a;font-variant-numeric:tabular-nums}.dcpt span{font-size:12px;font-weight:700;color:#795a24}.dcpt small{display:block;font-size:10.5px;color:#596675;letter-spacing:.06em;margin-top:2px}
-.dcmenu:has(>button:only-child){grid-template-columns:1fr}
+.dcmenu:has(>:only-child){grid-template-columns:1fr}
 .dcdh{margin:8px 0 0;font-size:12.5px;font-weight:700;color:#e3c47a;letter-spacing:.02em}
 
 .jfly{position:fixed;z-index:50;padding:2px 10px;border-radius:8px;background:#16794a;color:#fff;font-weight:800;font-size:18px;pointer-events:none;opacity:.9;transition:transform .36s cubic-bezier(.3,1.25,.5,1),opacity .36s}
@@ -315,9 +315,9 @@ html.th2 .lctl .sp{position:absolute;left:0;top:50%;transform:translateY(-50%)}h
 .cprl{margin:16px 0 4px;text-align:left;background:var(--chip);border-radius:12px;padding:14px 16px}
 .sheet.cpop p.cprk{margin:0 0 6px;font-size:13px;font-weight:800;color:var(--sub);letter-spacing:.08em}.sheet.cpop p.cprt{margin:0;white-space:pre-line;word-break:keep-all;font-size:19px;font-weight:700;line-height:1.6;color:var(--ink)}
 
-.dcmenu:has(>button:only-child) button{flex-direction:row;align-items:center;gap:10px;min-height:0;padding:11px 12px}
-.dcmenu:has(>button:only-child) .dctx{flex:1}
-.dcmenu:has(>button:only-child) .dctm{position:static}
+.dcmenu:has(>:only-child) button{flex-direction:row;align-items:center;gap:10px;min-height:0;padding:11px 12px}
+.dcmenu:has(>:only-child) .dctx{flex:1}
+.dcmenu:has(>:only-child) .dctm{position:static}
 .dcnt{background:#fff!important;border:1px solid #e1ddd0!important;border-style:solid!important;box-shadow:0 1px 0 #e1ddd0!important;padding:11px 12px!important}
 .dcnt .dctx{flex:1;min-width:0;text-align:left}.dcnt .dctx b{display:block;font-size:15px;line-height:1.3}.dcnt .dctx small{display:block;font-size:11.5px;color:#596675;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dcnt svg,.dcnt .dci{width:22px!important;height:22px!important;flex:none}
@@ -330,6 +330,7 @@ html.th2 .lctl .sp{position:absolute;left:0;top:50%;transform:translateY(-50%)}h
 .rsd i.o{background:#e6f2ea;color:#16794a}.rsd i.x{background:#fbe9e6;color:#b3261e}.rsd i.d{background:#eeece4;color:#596675}
 .rsx-go{width:100%}.rsdh{text-align:center;font-size:12.5px;font-weight:700;color:#795a24;margin:6px 0 0}
 .wins{word-break:keep-all;overflow-wrap:anywhere;font-size:17px!important;font-weight:800;color:var(--ink)!important;background:#f3efe3;border-left:4px solid #c9a24a;padding:8px 10px;border-radius:0;margin:8px 0 10px!important}
+.dcwl{position:relative}.dcmenu .dcwl>button:first-child{width:100%}.dcmenu .dcwl>.dclv{position:absolute;right:42px;top:0;height:44px;width:auto;min-height:0;margin:0;padding:0 10px;border:0;background:none;box-shadow:none;display:flex;align-items:center;justify-content:center}.dcmenu:has(>:only-child) .dcwl>.dclv{right:52px;height:100%}.dclv span{font-size:12px;font-weight:400;color:#596675;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -2142,7 +2143,9 @@ function portal(o){app.classList.add('dcx');const out=[],W=['SUN','MON','TUE','W
  const JK=DCJ;DCJ='';const gl=(b,k)=>{if(JK===k)b.classList.add('dcglow')};
  const item=(i,tt,sub,tm,ok,fn,k)=>{const b=h('button',ok?'ok':''),tx=h('span','dctx');tx.append(h('b',0,tt),h('small',0,sub));b.append(dcSvg(i),tx,h('span','dctm',ok?'✓':tm));b.onclick=fn;gl(b,k);mn.append(b)};
  if(beta('vocab')){const V=vS(),d=vDue().length,nn=Math.min(vNewToday(),vNew(99).length),ok=V.dd===t&&!d,{rv,nw,mi}=vPlan();item(0,'単語',ok||(!d&&!nn)?'今日の分 完了':[rv?'復習 '+rv:'',nw?'新しい '+nw:''].filter(Boolean).join('・')+' 語','約'+mi+'分',ok||(!d&&!nn),()=>(!ok&&(d||nn))?vOpen():vIntro(),'v')}
- {const wd=(WR().d[t]||{}).done,rl=wRec();item(2,'作文',wd?'今日はクリア':'Lv'+rl+' '+WLB[rl-1]+'・3問','3分',!!wd,()=>wd?wChoose():wStart(rl),'w')}
+ {const wd=(WR().d[t]||{}).done,rl=wRec();item(2,'作文',wd?'今日はクリア':'Lv'+rl+' '+WLB[rl-1]+'・3問','3分',!!wd,()=>wd?wChoose():wStart(rl),'w');
+  // 1セット目は押すとおすすめLvで始まる。別のLvは「レベルを選ぶ」から（ボタンの入れ子を避けて重ねる）
+  if(!wd){const cd=mn.lastElementChild,w=h('div','dcwl'),lb=h('button','dclv');lb.append(h('span',0,'レベルを選ぶ'));lb.onclick=wChoose;mn.replaceChild(w,cd);w.append(cd,lb)}}
  if(beta('listen')){const L=lsS(),ep=LEP[L.e-1],ok=L.dd===t,b=h('button','dcls'+(ok?' ok':'')),tx=h('span','dctx');
   tx.append(h('b',0,'リスニング'),h('small',0,!ep?(L.e>12?'シーズン1 完走！':'準備中'):'第'+ep.id+'話 '+ep.t+(ok?'・聞き直す':'・つづきから')));
   const sd=h('span','dcsd');for(let n=1;n<=7;n++)sd.append(h('i',!ep||n<L.s?'d':n===L.s&&!ok?'c':''));if(ep)tx.append(sd);
@@ -2490,7 +2493,7 @@ function unitShelf(){const me=S.me||{},c=h('div','card shelf');let nb=0,nm=0;UM.
  const tiles=UM.map(u=>{const ms=MDB['unit_'+u[0]+'_master'],bt=MDB['unit_'+u[0]+'_batchiri'],gm=!!me[ms.id],gb=!!me[bt.id],m=gm?ms:bt;return wallTile(m,gm||gb?0:-1,()=>medalSheet(m,0,false,null),44)});
  UCL.forEach(m=>tiles.push(wallTile(m,me[m.id]?0:-1,()=>medalSheet(m,0,false,null),44)));
  c.append(wallBox(tiles,7,1));return c}
-const VER='20261222225436';
+const VER='20261225153310';
 {try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j&&j.v&&j.v!==VER&&sessionStorage.getItem('eg1v')!==j.v){sessionStorage.setItem('eg1v',j.v);location.replace(location.pathname+'?v='+j.v)}}).catch(()=>{})}catch(e){}}
 home();flush();hDay=today();
 {let lastChk=0;document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible'||!atHome||document.querySelector('.ov'))return;
