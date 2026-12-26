@@ -2110,27 +2110,33 @@ function vDone(){document.querySelectorAll('.vp').forEach(e=>e.remove());const V
  pg.append(c);const b=h('button','main','ホームへ');b.onclick=()=>{pg.remove();DCJ='v';curTab='home';home()};const s=h('button','ghost','範囲・1日の単語数を変える');s.style.cssText='width:100%';s.onclick=()=>vSet();pg.append(b,s);document.body.append(pg)}
 // ===== 知ってる単語のふるい分け（ベータ vocab 内）
 // V.kn[key]=[1,再確認日]：お休み中／[2,'']：卒業　V.cd[key]=1：ふるい分け済みで、これから覚える単語
-function vkS(){const V=vS();V.kn=V.kn||{};V.cd=V.cd||{};V.bn=V.bn||{};V.bd=V.bd||{};V.sr=V.sr||'1';return V}
+function vkS(){const V=vS();V.kn=V.kn||{};V.cd=V.cd||{};V.bn=V.bn||{};V.bd=V.bd||{};if(V.sr!=='b')V.sr='m';return V}
+// 並び順：単語ごとに決まる乱数。開き直しても同じ20語が出る
+const vkH=v=>{let x=2166136261;for(const c of vKey(v)){x^=c.charCodeAt(0);x=Math.imul(x,16777619)}x^=x>>>13;x=Math.imul(x,1540483477);return(x^x>>>15)>>>0},vkMix=a=>a.sort((x,y)=>vkH(x)-vkH(y));
 // ボーナス(V.sr==='b')は太字と別に数える。V.bn=完璧、V.bd[key]=もう一度出す日。太字が両学年とも終わると開く
 const vkB=()=>vS().sr==='b',vkMap=()=>{const V=vkS();return vkB()?[V.bn,V.bd,WDB]:[V.kn,V.cd,WDS]};
 function vkBOpen(){const V=vkS();return !!V.bo||(!vkPool('1').length&&!vkPool('2').length)}
-function vkPool(g){const V=vkS();if((g||V.sr)==='b')return WDB.filter(v=>!(V.pg&&v[3]===2&&v[4]>V.pg)&&!V.bn[vKey(v)]&&!V.bd[vKey(v)]);return WDS.filter(v=>String(v[3])===(g||V.sr)&&!(V.pg&&v[3]===2&&v[4]>V.pg)&&!V.s[vKey(v)]&&!V.kn[vKey(v)]&&!V.cd[vKey(v)])}
+function vkPool(g){const V=vkS();if((g||V.sr)==='b')return WDB.filter(v=>!(V.pg&&v[3]===2&&v[4]>V.pg)&&!V.bn[vKey(v)]&&!V.bd[vKey(v)]);return WDS.filter(v=>(!g||g==='m'||String(v[3])===g)&&!(V.pg&&v[3]===2&&v[4]>V.pg)&&!V.s[vKey(v)]&&!V.kn[vKey(v)]&&!V.cd[vKey(v)])}
 function vkDue(){const [K,,A]=vkMap(),t=today();return A.filter(v=>{const k=K[vKey(v)];return k&&k[0]===1&&k[1]<=t})}
 function vkPage(title){document.querySelectorAll('.vp').forEach(e=>e.remove());const pg=h('div','vp'),hd=h('div','vh'),x=h('button','x','×'),tt=h('div','vtt'),bar=h('div','vbar'),fl=h('i');
  x.setAttribute('aria-label','やめる');x.onclick=()=>{try{speechSynthesis.cancel()}catch(e){}pg.remove();curTab='home';home()};fl.style.width='0%';bar.append(fl);tt.append(h('span',0,title),bar);hd.append(x,tt);pg.append(hd);document.body.append(pg);return{pg,fl}}
 // 一覧は未ふるい分けの単語＋再確認日が来た単語（最大5語、間に混ぜる）で20語
-function vkList(){const V=vkS(),due=vkDue().slice(0,5).concat(vkB()?WDB.filter(v=>V.bd[vKey(v)]<=today()).slice(0,8):[]),L=vkPool().slice(0,20-due.length);due.forEach((v,i)=>L.splice(Math.min(L.length,i*4+2),0,v));return L}
+function vkList(){const V=vkS(),due=vkDue().slice(0,5).concat(vkB()?WDB.filter(v=>V.bd[vKey(v)]<=today()).slice(0,8):[]),n=20-due.length;let L;
+ if(vkB()){const P=vkPool();L=vkMix(P.filter(v=>v[5])).concat(vkMix(P.filter(v=>!v[5]))).slice(0,n)}
+ // 1年と2年を残りの数に比例して混ぜる（最後まで両方が出るように）
+ else{const A=vkMix(vkPool('1')),B=vkMix(vkPool('2')),k=Math.min(B.length,Math.max(B.length?1:0,n-A.length,Math.round(n*B.length/(A.length+B.length||1))));L=vkMix(A.slice(0,n-k).concat(B.slice(0,k)))}
+ due.forEach((v,i)=>L.splice(Math.min(L.length,i*4+2),0,v));return L}
 function vkFoot(pg,...b){const f=h('div','vkf');f.append(...b);pg.append(f)}
 function vkOpen(L0,on0){const V=vkS(),L=Array.isArray(L0)?L0:vkList(),{pg,fl}=vkPage('クイックチェック'),c=h('div','vcard vkc'),on=on0||new Set();fl.style.width='33%';
- const gr=h('div','chips');[['1','1年'],['2','2年']].concat(vkBOpen()?[['b','ボーナス']]:[]).forEach(([g,l])=>{const b=h('button','chip'+(V.sr===g?' on':''),l+' 残り'+vkPool(g).length);b.onclick=()=>{V.sr=g;save();vkOpen()};gr.append(b)});c.append(gr);
+ const gr=h('div','chips');(vkBOpen()?[['m','1・2年'],['b','ボーナス']]:[['m','1・2年ミックス']]).forEach(([g,l])=>{const b=h('button','chip'+(V.sr===g?' on':''),l+' 残り'+vkPool(g).length);b.onclick=()=>{V.sr=g;save();vkOpen()};gr.append(b)});c.append(gr);
  const go=h('button','main'),set=()=>{go.textContent=on.size?on.size+'個 クイックチェック':'今回はなし'};
  if(L.length){c.append(h('p','vkh','完璧に覚えている単語を選ぼう'));const g=h('div','vkg'),bs=L.map(v=>{const b=h('button','vkw'+(v[0].length>11?' lg':'')+(on.has(v)?' on':''),v[0]);b.setAttribute('aria-pressed',String(on.has(v)));b.onclick=()=>{const k=!on.has(v);k?on.add(v):on.delete(v);b.classList.toggle('on',k);b.setAttribute('aria-pressed',String(k));set()};g.append(b);return b});
   const al=h('button','vkall','全部えらぶ');al.onclick=()=>{const f=on.size<L.length;bs.forEach((b,i)=>{if(on.has(L[i])!==f)b.click()})};c.append(g);pg.querySelector('.vh').append(al)}
- else c.append(h('p','vlab',vkB()?'今日のボーナスは完了！':'この学年のクイックチェックは完了！'));
+ else c.append(h('p','vlab',vkB()?'今日のボーナスは完了！':'クイックチェックは完了！'));
  set();go.onclick=()=>on.size?vkCheck(L,on):vkFix(L,on,new Set());
  pg.append(c);
  if(DEV){const r=h('div','vktest'),a=h('button',0,'再確認の日を今日にする'),z=h('button',0,'クイックチェックを最初に戻す');r.append(h('span',0,'テスト用'),a,z);
-  a.onclick=()=>{[V.kn,V.bn].forEach(m=>Object.values(m).forEach(k=>{if(k[0]===1)k[1]=today()}));Object.keys(V.bd).forEach(k=>V.bd[k]=today());save();vkOpen()};z.onclick=()=>{if(confirm('クイックチェックの結果を全部消して、最初に戻しますか？（単語練習の記録は残ります）')){V.kn={};V.cd={};V.bn={};V.bd={};V.bo=0;V.rd=null;V.rm=0;V.sr='1';save();vkOpen()}};if(!vkBOpen()){const y=h('button',0,'ボーナスを開く');y.onclick=()=>{V.bo=1;V.sr='b';save();vkOpen()};r.append(y)}pg.append(r)}
+  a.onclick=()=>{[V.kn,V.bn].forEach(m=>Object.values(m).forEach(k=>{if(k[0]===1)k[1]=today()}));Object.keys(V.bd).forEach(k=>V.bd[k]=today());save();vkOpen()};z.onclick=()=>{if(confirm('クイックチェックの結果を全部消して、最初に戻しますか？（単語練習の記録は残ります）')){V.kn={};V.cd={};V.bn={};V.bd={};V.bo=0;V.rd=null;V.rm=0;V.sr='m';save();vkOpen()}};if(!vkBOpen()){const y=h('button',0,'ボーナスを開く');y.onclick=()=>{V.bo=1;V.sr='b';save();vkOpen()};r.append(y)}pg.append(r)}
  if(L.length)vkFoot(pg,go)}
 // 答え合わせは自己採点：まちがえていた単語だけ戻す
 function vkCheck(L,on){const {pg,fl}=vkPage('クイックチェック'),c=h('div','vcard vkc'),bk=new Set(),go=h('button','main'),W=L.filter(v=>on.has(v));fl.style.width='66%';
@@ -2556,7 +2562,7 @@ function unitShelf(){const me=S.me||{},c=h('div','card shelf');let nb=0,nm=0;UM.
  const tiles=UM.map(u=>{const ms=MDB['unit_'+u[0]+'_master'],bt=MDB['unit_'+u[0]+'_batchiri'],gm=!!me[ms.id],gb=!!me[bt.id],m=gm?ms:bt;return wallTile(m,gm||gb?0:-1,()=>medalSheet(m,0,false,null),44)});
  UCL.forEach(m=>tiles.push(wallTile(m,me[m.id]?0:-1,()=>medalSheet(m,0,false,null),44)));
  c.append(wallBox(tiles,7,1));return c}
-const VER='20261226124845';
+const VER='20261226131059';
 {try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j&&j.v&&j.v!==VER&&sessionStorage.getItem('eg1v')!==j.v){sessionStorage.setItem('eg1v',j.v);location.replace(location.pathname+'?v='+j.v)}}).catch(()=>{})}catch(e){}}
 home();flush();hDay=today();
 {let lastChk=0;document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible'||!atHome||document.querySelector('.ov'))return;
