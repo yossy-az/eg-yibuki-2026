@@ -1,0 +1,58 @@
+[
+ {
+  "id": "turnaround",
+  "tier": "bronze",
+  "path": "medals/bronze/turnaround.webp",
+  "bytes": 28050,
+  "bbox": [
+   11,
+   12,
+   289,
+   336
+  ],
+  "sha256": "74c13e0719bf3144c8d5365b01edcfe521e3b02fcdf9f6f2d1d07d229f113311",
+  "approval": "approved 2026-12-26"
+ },
+ {
+  "id": "turnaround",
+  "tier": "silver",
+  "path": "medals/silver/turnaround.webp",
+  "bytes": 27592,
+  "bbox": [
+   11,
+   12,
+   289,
+   336
+  ],
+  "sha256": "d98565cce57c7252c05b80441313d42b3c0e46a18c6394a26efe01822b4710a4",
+  "approval": "approved 2026-12-26"
+ },
+ {
+  "id": "turnaround",
+  "tier": "gold",
+  "path": "medals/gold/turnaround.webp",
+  "bytes": 30054,
+  "bbox": [
+   11,
+   12,
+   289,
+   336
+  ],
+  "sha256": "72675bc46e0b6a069d2444a01de8e322fbfa35e9c89f9e98b11e50fde6b89391",
+  "approval": "approved 2026-12-26"
+ },
+ {
+  "id": "turnaround",
+  "tier": "platinum",
+  "path": "medals/platinum/turnaround.webp",
+  "bytes": 27062,
+  "bbox": [
+   11,
+   12,
+   289,
+   336
+  ],
+  "sha256": "f3eb06550658f589013726170250137c6fd685312a493fc6fb9dba27cbd0603f",
+  "approval": "approved 2026-12-26"
+ }
+]

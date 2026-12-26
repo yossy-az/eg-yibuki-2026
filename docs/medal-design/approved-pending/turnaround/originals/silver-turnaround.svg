@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1044" viewBox="0 0 300 348">
+ <title>Tip-off Turnaround — silver</title>
+ <path fill="#061B2B" d="M150 12 288 93 288 255 150 336 12 255 12 93Z"/>
+ <!-- 16px metal frame, six mitered facets -->
+ <path fill="#E0EEFC" d="M150 12 288 93 272 102.4 150 31Z"/>
+ <path fill="#ACBBCB" d="M288 93 288 255 272 245.6 272 102.4Z"/>
+ <path fill="#D1E0F0" d="M288 255 150 336 150 317 272 245.6Z"/>
+ <path fill="#C4D4E6" d="M150 336 12 255 28 245.6 150 317Z"/>
+ <path fill="#C4D4E6" d="M12 255 12 93 28 102.4 28 245.6Z"/>
+ <path fill="#E0EEFC" d="M12 93 150 12 150 31 28 102.4Z"/>
+ <!-- thin outward bevel and inward bevel -->
+ <path fill="#F2FAFF" d="M150 12 288 93 285 94.8 150 15.5 15 94.8 12 93Z"/>
+ <path fill="#8B9BAC" d="M288 93 288 255 150 336 150 332.5 285 253.2 285 94.8Z"/>
+ <path fill="#8B9BAC" d="M12 93 15 94.8 15 253.2 150 332.5 150 336 12 255Z"/>
+ <path fill="#8B9BAC" d="M150 27.5 275 100.6 275 247.4 272 245.6 272 102.4 150 31 28 102.4 28 245.6 25 247.4 25 100.6Z"/>
+ <path fill="#F2FAFF" d="M25 247.4 28 245.6 150 317 272 245.6 275 247.4 150 320.5Z"/>
+<!-- one card: blue (not yet) turning to gold (mastered) -->
+<defs><clipPath id="card"><rect x="-69" y="-75" width="138" height="150" rx="15"/></clipPath></defs>
+<g transform="translate(150 190) rotate(-6)">
+ <rect x="-69" y="-69" width="138" height="150" rx="15" fill="#C88426"/>
+ <path fill="#326B9C" d="M-69 60 V66 A15 15 0 0 0 -54 81 H-37 L-34 60Z"/>
+ <g clip-path="url(#card)">
+  <rect x="-69" y="-75" width="138" height="150" fill="#F2B33D"/>
+  <path fill="#FFCD65" d="M-69 -75 H69 V-70 H-69Z"/>
+  <path fill="#4E8FC4" d="M-69 -75 H28 L-36 75 H-69Z"/>
+  <path fill="#74ACD8" d="M-69 -75 H28 L25.9 -70 H-69Z"/>
+ </g>
+ <g fill="#061B2B" transform="translate(-54.5 -30) scale(1.21)">
+  <path fill-rule="evenodd" d="M0 50 L14 0 H34 L49 50 H33 L30 39 H16 L13 50Z M19 27 H27 L23 10Z"/>
+  <path fill-rule="evenodd" d="M52 19 L59 12 H82 L90 20 V50 H76 V46 L70 50 H59 L52 43 V31 L59 25 H76 V22 H52Z M65 34 V40 H76 V34Z"/>
+ </g>
+</g>
+<!-- one tapered arrow, blue side to gold side -->
+<path fill="#FFF0C5" d="M89 102 C113 77 149 68 184 78 L188 65 L214 95 L176 104 L180 91 C148 83 117 87 89 102Z"/>
+</svg>
